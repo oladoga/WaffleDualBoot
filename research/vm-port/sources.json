@@ -1,0 +1,299 @@
+{
+  "fetched_utc": "2026-12-16",
+  "files_total": 35,
+  "method": "public GET to raw.githubusercontent.com at pinned commits; no upload; no downloaded scripts executed; cache kept out of research docs under gitignored artifacts/r97/cache",
+  "repos": [
+    {
+      "branch": "main",
+      "commit": "34b2b9d29811cdcc39c642c8fb90b861fe601a6d",
+      "files": [
+        {
+          "bytes": 2130,
+          "path": "README.md",
+          "sha256": "9a82fa00561d9de0b17388336bd6af60c665f8940ac7e1126ffea3e590bd4cde",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/0x535a/HarmonyMac/34b2b9d29811cdcc39c642c8fb90b861fe601a6d/README.md"
+        },
+        {
+          "bytes": 3102,
+          "path": "docs/architecture.md",
+          "sha256": "2843dfa911d98a54ebf4ef6914be2f613cdcec55bc24d78e7b7c548517094d3e",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/0x535a/HarmonyMac/34b2b9d29811cdcc39c642c8fb90b861fe601a6d/docs/architecture.md"
+        },
+        {
+          "bytes": 3984,
+          "path": "docs/running.md",
+          "sha256": "0151687205ffa0398305bd3b8b78d69dc881136998c4c4071c7c68186b7120ff",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/0x535a/HarmonyMac/34b2b9d29811cdcc39c642c8fb90b861fe601a6d/docs/running.md"
+        },
+        {
+          "bytes": 1923,
+          "path": "docs/status.md",
+          "sha256": "77f95a71befce07518bd402266df5e58989526276789e265d76580d52a703a65",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/0x535a/HarmonyMac/34b2b9d29811cdcc39c642c8fb90b861fe601a6d/docs/status.md"
+        },
+        {
+          "bytes": 3728,
+          "path": "ports/initramfs/aurora-init",
+          "sha256": "b4c293d41fd414bead9809fc352477f2e43ab079989914b49108a43b76745681",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/0x535a/HarmonyMac/34b2b9d29811cdcc39c642c8fb90b861fe601a6d/ports/initramfs/aurora-init"
+        },
+        {
+          "bytes": 5679,
+          "path": "ports/initramfs/native-stage-init",
+          "sha256": "11dc859361475fdebe8911fbf98b56c8baebfd53295810458bd4c017ee375038",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/0x535a/HarmonyMac/34b2b9d29811cdcc39c642c8fb90b861fe601a6d/ports/initramfs/native-stage-init"
+        },
+        {
+          "bytes": 1591,
+          "path": "ports/tests/local-boot-check.sh",
+          "sha256": "e3ae32d49f17fa9d64099eb636fe61928cdcf51a3f8cfca81cef4a270a130322",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/0x535a/HarmonyMac/34b2b9d29811cdcc39c642c8fb90b861fe601a6d/ports/tests/local-boot-check.sh"
+        }
+      ],
+      "license": "GPL-3.0-only (original), third-party per file; initramfs scripts NOASSERTION per r67",
+      "repo": "0x535a/HarmonyMac",
+      "url": "https://github.com/0x535a/HarmonyMac"
+    },
+    {
+      "branch": "main",
+      "commit": "8095782bddbb9e9a74a4b5aaf9b9aef82c743ebb",
+      "files": [
+        {
+          "bytes": 7931,
+          "path": "README.md",
+          "sha256": "e054d7c431bf00b4d4a4d7f8b1bb2e315b332040d194391f40eb0778c11af6a1",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/AnyHarmonyOSNext/anyhmos_xiaomi_sheng/8095782bddbb9e9a74a4b5aaf9b9aef82c743ebb/README.md"
+        },
+        {
+          "bytes": 449,
+          "path": "RELEASE.json",
+          "sha256": "21465db3e7aed0073e2ca0e50ce09623a66c6c594ff62983fdfd76f7e4ee28f5",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/AnyHarmonyOSNext/anyhmos_xiaomi_sheng/8095782bddbb9e9a74a4b5aaf9b9aef82c743ebb/RELEASE.json"
+        },
+        {
+          "bytes": 2287,
+          "path": "compat/bootstrap/init_entry.c",
+          "sha256": "c91a57cafbaca13348cc6fc284667a7591803ffeaa9635fe870995af2c536505",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/AnyHarmonyOSNext/anyhmos_xiaomi_sheng/8095782bddbb9e9a74a4b5aaf9b9aef82c743ebb/compat/bootstrap/init_entry.c"
+        },
+        {
+          "bytes": 5284,
+          "path": "docs/BUILDING.md",
+          "sha256": "b169d9702a9634eb70f8e2cdd18d908bb9b279456dad27f04c5690675822a4e5",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/AnyHarmonyOSNext/anyhmos_xiaomi_sheng/8095782bddbb9e9a74a4b5aaf9b9aef82c743ebb/docs/BUILDING.md"
+        },
+        {
+          "bytes": 3561,
+          "path": "docs/PROVENANCE.md",
+          "sha256": "4121b7f43e520c5afc1927e99eeb87aea81d33bb3a2be921c91fb98b53700fde",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/AnyHarmonyOSNext/anyhmos_xiaomi_sheng/8095782bddbb9e9a74a4b5aaf9b9aef82c743ebb/docs/PROVENANCE.md"
+        },
+        {
+          "bytes": 3451,
+          "path": "docs/USERDATA.md",
+          "sha256": "619b4f535b3721194936daff6dc38577bea936d4d94223d9296c5d530d7b5f57",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/AnyHarmonyOSNext/anyhmos_xiaomi_sheng/8095782bddbb9e9a74a4b5aaf9b9aef82c743ebb/docs/USERDATA.md"
+        },
+        {
+          "bytes": 7256,
+          "path": "docs/VERIFICATION.md",
+          "sha256": "4b99c32f8c4c4474fbbd3ddb8083cd4b0143f81315052a126b6e1870ba4df354",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/AnyHarmonyOSNext/anyhmos_xiaomi_sheng/8095782bddbb9e9a74a4b5aaf9b9aef82c743ebb/docs/VERIFICATION.md"
+        }
+      ],
+      "license": "NOASSERTION, mixed provenance (no blanket license)",
+      "repo": "AnyHarmonyOSNext/anyhmos_xiaomi_sheng",
+      "url": "https://github.com/AnyHarmonyOSNext/anyhmos_xiaomi_sheng"
+    },
+    {
+      "branch": "main",
+      "commit": "e102c073839a555a074ecfbffd88d9286b525b86",
+      "files": [
+        {
+          "bytes": 5481,
+          "path": "README.md",
+          "sha256": "a8e15fb9dd033a463760e07f2d5df225ee8867a9a829eb7fd846aee469a7334d",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/feice11/HarNOA/e102c073839a555a074ecfbffd88d9286b525b86/README.md"
+        },
+        {
+          "bytes": 2278,
+          "path": "core/shim/hnshim.c",
+          "sha256": "b1c81200baf20507b5146d65110d4ceac43e7d7fb2a1da849fe2d451e659d814",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/feice11/HarNOA/e102c073839a555a074ecfbffd88d9286b525b86/core/shim/hnshim.c"
+        },
+        {
+          "bytes": 7689,
+          "path": "core/stage1/harnoa-init.c",
+          "sha256": "bed4eb09b8ba7e7fe89549f79abe0f6e386a6816802d5f409c93d9fc8025a85c",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/feice11/HarNOA/e102c073839a555a074ecfbffd88d9286b525b86/core/stage1/harnoa-init.c"
+        },
+        {
+          "bytes": 765,
+          "path": "core/stage2/harnoa.sh",
+          "sha256": "a1e8028e61ca0a80f9902126c1d58fbc29f155c24b0c1dac283bf39c99de2bbc",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/feice11/HarNOA/e102c073839a555a074ecfbffd88d9286b525b86/core/stage2/harnoa.sh"
+        },
+        {
+          "bytes": 4055,
+          "path": "docs/ARCHITECTURE.md",
+          "sha256": "0b08e6731bf7f58ed81a3871490e56b7c08514bb6376a8817b84e906564bfc44",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/feice11/HarNOA/e102c073839a555a074ecfbffd88d9286b525b86/docs/ARCHITECTURE.md"
+        },
+        {
+          "bytes": 1994,
+          "path": "docs/BOOT_ENTRIES.md",
+          "sha256": "7feccf8423a2fe83ad7de028543f4a2014f8d9a2210705b782f10c190ffaabc4",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/feice11/HarNOA/e102c073839a555a074ecfbffd88d9286b525b86/docs/BOOT_ENTRIES.md"
+        },
+        {
+          "bytes": 1620,
+          "path": "docs/PORTING.md",
+          "sha256": "d3380ac0c25e7e014b0cf336ee089a609d1b7935dfdcca89d4ffbb5399bc6c8e",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/feice11/HarNOA/e102c073839a555a074ecfbffd88d9286b525b86/docs/PORTING.md"
+        }
+      ],
+      "license": "Apache-2.0",
+      "repo": "feice11/HarNOA",
+      "url": "https://github.com/feice11/HarNOA"
+    },
+    {
+      "branch": "main",
+      "commit": "81b4e7598012d78d87cdc85755f7b7d45ea4668a",
+      "files": [
+        {
+          "bytes": 1073,
+          "path": "LICENSE",
+          "sha256": "8429d1f2b861d6f7d27f9cb9364af836f234d927f11da0c01455cea828a921c3",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/harmony-contrib/ohos-qemu/81b4e7598012d78d87cdc85755f7b7d45ea4668a/LICENSE"
+        },
+        {
+          "bytes": 10250,
+          "path": "OHOS_PC_INSTALLABLE_IMAGE.md",
+          "sha256": "ac7f0257e3bc14358742210ff20a2d39e8200a5a2ae9a1300c7745fe925c2ea5",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/harmony-contrib/ohos-qemu/81b4e7598012d78d87cdc85755f7b7d45ea4668a/OHOS_PC_INSTALLABLE_IMAGE.md"
+        },
+        {
+          "bytes": 10444,
+          "path": "OHOS_QEMU_AUTOMATION.md",
+          "sha256": "168eee5d19fb2274bba303800c890f898e43986b4fe3f1cbb24a73ad9a807934",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/harmony-contrib/ohos-qemu/81b4e7598012d78d87cdc85755f7b7d45ea4668a/OHOS_QEMU_AUTOMATION.md"
+        },
+        {
+          "bytes": 27786,
+          "path": "README.md",
+          "sha256": "4fdf812773ad28a698c1632b50fd7161b3942ce4de3de6abdc38bdfca90fe104",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/harmony-contrib/ohos-qemu/81b4e7598012d78d87cdc85755f7b7d45ea4668a/README.md"
+        },
+        {
+          "bytes": 4310,
+          "path": "patches/lib/kernel_evidence.py",
+          "sha256": "f52a24c7019ff2d3ec2a55eda2e14f52951ba66829bba83dde4631176ee7e5ef",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/harmony-contrib/ohos-qemu/81b4e7598012d78d87cdc85755f7b7d45ea4668a/patches/lib/kernel_evidence.py"
+        },
+        {
+          "bytes": 290767,
+          "path": "scripts/package_standard_qemu.sh",
+          "sha256": "34e1952fb0d5eeb62eacaec4afe5a9fd7351d2e9813635a5a8e3066ba0cda63e",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/harmony-contrib/ohos-qemu/81b4e7598012d78d87cdc85755f7b7d45ea4668a/scripts/package_standard_qemu.sh"
+        }
+      ],
+      "license": "MIT",
+      "repo": "harmony-contrib/ohos-qemu",
+      "url": "https://github.com/harmony-contrib/ohos-qemu"
+    },
+    {
+      "branch": "OpenHarmony-7.0-Release-qemu",
+      "commit": "41d893d0d4a57a4e8b416247cac18aafa850704f",
+      "files": [
+        {
+          "bytes": 6386,
+          "path": "interfaces/innerkits/fs_manager/switch_root/switch_root.c",
+          "sha256": "7e55bf1385b8089ce927b588b6f2eb5987f56a244cb2cd761ee43c0b58984beb",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/openharmony-qemu/startup_init/41d893d0d4a57a4e8b416247cac18aafa850704f/interfaces/innerkits/fs_manager/switch_root/switch_root.c"
+        },
+        {
+          "bytes": 10553,
+          "path": "services/etc/init.cfg",
+          "sha256": "8689c1b1aa4d7d90f262d3ed2920f2943c2332a39b6087665833def217898cf5",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/openharmony-qemu/startup_init/41d893d0d4a57a4e8b416247cac18aafa850704f/services/etc/init.cfg"
+        },
+        {
+          "bytes": 2548,
+          "path": "services/init/main.c",
+          "sha256": "a769af267e314afa847f672001bd7933c95cb18102b3b8bf87fb5aba9bc27057",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/openharmony-qemu/startup_init/41d893d0d4a57a4e8b416247cac18aafa850704f/services/init/main.c"
+        },
+        {
+          "bytes": 4276,
+          "path": "services/init/standard/device.c",
+          "sha256": "6b9e4d69254553a18657b14b8f899beb757a327e2b8a50d0323f44b04d8c2120",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/openharmony-qemu/startup_init/41d893d0d4a57a4e8b416247cac18aafa850704f/services/init/standard/device.c"
+        },
+        {
+          "bytes": 18449,
+          "path": "services/init/standard/init.c",
+          "sha256": "1be1b4274826ad1236243326a3ecf381fa7b9983c089549dc35761250d7026ec",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/openharmony-qemu/startup_init/41d893d0d4a57a4e8b416247cac18aafa850704f/services/init/standard/init.c"
+        },
+        {
+          "bytes": 7758,
+          "path": "services/init/standard/init_firststage.c",
+          "sha256": "11197d839dbbb87f82e18c32d8d37dd44992405de05142d2002aed91d4c46966",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/openharmony-qemu/startup_init/41d893d0d4a57a4e8b416247cac18aafa850704f/services/init/standard/init_firststage.c"
+        },
+        {
+          "bytes": 1678,
+          "path": "services/init/standard/init_mount.c",
+          "sha256": "9e3e79960a65872bfabe67d9a088e77f78165127cd9f2daf50eb609ae5accdd0",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/openharmony-qemu/startup_init/41d893d0d4a57a4e8b416247cac18aafa850704f/services/init/standard/init_mount.c"
+        },
+        {
+          "bytes": 20011,
+          "path": "services/param/linux/param_service.c",
+          "sha256": "67b4cecc49342772ccc9748a05b4c2b41e2b4166af90aa92100d05738b4adee6",
+          "status": 200,
+          "url": "https://raw.githubusercontent.com/openharmony-qemu/startup_init/41d893d0d4a57a4e8b416247cac18aafa850704f/services/param/linux/param_service.c"
+        }
+      ],
+      "license": "Apache-2.0",
+      "repo": "openharmony-qemu/startup_init",
+      "url": "https://github.com/openharmony-qemu/startup_init"
+    }
+  ],
+  "schema": "r97_public_source_index_v1",
+  "total_bytes": 492527
+}

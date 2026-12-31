@@ -1,0 +1,6 @@
+{
+  "modelVersion": "5.0.0",
+  "description": "HarmonySwitch companion app for HarmonyOS 7 dual-OS switching via HarmonyBoot v43r12",
+  "dependencies": {},
+  "devDependencies": {}
+}

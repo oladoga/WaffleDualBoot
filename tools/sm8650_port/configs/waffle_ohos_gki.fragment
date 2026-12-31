@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# OnePlus 12 (waffle / SM8650 / pineapple) OpenHarmony / Oniro GKI 6.1 fragment
+# Layered over:
+#   arch/arm64/configs/gki_defconfig
+#   arch/arm64/configs/vendor/pineapple_GKI.config
+#
+# KMI preservation contract (stock vendor_boot + vendor_dlkm + system_dlkm):
+#   - ZERO layout mutations to struct task_struct, struct binder_transaction,
+#     struct binder_thread, struct dma_buf, struct mm_struct, or struct inode.
+#   - ZERO CONFIG_MODVERSIONS CRC drift on android/abi_gki_aarch64_qcom and
+#     android/abi_gki_aarch64_oplus symbols.
+#   - CONFIG_CGROUP_PIDS MUST remain disabled: enabling it increments
+#     CGROUP_SUBSYS_COUNT (include/linux/cgroup_subsys.h), altering
+#     struct css_set inside task_struct and shifting KMI CRCs. Stock OnePlus 12
+#     Android 16 kernel also ships with CONFIG_CGROUP_PIDS unset.
+
+# ---------------------------------------------------------------------------
+# 1. Native PID 1 + Halium androidd container primitives (KMI-verified safe)
+# ---------------------------------------------------------------------------
+# gki_defconfig ships `# CONFIG_PID_NS is not set`, whereas live OnePlus 12
+# Android 16 boots with PID_NS=y and USER_NS=y (verified zero struct delta in
+# include/linux/pid_namespace.h and include/linux/cred.h).
+CONFIG_PID_NS=y
+CONFIG_USER_NS=y
+CONFIG_DEVTMPFS=y
+CONFIG_TMPFS_XATTR=y
+CONFIG_TMPFS_POSIX_ACL=y
+# CONFIG_CGROUP_PIDS is not set
+
+# ---------------------------------------------------------------------------
+# 2. Stage-1 KMI-safe OpenHarmony core drivers (built-in vmlinux, 0 exports)
+# ---------------------------------------------------------------------------
+# Out-of-task_struct RCU hash table (drivers/accesstokenid/access_token_store.c)
+CONFIG_ACCESS_TOKENID=y
+# Out-of-binder_transaction / binder_thread sharded RCU+spinlock side-table
+# (drivers/android/binder_token_store.c) — avoids the SM8650 Binder KMI Trap.
+CONFIG_BINDER_SENDER_INFO=y
+
+# ---------------------------------------------------------------------------
+# 3. Filesystem & crypto readiness (EROFS / F2FS / HarmonyOS 6 compatibility)
+# ---------------------------------------------------------------------------
+CONFIG_EROFS_FS_XATTR=y
+CONFIG_EROFS_FS_POSIX_ACL=y
+CONFIG_EROFS_FS_SECURITY=y
+CONFIG_EROFS_FS_ZIP=y
+CONFIG_EROFS_FS_ZIP_LZMA=y
+CONFIG_CRYPTO_ECDSA=y
+
+# ---------------------------------------------------------------------------
+# 4. Explicitly disabled KMI-hostile / unneeded subsystems
+# ---------------------------------------------------------------------------
+# Mutating struct dma_buf would break 16 QCOM dma_buf_* KMI symbols.
+# CONFIG_DMABUF_PROCESS_INFO is not set
+# Oniro runs 100% UHDF on GKI 6.1 devices; KHDF is not required.
+# CONFIG_DRIVERS_HDF is not set
+# Cross-device encrypted HMDFS is unused on single-device bring-up.
+# CONFIG_HMDFS_FS_ENCRYPTION is not set
+
+# ---------------------------------------------------------------------------
+# 5. Stage-2 Oniro GKI 6.1 drivers (uncomment after staging hmdfs.patch,
+#    ohos-fs-staged.patch, ohos-dfx-staged.patch, ohos-usb-f-generic.patch)
+# ---------------------------------------------------------------------------
+# CONFIG_HILOG=y
+# CONFIG_HILOG_BUFFER_SIZE=4096
+# CONFIG_HIEVENT=y
+# CONFIG_BBOX_BUFFER_SIZE=2048
+# CONFIG_HMDFS_FS=y
+# CONFIG_HMDFS_FS_PERMISSION=y
+# CONFIG_SHARE_FS=y
+# CONFIG_EPFS=y
+# CONFIG_SECURITY_PATH=y
+# CONFIG_SECURITY_DEC=y
+# CONFIG_SECURITY_DEC_DEVELOP=y
+# CONFIG_HISYSEVENT=y
+# CONFIG_DFX_ZEROHUNG=y
+# CONFIG_DFX_HUNGTASK=y
+# CONFIG_DFX_HUNGTASK_USER=y
+# CONFIG_BLACKBOX=y
+# CONFIG_BLACKBOX_LOG_ROOT_PATH="/data/log/bbox"
+# CONFIG_BLACKBOX_LOG_PART_REPRESENTATIVE="/data"
+# CONFIG_UNIFIED_COLLECTION=y
+# CONFIG_DRIVERS_HDF_USB_F_GENERIC=y

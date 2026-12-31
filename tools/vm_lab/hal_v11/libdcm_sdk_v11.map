@@ -1,0 +1,21 @@
+{
+  global:
+    DcmAnonymousAttestKey;
+    DcmLocalAnonymousAttestKey;
+    DcmApplyAnonymousAttestKey;
+    DcmAttestIds;
+    DcmAttestIdsCompat;
+    DcmAttestIdsEx;
+    DcmAttestSecInfo;
+    DcmCertUpdate;
+    DcmEnrollDevCert;
+    DcmGetCertAvailableState;
+    DcmGetDeviceToken;
+    DcmGetProvisionedInfoStatus;
+    DcmInitCertChain;
+    DcmInitCertChainByCertCount;
+    DcmFreeCertChain;
+    DcmFreeBlob;
+  local:
+    *;
+};

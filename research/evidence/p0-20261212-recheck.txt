@@ -1,0 +1,203 @@
+UTC 2026-12-12T15:57:22+00:00 | user-requested P0 recheck | serial omitted | no guest code
+$ adb devices -l
+<redacted> device usb:1048576X product:CPH2581 model:CPH2581 device:OP595DL1 transport_id:4
+
+$ adb -t 4 shell 'for i in ro.product.brand ro.product.model ro.product.name ro.product.device ro.product.board ro.product.vendor.device ro.board.platform ro.soc.model ro.product.cpu.abilist ro.build.version.release ro.build.version.sdk ro.build.version.security_patch ro.build.id ro.build.display.id ro.boot.verifiedbootstate ro.boot.flash.locked sys.boot_completed; do echo "$i=$(getprop "$i")"; done; uname -srmv; cat /proc/version; getconf PAGE_SIZE; id; getenforce; pidof system_server; command -v su; command -v unshare'
+ro.product.brand=OnePlus
+ro.product.model=CPH2581
+ro.product.name=CPH2581
+ro.product.device=OP595DL1
+ro.product.board=pineapple
+ro.product.vendor.device=OP595DL1
+ro.board.platform=pineapple
+ro.soc.model=SM8650
+ro.product.cpu.abilist=arm64-v8a
+ro.build.version.release=16
+ro.build.version.sdk=36
+ro.build.version.security_patch=2026-10-01
+ro.build.id=BP2A.250605.015
+ro.build.display.id=CPH2581_16.0.10.601(EX01)
+ro.boot.verifiedbootstate=green
+ro.boot.flash.locked=1
+sys.boot_completed=1
+Linux 6.1.157-android14-11-o-g7a7ae28e849b-dirty #1 SMP PREEMPT Fri Oct 30 03:06:06 UTC 2026 aarch64
+Linux version 6.1.157-android14-11-o-g7a7ae28e849b-dirty (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Fri Oct 30 03:06:06 UTC 2026
+4096
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+Enforcing
+3596
+/system/bin/su
+/system/bin/unshare
+[rc=0]
+
+$ adb -t 4 shell 'su -c '"'"'id; grep -E "^(CapEff|CapBnd|NoNewPrivs|Seccomp|NSpid):" /proc/self/status; ls -l /proc/self/ns/; ls -l /proc/1/ns/; grep -E "^(MemTotal|MemAvailable|SwapTotal|SwapFree|Shmem):" /proc/meminfo; cat /proc/swaps; for i in /sys/block/zram*; do echo "$i"; for j in disksize backing_dev bd_stat writeback_limit_enable writeback_limit; do echo "[$j]"; cat "$i/$j" 2>&1; echo "read_rc=$?"; done; done'"'"''
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+NSpid:	16319
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+NoNewPrivs:	0
+Seccomp:	0
+total 0
+lrwxrwxrwx 1 root root 0 2026-12-12 23:57 cgroup -> cgroup:[4026531835]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:57 ipc -> ipc:[4026531839]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:57 mnt -> mnt:[4026532853]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:57 net -> net:[4026531840]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:57 pid -> pid:[4026531836]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:57 pid_for_children -> pid:[4026531836]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:57 time -> time:[4026531834]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:57 time_for_children -> time:[4026531834]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:57 user -> user:[4026531837]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:57 uts -> uts:[4026531838]
+total 0
+lrwxrwxrwx 1 root root 0 2026-12-12 23:56 cgroup -> cgroup:[4026531835]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:56 ipc -> ipc:[4026531839]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:56 mnt -> mnt:[4026532853]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:56 net -> net:[4026531840]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:56 pid -> pid:[4026531836]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:56 pid_for_children -> pid:[4026531836]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:56 time -> time:[4026531834]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:56 time_for_children -> time:[4026531834]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:56 user -> user:[4026531837]
+lrwxrwxrwx 1 root root 0 2026-12-12 23:56 uts -> uts:[4026531838]
+MemTotal:       15568120 kB
+MemAvailable:   10556920 kB
+SwapTotal:      10485756 kB
+SwapFree:        9372412 kB
+Shmem:             19768 kB
+Filename				Type		Size		Used		Priority
+/dev/block/zram0                        partition	10485756	1113344		32758
+/sys/block/zram0
+[disksize]
+10737418240
+read_rc=0
+[backing_dev]
+
+read_rc=0
+[bd_stat]
+cat: /sys/block/zram0/bd_stat: No such file or directory
+read_rc=1
+[writeback_limit_enable]
+cat: /sys/block/zram0/writeback_limit_enable: No such file or directory
+read_rc=1
+[writeback_limit]
+cat: /sys/block/zram0/writeback_limit: No such file or directory
+read_rc=1
+[rc=0]
+
+$ adb -t 4 shell 'su -c '"'"'cat /proc/cgroups; cat /proc/self/cgroup; grep -E "(binder|tmpfs|cgroup|overlay|proc|sysfs)" /proc/filesystems; grep -E " - (binder|cgroup2?) | / / | / /dev " /proc/1/mountinfo; for f in /sys/fs/cgroup/cgroup.controllers /sys/fs/cgroup/cgroup.subtree_control /dev/memcg/memory.limit_in_bytes /dev/memcg/memory.memsw.limit_in_bytes /dev/memcg/memory.use_hierarchy /proc/sys/user/max_pid_namespaces /proc/sys/user/max_user_namespaces /proc/sys/user/max_mnt_namespaces; do echo "[$f]"; cat "$f" 2>&1; echo "read_rc=$?"; done; ls -ld /dev/binderfs /dev/binder /dev/hwbinder /dev/vndbinder; ls -d /dev/access* /dev/hdf* 2>&1'"'"''
+#subsys_name	hierarchy	num_cgroups	enabled
+cpuset	3	16	1
+cpu	2	29	1
+cpuacct	0	403	1
+blkio	1	6	1
+memory	4	42	1
+freezer	5	3	1
+net_prio	0	403	1
+5:freezer:/
+4:memory:/apps
+3:cpuset:/
+2:cpu:/
+1:blkio:/
+0::/
+nodev	sysfs
+nodev	tmpfs
+nodev	proc
+nodev	cgroup
+nodev	cgroup2
+nodev	overlay
+nodev	binder
+53 52 254:22 / / ro,relatime shared:1 - erofs /dev/block/dm-22 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+54 53 0:18 / /dev rw,nosuid,relatime shared:2 - tmpfs tmpfs rw,seclabel,size=7766140k,nr_inodes=1941535,mode=755
+83 54 0:34 / /dev/blkio rw,nosuid,nodev,noexec,relatime shared:27 - cgroup none rw,blkio
+85 57 0:35 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime shared:28 - cgroup2 none rw,memory_recursiveprot
+87 54 0:36 / /dev/cpuctl rw,nosuid,nodev,noexec,relatime shared:29 - cgroup none rw,cpu
+89 54 0:37 / /dev/cpuset rw,nosuid,nodev,noexec,relatime shared:30 - cgroup none rw,cpuset,noprefix,cpuset_v2_mode
+91 54 0:38 / /dev/memcg rw,nosuid,nodev,noexec,relatime shared:31 - cgroup none rw,memory
+130 54 0:40 / /dev/binderfs rw,relatime shared:40 - binder binder rw,max=1048576,stats=global
+307 54 0:87 / /dev/freezer rw,relatime shared:68 - cgroup none rw,freezer
+[/sys/fs/cgroup/cgroup.controllers]
+read_rc=0
+[/sys/fs/cgroup/cgroup.subtree_control]
+read_rc=0
+[/dev/memcg/memory.limit_in_bytes]
+9223372036854771712
+read_rc=0
+[/dev/memcg/memory.memsw.limit_in_bytes]
+9223372036854771712
+read_rc=0
+[/dev/memcg/memory.use_hierarchy]
+1
+read_rc=0
+[/proc/sys/user/max_pid_namespaces]
+58159
+read_rc=0
+[/proc/sys/user/max_user_namespaces]
+58159
+read_rc=0
+[/proc/sys/user/max_mnt_namespaces]
+58159
+read_rc=0
+lrwxrwxrwx 1 root root 20 1970-01-12 09:59 /dev/binder -> /dev/binderfs/binder
+drwxr-xr-x 4 root root  0 1970-01-12 09:59 /dev/binderfs
+lrwxrwxrwx 1 root root 22 1970-01-12 09:59 /dev/hwbinder -> /dev/binderfs/hwbinder
+lrwxrwxrwx 1 root root 23 1970-01-12 09:59 /dev/vndbinder -> /dev/binderfs/vndbinder
+ls: /dev/access*: No such file or directory
+ls: /dev/hdf*: No such file or directory
+[rc=1]
+
+$ adb -t 4 exec-out 'cat /proc/config.gz' | [Mac: decompress, hash, select lines]
+uncompressed_sha256=e59c1fd7061fe01ec3b509639681b73e5270d2a0dbbc37e7df9eae81d7f68d4b
+# CONFIG_SYSVIPC is not set
+CONFIG_POSIX_MQUEUE=y
+CONFIG_IKCONFIG_PROC=y
+CONFIG_CGROUPS=y
+CONFIG_MEMCG=y
+CONFIG_CGROUP_SCHED=y
+# CONFIG_CGROUP_PIDS is not set
+CONFIG_CPUSETS=y
+CONFIG_CGROUP_BPF=y
+CONFIG_NAMESPACES=y
+CONFIG_UTS_NS=y
+CONFIG_TIME_NS=y
+CONFIG_IPC_NS=y
+CONFIG_USER_NS=y
+CONFIG_PID_NS=y
+CONFIG_NET_NS=y
+CONFIG_SHMEM=y
+CONFIG_ARM64_4K_PAGES=y
+# CONFIG_ARM64_16K_PAGES is not set
+# CONFIG_ARM64_64K_PAGES is not set
+CONFIG_SECCOMP=y
+CONFIG_SECCOMP_FILTER=y
+CONFIG_BINFMT_ELF=y
+CONFIG_SWAP=y
+CONFIG_MEMFD_ASHMEM_SHIM=y
+# CONFIG_DEVTMPFS is not set
+CONFIG_ZRAM=m
+# CONFIG_ZRAM_WRITEBACK is not set
+CONFIG_ASHMEM=y
+CONFIG_ANDROID_BINDER_IPC=y
+CONFIG_ANDROID_BINDERFS=y
+CONFIG_ANDROID_BINDER_DEVICES="binder,hwbinder,vndbinder"
+# CONFIG_ANDROID_BINDER_IPC_SELFTEST is not set
+CONFIG_OVERLAY_FS=y
+CONFIG_TMPFS=y
+CONFIG_TMPFS_POSIX_ACL=y
+CONFIG_TMPFS_XATTR=y
+# CONFIG_TMPFS_INODE64 is not set
+CONFIG_MEMFD_CREATE=y
+CONFIG_EROFS_FS=y
+CONFIG_SECURITY_SELINUX=y
+[rc=0]
+
+$ adb -t 4 exec-out 'su -c '"'"'cat /sys/kernel/notes'"'"'' | [Mac: parse LE ELF notes; 4-byte align]
+bytes=84 hex=0600000001000000000100004c696e7578000000000000000600000004000000010100004c696e757800000000000000040000001400000003000000474e5500d3d61f252e1a58931404f4b397271879fc9af025
+GNU Build ID: d3d61f252e1a58931404f4b397271879fc9af025
+
+$ adb -t 4 shell 'getprop sys.boot_completed; pidof system_server; getenforce; su -c id'
+1
+3596
+Enforcing
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+[rc=0]
+UTC 2026-12-12T15:57:23+00:00

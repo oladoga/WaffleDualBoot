@@ -1,0 +1,1186 @@
+{
+  "schema": "r104_sources_v1",
+  "fetched_utc": "2026-12-16T01:29:27Z",
+  "method": "public read-only HTTPS GET exact commits and GitHub API metadata/issue/commit search only; no upload, no upstream script execution, no binary/image pull; R97/R101/R102/R103 caches and R104 exact-commit source cache verified; no commercial content in sources JSON",
+  "cache_verification": {
+    "r97": {
+      "files_sha256_match": 35,
+      "files_total": 35,
+      "sources_json": "research/vm-port/sources.json"
+    },
+    "r101": {
+      "files_sha256_match": 35,
+      "files_total": 35,
+      "sources_json": "research/vm-port/r101-sources.json"
+    },
+    "r102": {
+      "files_sha256_match": 27,
+      "files_total": 27,
+      "sources_json": "research/vm-port/r102-sources.json"
+    },
+    "r103": {
+      "files_sha256_match": 39,
+      "files_total": 39,
+      "sources_json": "research/vm-port/r103-sources.json"
+    }
+  },
+  "cache_verification_r104": {
+    "files": 21,
+    "all_sha256_match": true,
+    "total_bytes": 435069
+  },
+  "sources_count": 48,
+  "new_sources_count": 21,
+  "reused_sources_count": 27,
+  "sources": [
+    {
+      "repo": "openharmony/startup_init",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "commit_date_utc": "2026-05-22T08:11:15Z",
+      "path": "services/init/init_service_manager.c",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/init/init_service_manager.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 53390,
+      "sha256": "f5baf6100095edc98a0e83463ba018f458c9651ef8bc6e9575fd6ce15f4bed23",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__startup_init/services__init__init_service_manager.c",
+      "license": "Apache-2.0",
+      "line_numbers": {
+        "GetGid": "281-296",
+        "GetServiceGids": "298-341",
+        "ParseOneService": "1024-1041",
+        "single_gid_error": "320-322",
+        "array_gid_warning": "329-331",
+        "array_fallback_uid_if_zero": "336-339",
+        "uid_failure": "1036-1039"
+      },
+      "purpose": "OH6 single-valued GID failure returns failure and outer error; array GID loop logs :331 warning and continues, falls back to UID when no member resolves; cannot infer individual member identity from warning disappearance",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "OH6 public source only; commercial binary/ABI and log tag line numbers may differ due macros; static semantic reference only, not proof of commercial execution, group read or GID correctness"
+    },
+    {
+      "repo": "openharmony/startup_init",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "commit_date_utc": "2026-05-22T08:11:15Z",
+      "path": "services/utils/init_utils.c",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/utils/init_utils.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 26421,
+      "sha256": "73ef6cecf3a632960ba7bd319ae2228e44922a663d7a22e97e9b6130535cd6ea",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__startup_init/services__utils__init_utils.c",
+      "license": "Apache-2.0",
+      "line_numbers": {
+        "CheckDigit": "73-84",
+        "DecodeUid": "86-107",
+        "DecodeGid": "109-132"
+      },
+      "purpose": "OH6 DecodeUid uses getpwnam; DecodeGid uses getgrnam then getgrent loop/open /etc/group fallback; returns -1 if unresolved",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "OH6 public source only; commercial binary/ABI and log tag line numbers may differ due macros; static semantic reference only, not proof of commercial execution, group read or GID correctness"
+    },
+    {
+      "repo": "openharmony/startup_init",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "commit_date_utc": "2026-05-22T08:11:15Z",
+      "path": "services/init/init_common_cmds.c",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/init/init_common_cmds.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 25910,
+      "sha256": "34a394ff00d72e71173699b50627292e196d34cd2b1750024aa3c70b18f61e26",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__startup_init/services__init__init_common_cmds.c",
+      "license": "Apache-2.0",
+      "line_numbers": {
+        "SetOwner": "318-329",
+        "DoChown": "331-340",
+        "SetOwner_log_uid_325": "325",
+        "SetOwner_log_gid_327": "327",
+        "owner_failure_direct": "337",
+        "owner_failure_do_chown": "381-383",
+        "mkdir_failure": "356",
+        "mode_failure": "399"
+      },
+      "purpose": "OH6 SetOwner invalid uid/gid message/tag lines, owner/mkdir/mode failure logging; source-line signatures only, log counts not attributed to group table",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "OH6 public source only; commercial binary/ABI and log tag line numbers may differ due macros; static semantic reference only, not proof of commercial execution, group read or GID correctness"
+    },
+    {
+      "repo": "openharmony/startup_init",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "commit_date_utc": "2026-05-22T08:11:15Z",
+      "path": "services/init/init_common_service.c",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/init/init_common_service.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 40629,
+      "sha256": "b57fc88e6bec73186dda84c560144daa9f6fbc14ffe1473c0b9ea341421d8d93",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__startup_init/services__init__init_common_service.c",
+      "license": "Apache-2.0",
+      "line_numbers": {
+        "ServiceSetGid": "169-187",
+        "IsServiceInvalid": "649-666",
+        "ServiceStart": "668-680",
+        "starting": "676",
+        "pathargs_invalid": "662",
+        "is_service_invalid_failure": "678"
+      },
+      "purpose": "OH6 service GID set/fallback, IsServiceInvalid path check and ServiceStart starting/path argument failure ordering",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "OH6 public source only; commercial binary/ABI and log tag line numbers may differ due macros; static semantic reference only, not proof of commercial execution, group read or GID correctness"
+    },
+    {
+      "repo": "openharmony/startup_init",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "commit_date_utc": "2026-05-22T08:11:15Z",
+      "path": "services/init/init_config.c",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/init/init_config.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 4912,
+      "sha256": "d5ebb51ec615cf2171e8d653f6c6b45a7023851efccb5b8363e09f5e5f15de30",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__startup_init/services__init__init_config.c",
+      "license": "Apache-2.0",
+      "line_numbers": {
+        "ParseInitCfg": "52-66",
+        "ReadConfig": "103-129"
+      },
+      "purpose": "OH6 top-level /etc/init.cfg read/parse error context",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "OH6 public source only; commercial binary/ABI and log tag line numbers may differ due macros; static semantic reference only, not proof of commercial execution, group read or GID correctness"
+    },
+    {
+      "repo": "openharmony/startup_init",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "commit_date_utc": "2026-05-22T08:11:15Z",
+      "path": "services/init/standard/init_service.c",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/init/standard/init_service.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 7753,
+      "sha256": "39f5f8576b27a908d090064c18c3eb39ba180367e58e5f410b322c50ea90e916",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__startup_init/services__init__standard__init_service.c",
+      "license": "Apache-2.0",
+      "line_numbers": {
+        "ServiceExec": "117-120",
+        "gettotkenid_failed": "175"
+      },
+      "purpose": "OH6 ServiceExec and NativeToken gettok failure log points",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "OH6 public source only; commercial binary/ABI and log tag line numbers may differ due macros; static semantic reference only, not proof of commercial execution, group read or GID correctness"
+    },
+    {
+      "repo": "openharmony/startup_init",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "commit_date_utc": "2026-05-22T08:11:15Z",
+      "path": "services/modules/crashhandler/crash_handler.c",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/modules/crashhandler/crash_handler.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 2690,
+      "sha256": "6c737a07c71cc7192f3d9455dea5fbea08896b259cf5e0bf1e135bcf277b3560",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__startup_init/services__modules__crashhandler__crash_handler.c",
+      "license": "Apache-2.0",
+      "line_numbers": {
+        "DoCriticalInit": "56-68",
+        "SignalHandler": "70-80"
+      },
+      "purpose": "OH6 PID1 crash_handler begin/end log points; request is not kernel panic and specific signal unknown unless logged",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "OH6 public source only; commercial binary/ABI and log tag line numbers may differ due macros; static semantic reference only, not proof of commercial execution, group read or GID correctness"
+    },
+    {
+      "repo": "openharmony/startup_init",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "commit_date_utc": "2026-05-22T08:11:15Z",
+      "path": "services/init/standard/init_reboot.c",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/init/standard/init_reboot.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 1468,
+      "sha256": "b971f699845a0ce1dc066482210e03c6952abeddd51dac7b4979f8af8172be2b",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__startup_init/services__init__standard__init_reboot.c",
+      "license": "Apache-2.0",
+      "line_numbers": {
+        "ExecReboot": "22-34",
+        "ExecReboot_log": "24"
+      },
+      "purpose": "OH6 ExecReboot panic request log point; not kernel panic",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "OH6 public source only; commercial binary/ABI and log tag line numbers may differ due macros; static semantic reference only, not proof of commercial execution, group read or GID correctness"
+    },
+    {
+      "repo": "openharmony-qemu/startup_init",
+      "commit": "41d893d0d4a57a4e8b416247cac18aafa850704f",
+      "commit_date_utc": "2026-11-13T15:51:19Z",
+      "path": "services/init/init_service_manager.c",
+      "url": "https://raw.githubusercontent.com/openharmony-qemu/startup_init/41d893d0d4a57a4e8b416247cac18aafa850704f/services/init/init_service_manager.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 56748,
+      "sha256": "07d56f3a3b44fa678b866c6b13f8e7771abfa29dffaf0256518b7b4525b5e644",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony-qemu__startup_init/services__init__init_service_manager.c",
+      "license": "Apache-2.0",
+      "line_numbers": {
+        "GetGid": "282-297",
+        "GetServiceGids": "299-342",
+        "single_gid_error": "322-323",
+        "array_gid_warning": "331-333",
+        "array_fallback_uid_if_zero": "337-339",
+        "ParseOneService": "1087-1102",
+        "uid_failure": "1099-1102",
+        "failed_get_gid": "1100-1102"
+      },
+      "purpose": "QEMU variant warning text is \"failed get gid.\" at :332 vs OH6 \"failed to get gid.\" at :331; ParseOneService failure lines :1100/:1102 vs OH6 :1037/:1039; must be counted separately",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "OpenHarmony QEMU 7.0 variant source only; fork may differ from OH6 commercial; used solely to separate message/line signatures, not as commercial measurement"
+    },
+    {
+      "repo": "openharmony-qemu/startup_init",
+      "commit": "41d893d0d4a57a4e8b416247cac18aafa850704f",
+      "commit_date_utc": "2026-11-13T15:51:19Z",
+      "path": "services/utils/init_utils.c",
+      "url": "https://raw.githubusercontent.com/openharmony-qemu/startup_init/41d893d0d4a57a4e8b416247cac18aafa850704f/services/utils/init_utils.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 26440,
+      "sha256": "81742ac47d6bc95d68e04354c51d43d4ada21f6414085a9000c2de8f31fd0dfc",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony-qemu__startup_init/services__utils__init_utils.c",
+      "license": "Apache-2.0",
+      "line_numbers": {
+        "DecodeUid": "86-107",
+        "DecodeGid": "109-132"
+      },
+      "purpose": "QEMU variant DecodeUid/DecodeGid same getpwnam/getgrnam/getgrent semantics at comparable lines",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "OpenHarmony QEMU 7.0 variant source only; fork may differ from OH6 commercial; used solely to separate message/line signatures, not as commercial measurement"
+    },
+    {
+      "repo": "openharmony-qemu/startup_init",
+      "commit": "41d893d0d4a57a4e8b416247cac18aafa850704f",
+      "commit_date_utc": "2026-11-13T15:51:19Z",
+      "path": "services/init/init_common_cmds.c",
+      "url": "https://raw.githubusercontent.com/openharmony-qemu/startup_init/41d893d0d4a57a4e8b416247cac18aafa850704f/services/init/init_common_cmds.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 27424,
+      "sha256": "01dd92801715ae09aea95264eceda595a8ffd1d63f74625a88f4809be67a827a",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony-qemu__startup_init/services__init__init_common_cmds.c",
+      "license": "Apache-2.0",
+      "line_numbers": {
+        "SetOwner": "318-329",
+        "owner_failure_direct": "335-337",
+        "owner_failure_do_chown": "388-390",
+        "mkdir_failure": "356-362"
+      },
+      "purpose": "QEMU variant SetOwner/owner failure message wording and line differences; reference only",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "OpenHarmony QEMU 7.0 variant source only; fork may differ from OH6 commercial; used solely to separate message/line signatures, not as commercial measurement"
+    },
+    {
+      "repo": "openharmony-qemu/startup_init",
+      "commit": "41d893d0d4a57a4e8b416247cac18aafa850704f",
+      "commit_date_utc": "2026-11-13T15:51:19Z",
+      "path": "services/init/init_common_service.c",
+      "url": "https://raw.githubusercontent.com/openharmony-qemu/startup_init/41d893d0d4a57a4e8b416247cac18aafa850704f/services/init/init_common_service.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 41702,
+      "sha256": "96fee78297f21516b35191c0104660992a9c282dad55288be26e2d58323f019a",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony-qemu__startup_init/services__init__init_common_service.c",
+      "license": "Apache-2.0",
+      "line_numbers": {
+        "ServiceSetGid": "173-191",
+        "IsServiceInvalid": "670-686",
+        "ServiceStart": "703-715",
+        "pathargs_invalid": "683"
+      },
+      "purpose": "QEMU variant service GID/path check ordering; reference only",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "OpenHarmony QEMU 7.0 variant source only; fork may differ from OH6 commercial; used solely to separate message/line signatures, not as commercial measurement"
+    },
+    {
+      "repo": "openharmony/third_party_musl",
+      "commit": "50b8006bc29b8c14dee54dc0e11247da90820857",
+      "commit_date_utc": "2026-05-09T02:07:37Z",
+      "path": "src/passwd/getgr_a.c",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_musl/50b8006bc29b8c14dee54dc0e11247da90820857/src/passwd/getgr_a.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 3384,
+      "sha256": "03d7c5a2f2454d0ccf69012e4c9335daec18e71be130efd19e619358846c39d9",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__third_party_musl/src__passwd__getgr_a.c",
+      "license": "MIT (musl COPYRIGHT)",
+      "line_numbers": {
+        "__getgr_a": "20-169",
+        "fopen_etc_group": "29",
+        "scan": "35-40"
+      },
+      "purpose": "musl group name/gid lookup opens /etc/group and scans lines",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "musl public source only; /etc/group resolution semantics reference; commercial musl build/binary not executed or proven identical"
+    },
+    {
+      "repo": "openharmony/third_party_musl",
+      "commit": "50b8006bc29b8c14dee54dc0e11247da90820857",
+      "commit_date_utc": "2026-05-09T02:07:37Z",
+      "path": "src/passwd/getgrent.c",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_musl/50b8006bc29b8c14dee54dc0e11247da90820857/src/passwd/getgrent.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 684,
+      "sha256": "9a6224b69411057be4c9cb1801a9bf00f22a69c2c870650d04fb2380e1e52f01",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__third_party_musl/src__passwd__getgrent.c",
+      "license": "MIT (musl COPYRIGHT)",
+      "line_numbers": {
+        "getgrent": "15-23",
+        "getgrgid": "25-31",
+        "getgrnam": "33-39"
+      },
+      "purpose": "musl getgrent/getgrnam open /etc/group through stateful stream or __getgr_a",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "musl public source only; /etc/group resolution semantics reference; commercial musl build/binary not executed or proven identical"
+    },
+    {
+      "repo": "openharmony/third_party_musl",
+      "commit": "50b8006bc29b8c14dee54dc0e11247da90820857",
+      "commit_date_utc": "2026-05-09T02:07:37Z",
+      "path": "src/passwd/getgrent_a.c",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_musl/50b8006bc29b8c14dee54dc0e11247da90820857/src/passwd/getgrent_a.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 1234,
+      "sha256": "1bef36dae5c8c3ad4d82d65a872c13f6b252fa74d44dcffccf20c6230c851a81",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__third_party_musl/src__passwd__getgrent_a.c",
+      "license": "MIT (musl COPYRIGHT)",
+      "line_numbers": {
+        "__getgrent_a": "11-67",
+        "parse_line": "29-40",
+        "member_split": "43-62"
+      },
+      "purpose": "musl group parser reads colon-separated name/passwd/gid/members from stream line",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "musl public source only; /etc/group resolution semantics reference; commercial musl build/binary not executed or proven identical"
+    },
+    {
+      "repo": "openharmony/third_party_musl",
+      "commit": "50b8006bc29b8c14dee54dc0e11247da90820857",
+      "commit_date_utc": "2026-05-09T02:07:37Z",
+      "path": "src/passwd/getpw_a.c",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_musl/50b8006bc29b8c14dee54dc0e11247da90820857/src/passwd/getpw_a.c",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 3217,
+      "sha256": "197786fd9aac474f6087faf1e3a00f0b74071753bdb5c5326475cd97c8ed3bb5",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__third_party_musl/src__passwd__getpw_a.c",
+      "license": "MIT (musl COPYRIGHT)",
+      "line_numbers": {
+        "__getpw_a": "20-142",
+        "fopen_passwd": "30"
+      },
+      "purpose": "musl passwd lookup opens /etc/passwd; same family as group lookup",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "musl public source only; /etc/group resolution semantics reference; commercial musl build/binary not executed or proven identical"
+    },
+    {
+      "repo": "openharmony/third_party_musl",
+      "commit": "50b8006bc29b8c14dee54dc0e11247da90820857",
+      "commit_date_utc": "2026-05-09T02:07:37Z",
+      "path": "BUILD.gn",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_musl/50b8006bc29b8c14dee54dc0e11247da90820857/BUILD.gn",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 13324,
+      "sha256": "e8b3832b8043a93854a556f9f01417f42857a1699a3613b58ef17a914b70c57e",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__third_party_musl/BUILD.gn",
+      "license": "MIT (musl COPYRIGHT)",
+      "line_numbers": {
+        "musl_template_import": "source list build"
+      },
+      "purpose": "OHOS musl build entry reference",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "musl public source only; /etc/group resolution semantics reference; commercial musl build/binary not executed or proven identical"
+    },
+    {
+      "repo": "openharmony/third_party_musl",
+      "commit": "50b8006bc29b8c14dee54dc0e11247da90820857",
+      "commit_date_utc": "2026-05-09T02:07:37Z",
+      "path": "musl_src.gni",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_musl/50b8006bc29b8c14dee54dc0e11247da90820857/musl_src.gni",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 70837,
+      "sha256": "2a207d6936ef45de843868fd4d5c86f8cbfd53f73ccfeddda9419c71bdd61a4a",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__third_party_musl/musl_src.gni",
+      "license": "MIT (musl COPYRIGHT)",
+      "line_numbers": {
+        "passwd_sources": "987-1006"
+      },
+      "purpose": "OHOS musl source list includes passwd lookup sources; build manifest reference only",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "musl public source only; /etc/group resolution semantics reference; commercial musl build/binary not executed or proven identical"
+    },
+    {
+      "repo": "openharmony/third_party_musl",
+      "commit": "50b8006bc29b8c14dee54dc0e11247da90820857",
+      "commit_date_utc": "2026-05-09T02:07:37Z",
+      "path": "COPYRIGHT",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_musl/50b8006bc29b8c14dee54dc0e11247da90820857/COPYRIGHT",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__third_party_musl/COPYRIGHT",
+      "license": "MIT (musl COPYRIGHT)",
+      "line_numbers": {},
+      "purpose": "musl license/notice text",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "musl public source only; /etc/group resolution semantics reference; commercial musl build/binary not executed or proven identical"
+    },
+    {
+      "repo": "openharmony/startup_init",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "commit_date_utc": "2026-05-22T08:11:15Z",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/LICENSE",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 10349,
+      "sha256": "9264a6b3c134511ccfcae48ed3808320688ae6933ec4fc547476a005095fc1ef",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony__startup_init/LICENSE",
+      "license": "Apache-2.0",
+      "line_numbers": {},
+      "purpose": "OH6 startup_init license text",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "Public license text only"
+    },
+    {
+      "repo": "openharmony-qemu/startup_init",
+      "commit": "41d893d0d4a57a4e8b416247cac18aafa850704f",
+      "commit_date_utc": "2026-11-13T15:51:19Z",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/openharmony-qemu/startup_init/41d893d0d4a57a4e8b416247cac18aafa850704f/LICENSE",
+      "retrieval": "github_raw_exact_commit_or_api_metadata",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "bytes": 10349,
+      "sha256": "9264a6b3c134511ccfcae48ed3808320688ae6933ec4fc547476a005095fc1ef",
+      "cache_path": "artifacts/r104/cache/sources/github/openharmony-qemu__startup_init/LICENSE",
+      "license": "Apache-2.0",
+      "line_numbers": {},
+      "purpose": "QEMU startup_init license text",
+      "platform": "Linux/OpenHarmony userspace source; host audit only",
+      "limitation": "Public license text only"
+    },
+    {
+      "bytes": 27078,
+      "cache_path": "artifacts/r103/cache/sources/github/security_access_token/nativetoken.c",
+      "commit": "53287abcc13b418c091154fdb629c37dcfa34ce6",
+      "license": "Apache-2.0",
+      "limitation": "OH6 public source; commercial log data directory mkdir errno13 and open errno2 are filesystem errors; cannot attribute to kernel Token ABI",
+      "line_numbers": {
+        "GetAccessTokenId": "856-901",
+        "LockNativeTokenFile": "782-815",
+        "UnlockNativeTokenFile": "817-833",
+        "invalid_fd_log": "820",
+        "lock_call": "867",
+        "open_fail_log": "786",
+        "unlock_call": "899"
+      },
+      "path": "interfaces/innerkits/nativetoken/src/nativetoken.c",
+      "purpose": "LockNativeTokenFile open failure logs Failed to open native token file errno; UnlockNativeTokenFile Invalid fd; GetAccessTokenId calls Lock then Unlock; file lock path not kernel Token ABI",
+      "repo": "openharmony/security_access_token",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "e851e9816d3aab3bec41ee545341f2a1c4dab95ebc91c4a863ebf783bc18a77f",
+      "url": "https://raw.githubusercontent.com/openharmony/security_access_token/53287abcc13b418c091154fdb629c37dcfa34ce6/interfaces/innerkits/nativetoken/src/nativetoken.c",
+      "reused_from": "r103",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "2025-11-20T11:23:30Z",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 10349,
+      "cache_path": "artifacts/r103/cache/sources/github/security_access_token/LICENSE",
+      "commit": "53287abcc13b418c091154fdb629c37dcfa34ce6",
+      "license": "Apache-2.0",
+      "limitation": "License only; does not grant commercial firmware rights",
+      "line_numbers": {},
+      "path": "LICENSE",
+      "purpose": "upstream license record",
+      "repo": "openharmony/security_access_token",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "9264a6b3c134511ccfcae48ed3808320688ae6933ec4fc547476a005095fc1ef",
+      "url": "https://raw.githubusercontent.com/openharmony/security_access_token/53287abcc13b418c091154fdb629c37dcfa34ce6/LICENSE",
+      "reused_from": "r103",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "2025-11-20T11:23:30Z",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 128295,
+      "cache_path": "artifacts/r103/cache/sources/gitcode/kernel_linux_6.6/fs/namespace.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0",
+      "limitation": "R70 public kernel source; commercial runtime behavior still must be verified in isolated VM; no host mount performed",
+      "line_numbers": {
+        "MS_BIND_branch": "3687-3692",
+        "__do_loopback": "2585-2610",
+        "clone_mnt": "1162-1240",
+        "do_loopback": "2612-2658",
+        "do_mount": "3702-...",
+        "main_review_127": "127",
+        "main_review_203": "203",
+        "main_review_1162": "1162",
+        "main_review_2585_2612": "2585-2612"
+      },
+      "path": "fs/namespace.c",
+      "purpose": "MS_BIND routes do_mount to do_loopback; __do_loopback/clone_mnt clones source mount flags (ro,nosuid,nodev,noexec) and shares superblock; do_mount signature",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "925d3aab3b7ab78ad3b8066580f7f0c046ce64fbdce6cc10c50f97cc6b436738",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/namespace.c",
+      "reused_from": "r103",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only",
+      "main_review_source_recheck_utc": "2026-12-16T02:01:08Z",
+      "main_review_source_recheck_note": "Main independently verified GitCode openharmony/kernel_linux_6.6@14c77f1541a53e814d89ad6dea5f7f211f9895a6 line refs; static kernel semantics reference only, not R104 device/authorization proof."
+    },
+    {
+      "bytes": 8301,
+      "cache_path": "artifacts/r103/cache/sources/gitcode/kernel_linux_6.6/fs/proc_namespace.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0",
+      "limitation": "R70 public kernel source; used to define exact mountinfo root/mountpoint/opts checks in shim",
+      "line_numbers": {
+        "id_dev_root": "143-148",
+        "mnt_flags_ro": "159-162",
+        "mountpoint": "151-156",
+        "show_mountinfo": "135-187",
+        "super_ro": "186",
+        "main_review_135_143": "135-143"
+      },
+      "path": "fs/proc_namespace.c",
+      "purpose": "show_mountinfo outputs mnt_id, parent id, dev, root field, mountpoint, mount flags ro/rw, optional opts, separator, fstype, source, superblock ro/rw",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "07a819793943c13b8423e43b33c6a623e64151213320c1ac3971477a5a19e718",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/proc_namespace.c",
+      "reused_from": "r103",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only",
+      "main_review_source_recheck_utc": "2026-12-16T02:01:08Z",
+      "main_review_source_recheck_note": "Main independently verified GitCode openharmony/kernel_linux_6.6@14c77f1541a53e814d89ad6dea5f7f211f9895a6 line refs; static kernel semantics reference only, not R104 device/authorization proof."
+    },
+    {
+      "bytes": 33866,
+      "cache_path": "artifacts/r102/cache/sources/github/third_party_selinux/libselinux/src/label_file.c",
+      "commit": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "Apache-2.0",
+      "limitation": "public source semantics; not commercial ABI/causality proof; reuse verified by cache SHA-256",
+      "line_numbers": {
+        "lookup": "1095-1111",
+        "read_specs": "..."
+      },
+      "path": "libselinux/src/label_file.c",
+      "purpose": "OH6 label_file regex/spec last-match semantics used by R101/R103 passwd label computation",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "reused_existing_cache",
+      "reused_from": "r103",
+      "sha256": "b074e20614ecd3a53c59682aca56cdcbca45a185ac161bccfbf0b128313d5db2",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_file.c",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "2025-10-28T06:37:51Z",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 12857,
+      "cache_path": "artifacts/r102/cache/sources/github/third_party_selinux/libselinux/src/label_file.h",
+      "commit": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "Apache-2.0",
+      "limitation": "public source semantics; not commercial ABI/causality proof; reuse verified by cache SHA-256",
+      "line_numbers": {
+        "sort_specs": "193-230",
+        "spec_hasMetaChars": "149-192"
+      },
+      "path": "libselinux/src/label_file.h",
+      "purpose": "meta-then-exact sorting",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "reused_existing_cache",
+      "reused_from": "r103",
+      "sha256": "9baa8b136e120c82cfbf0b7f2a3e9e3368951de766917eb228b16e41064c8e57",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_file.h",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "2025-10-28T06:37:51Z",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 14809,
+      "cache_path": "artifacts/r102/cache/sources/github/third_party_selinux/libselinux/src/regex.c",
+      "commit": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "Apache-2.0",
+      "limitation": "public source semantics; not commercial ABI/causality proof; reuse verified by cache SHA-256",
+      "line_numbers": {
+        "match": "220-270",
+        "pcre2_compile": "79-80"
+      },
+      "path": "libselinux/src/regex.c",
+      "purpose": "PCRE2_DOTALL anchored match",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "reused_existing_cache",
+      "reused_from": "r103",
+      "sha256": "c59fe5712fef1a296b754c301493df540ccd42a46b1a647ab6d33d7f93eee0d9",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/regex.c",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "2025-10-28T06:37:51Z",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 37518,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/fs/xattr.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0",
+      "limitation": "public source semantics; not commercial ABI/causality proof; reuse verified by cache SHA-256",
+      "line_numbers": {
+        "vfs_getxattr_lsm_then_nolsm": "443-457"
+      },
+      "path": "fs/xattr.c",
+      "purpose": "pre-policy security.* getxattr falls back to stored xattr when LSM EOPNOTSUPP",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "reused_existing_cache",
+      "reused_from": "r103",
+      "sha256": "ad15505608809fa8d2118193bd9edc1728cacaa1ca58b7dc243b502716ada422",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/xattr.c",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 194366,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/security/selinux/hooks.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0",
+      "limitation": "public source semantics; not commercial ABI/causality proof; reuse verified by cache SHA-256",
+      "line_numbers": {
+        "inode_doinit": "1429-1502",
+        "selinux_inode_getsecurity": "3415-3421"
+      },
+      "path": "security/selinux/hooks.c",
+      "purpose": "policy-not-initialized getxattr returns EOPNOTSUPP -> stored bytes only; policy loaded inode labeling",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "reused_existing_cache",
+      "reused_from": "r103",
+      "sha256": "d44694becafdfb92b7cb35324236db03278eb25c248d1b75264a8eaf529760f4",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/security/selinux/hooks.c",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 59445,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/drivers/block/loop.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0",
+      "limitation": "public source semantics; not commercial ABI/causality proof; reuse verified by cache SHA-256",
+      "line_numbers": {
+        "loop_configure": "...",
+        "loop_info": "..."
+      },
+      "path": "drivers/block/loop.c",
+      "purpose": "loop READ_ONLY/AUTOCLEAR and lo_device/lo_inode semantics; block size 1024 requires cfg.block_size",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "reused_existing_cache",
+      "reused_from": "r103",
+      "sha256": "c0f4329979a36a19b237f5065b535e89700812907dc2253eaa6ed78a99a34869",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/drivers/block/loop.c",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 213884,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/fs/ext4/super.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0",
+      "limitation": "public source semantics; not commercial ABI/causality proof; reuse verified by cache SHA-256",
+      "line_numbers": {
+        "ext4_fill_super": "..."
+      },
+      "path": "fs/ext4/super.c",
+      "purpose": "ext4 1 KiB block/superblock ro semantics",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "reused_existing_cache",
+      "reused_from": "r103",
+      "sha256": "73aba161d25bcc0e016352333b9c4724568391ec0ccf6378b50216403f811de4",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/ext4/super.c",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 6970,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/include/uapi/linux/stat.h",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0",
+      "limitation": "public source semantics; not commercial ABI/causality proof; reuse verified by cache SHA-256",
+      "line_numbers": {
+        "STATX_TYPE": "42,101,108,134-143"
+      },
+      "path": "include/uapi/linux/stat.h",
+      "purpose": "STATX_TYPE is stx_mask bit, not stx_mode type test",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "reused_existing_cache",
+      "reused_from": "r103",
+      "sha256": "f5fb51f9b407340279a70441583d16c1bed43a36d036ef0bc3812c556c629965",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/include/uapi/linux/stat.h",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 23566,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/fs/stat.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0",
+      "limitation": "public source semantics; not commercial ABI/causality proof; reuse verified by cache SHA-256",
+      "line_numbers": {
+        "statx_copy": "629,636",
+        "main_review_250_251": "250-251",
+        "main_review_653": "653"
+      },
+      "path": "fs/stat.c",
+      "purpose": "statx mask filling semantics",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "reused_existing_cache",
+      "reused_from": "r103",
+      "sha256": "8d7b7ccf72577ece574a607ec02979dbb4893742bc567e71d9d224cbb9e70055",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/stat.c",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only",
+      "main_review_source_recheck_utc": "2026-12-16T02:01:08Z",
+      "main_review_source_recheck_note": "Main independently verified GitCode openharmony/kernel_linux_6.6@14c77f1541a53e814d89ad6dea5f7f211f9895a6 line refs; static kernel semantics reference only, not R104 device/authorization proof."
+    },
+    {
+      "bytes": 57983,
+      "cache_path": "artifacts/r103/cache/sources/gitcode/kernel_linux_6.6/fs/super.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0",
+      "limitation": "public OHOS kernel 6.6 source static semantics; commercial runtime still requires isolated VM verification; no causal proof from logs",
+      "line_numbers": {
+        "s_bdev_set": "1531",
+        "s_dev_set": "1389"
+      },
+      "path": "fs/super.c",
+      "purpose": "set_bdev_super assigns s_dev from block device dev_t; s_bdev assigned from bdev; supports loop block device dev as superblock device for mounted ext4",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "87cb1507dbbc05f63dcbc1d10c3bde04732579a0931cebe47a1cba8e89dc5664",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/super.c",
+      "reused_from": "r103",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 187037,
+      "cache_path": "artifacts/r103/cache/sources/gitcode/kernel_linux_6.6/fs/ext4/inode.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0",
+      "limitation": "public OHOS kernel 6.6 source static semantics; commercial runtime still requires isolated VM verification; no causal proof from logs",
+      "line_numbers": {
+        "ext4_getattr_generic_fillattr": "5748"
+      },
+      "path": "fs/ext4/inode.c",
+      "purpose": "ext4 getattr calls generic_fillattr producing kstat mode/uid/gid/size/dev/ino for passwd file",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "da887eb3b38b2c0070e820405e94e2dffdc53a00b60960b6e0e9d9bcdf1639a3",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/ext4/inode.c",
+      "reused_from": "r103",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 5648,
+      "cache_path": "artifacts/r103/cache/sources/gitcode/kernel_linux_6.6/include/uapi/asm-generic/errno.h",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0",
+      "limitation": "public OHOS kernel 6.6 source static semantics; commercial runtime still requires isolated VM verification; no causal proof from logs",
+      "line_numbers": {
+        "ENODATA": "44"
+      },
+      "path": "include/uapi/asm-generic/errno.h",
+      "purpose": "ENODATA=61 is the only expected no-attribute result on ext4; EACCES(-13)/EIO(-5)/EOPNOTSUPP(-95) are not attribute-absent and must not be accepted as root_xattr_absent",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "fb7b5a504015f3a9074c641e7371b250d867d751d90e4a22a8ac17fced3d50af",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/include/uapi/asm-generic/errno.h",
+      "reused_from": "r103",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 1676,
+      "cache_path": "artifacts/r103/cache/sources/gitcode/kernel_linux_6.6/fs/ext4/xattr_security.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0",
+      "limitation": "public OHOS kernel 6.6 source static semantics; commercial runtime still requires isolated VM verification; no causal proof from logs",
+      "line_numbers": {
+        "ext4_xattr_security_get": "16-22"
+      },
+      "path": "fs/ext4/xattr_security.c",
+      "purpose": "ext4 security.* get handler delegates ext4_xattr_get(EXT4_XATTR_INDEX_SECURITY,name,...) preserving ENODATA behavior",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "9ff6ed915a847cd4c2976f4d004ef99ce2d53adc718ec6db5a221825da29b4ac",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/ext4/xattr_security.c",
+      "reused_from": "r103",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 86078,
+      "cache_path": "artifacts/r103/cache/sources/gitcode/kernel_linux_6.6/fs/ext4/xattr.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0",
+      "limitation": "public OHOS kernel 6.6 source static semantics; commercial runtime still requires isolated VM verification; no causal proof from logs",
+      "line_numbers": {
+        "acl_absent_ENODATA": "584-585",
+        "ibody_then_block_ENODATA": "704-710",
+        "inline_absent_ENODATA": "642-643"
+      },
+      "path": "fs/ext4/xattr.c",
+      "purpose": "ext4_xattr_get returns -ENODATA when no file ACL/inline xattr/block attr; only ENODATA means absent; other errors still propagate",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "4934b34979ac3af801fb1a06f196a6661bcb0f1f3c031a7ad7e03dc2d917003a",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/ext4/xattr.c",
+      "reused_from": "r103",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 4914,
+      "cache_path": "artifacts/r102/cache/sources/github/third_party_selinux/libselinux/src/label_support.c",
+      "commit": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Reused semantics from R101; labels computed at build time only; raw EROFS xattr unverified; not commercial ABI proof",
+      "line_numbers": {
+        "read_spec_entries": "65-112",
+        "tokenizer": "27-55"
+      },
+      "path": "libselinux/src/label_support.c",
+      "purpose": "strict ASCII tokenizer and comment handling",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "5d1b5ba58a910b47344aa2d0b19fb1075f8c46f1bfbca301ee50f9a90c8aa8bf",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_support.c",
+      "reused_from": "r102",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "2025-10-28T06:37:51Z",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 802,
+      "cache_path": "artifacts/r102/cache/sources/github/third_party_selinux/libselinux/src/lsetfilecon.c",
+      "commit": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Reused semantics from R101; labels computed at build time only; raw EROFS xattr unverified; not commercial ABI proof",
+      "line_numbers": {
+        "lsetxattr": "12"
+      },
+      "path": "libselinux/src/lsetfilecon.c",
+      "purpose": "strlen(context)+1 includes NUL",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "9195f4ba102d5f6c97928a75475f69b058077205f8703caf7ddadea06936d7fe",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/lsetfilecon.c",
+      "reused_from": "r102",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "2025-10-28T06:37:51Z",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 28499,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/block/bdev.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0-only (SPDX; kernel COPYING)",
+      "limitation": "Static R70 source semantics; 1KiB ext4 requires loop logical block size 1024",
+      "line_numbers": {
+        "sb_min_blocksize": "172-178",
+        "sb_set_blocksize": "159-170",
+        "set_blocksize": "138-155",
+        "set_init_blocksize": "125-136"
+      },
+      "path": "block/bdev.c",
+      "purpose": "set_init_blocksize/set_blocksize reject size smaller than device logical block size; PAGE_SIZE upper bound",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "40d3968dc953eca43cb6075dd2f6cce029563f8326c7430d78fea3c86e9c34a8",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/block/bdev.c",
+      "reused_from": "r102",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 136561,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/fs/ext4/ext4.h",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0-only (SPDX; kernel COPYING)",
+      "limitation": "Static source only",
+      "line_numbers": {
+        "EXT4_MIN_BLOCK_SIZE": "328-339"
+      },
+      "path": "fs/ext4/ext4.h",
+      "purpose": "ext4 block size bounds min 1024 max 65536",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "e5d0da1843f5501e963bab1f21aa64d6944c31128e50d4e178c4228c60901548",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/ext4/ext4.h",
+      "reused_from": "r102",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 12410,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/include/uapi/linux/fs.h",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0 WITH Linux-syscall-note (kernel UAPI)",
+      "limitation": "Header constant only; guest ioctl measured only in future phase2 run",
+      "line_numbers": {
+        "BLKGETSIZE64": "173",
+        "BLKSSZGET": "159"
+      },
+      "path": "include/uapi/linux/fs.h",
+      "purpose": "BLKSSZGET (0x12,104) returns block device sector/logical block size; BLKGETSIZE64",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "ebeb4fb4685a1b202a0581c32748df216f5b90a173d8324a0b25910fbeef47c2",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/include/uapi/linux/fs.h",
+      "reused_from": "r102",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 3411,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/include/uapi/linux/loop.h",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0 WITH Linux-syscall-note",
+      "limitation": "Static header; actual guest loop verified only in phase2",
+      "line_numbers": {
+        "flags": "17-31"
+      },
+      "path": "include/uapi/linux/loop.h",
+      "purpose": "LO_FLAGS_READ_ONLY=1, LO_FLAGS_AUTOCLEAR=4, LOOP_CONFIGURE/GET_STATUS64 structures",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "171a2fbdeaee75052279bddfed149cee599a8e9cb94f753b4ba5c5da19ba8324",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/include/uapi/linux/loop.h",
+      "reused_from": "r102",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "unknown_gitcode_commit_date_not_fetched",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 813,
+      "cache_path": "artifacts/r100/cache/e2fsprogs/src/misc/mke2fs.conf.in",
+      "commit": null,
+      "license": "GPL-2.0 (e2fsprogs COPYING/NOTICE cached in R100)",
+      "limitation": "Local read-only source evidence only; no upstream script executed",
+      "line_numbers": {
+        "defaults": "1-19"
+      },
+      "path": "misc/mke2fs.conf.in",
+      "purpose": "local audited upstream source pin",
+      "repo": "local/e2fsprogs-1.47.2",
+      "retrieval": "local_r100_cache",
+      "sha256": "c998d64f9b58c2235186f8ee75ba602d1fdb2991d94695fd687ab0e8096b6727",
+      "url": "local-cache:artifacts/r100/cache/e2fsprogs/src/misc/mke2fs.conf.in",
+      "reused_from": "r102",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "2023-02-06 (e2fsprogs 1.47.2 release approximate)",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 44637,
+      "cache_path": "artifacts/r100/cache/e2fsprogs/src/lib/ext2fs/ext_attr.c",
+      "commit": null,
+      "license": "GPL-2.0 (e2fsprogs COPYING/NOTICE cached in R100)",
+      "limitation": "Local read-only source evidence only; no upstream script executed",
+      "line_numbers": {
+        "inode_ea_write": "760-825",
+        "xattr_capacity": "1640-1675"
+      },
+      "path": "lib/ext2fs/ext_attr.c",
+      "purpose": "local audited upstream source pin",
+      "repo": "local/e2fsprogs-1.47.2",
+      "retrieval": "local_r100_cache",
+      "sha256": "f44eded21923ccc7c08609c19f6a9f1d07fdafefddb9079e7120ead9a015d0fa",
+      "url": "local-cache:artifacts/r100/cache/e2fsprogs/src/lib/ext2fs/ext_attr.c",
+      "reused_from": "r102",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "2023-02-06 (e2fsprogs 1.47.2 release approximate)",
+      "platform": "host/static reference source only"
+    },
+    {
+      "bytes": 10746,
+      "cache_path": "artifacts/r100/cache/e2fsprogs/src/debugfs/xattrs.c",
+      "commit": null,
+      "license": "GPL-2.0 (e2fsprogs COPYING/NOTICE cached in R100)",
+      "limitation": "Local read-only source evidence only; no upstream script executed",
+      "line_numbers": {
+        "ea_set_raw": "301-313"
+      },
+      "path": "debugfs/xattrs.c",
+      "purpose": "local audited upstream source pin",
+      "repo": "local/e2fsprogs-1.47.2",
+      "retrieval": "local_r100_cache",
+      "sha256": "b61533ad8b2a43502e3b3c2ed99ae168f02ab00f036b5b019840a2344b861133",
+      "url": "local-cache:artifacts/r100/cache/e2fsprogs/src/debugfs/xattrs.c",
+      "reused_from": "r102",
+      "retrieval_date_utc": "2026-12-16T01:29:27Z",
+      "commit_date_utc": "2023-02-06 (e2fsprogs 1.47.2 release approximate)",
+      "platform": "host/static reference source only"
+    }
+  ],
+  "community_search": {
+    "date_utc": "2026-12-16T01:29:27Z",
+    "method": "public GitHub REST GET issue/commit search; no authentication, no upload, small JSON responses; broad commit-keyword counts are not relevance proof",
+    "queries": [
+      {
+        "query": "repo:openharmony/startup_init gid",
+        "endpoint": "search/issues",
+        "total_count": 0,
+        "items": []
+      },
+      {
+        "query": "repo:openharmony/startup_init \"getgrnam\"",
+        "endpoint": "search/issues",
+        "total_count": 0,
+        "items": []
+      },
+      {
+        "query": "repo:openharmony/startup_init \"failed to get gid\"",
+        "endpoint": "search/issues",
+        "total_count": 0,
+        "items": []
+      },
+      {
+        "query": "repo:openharmony/startup_init \"group\" \"bind\"",
+        "endpoint": "search/issues",
+        "total_count": 0,
+        "items": []
+      },
+      {
+        "query": "repo:openharmony-qemu/startup_init gid",
+        "endpoint": "search/issues",
+        "total_count": 0,
+        "items": []
+      },
+      {
+        "query": "\"failed to get gid\" \"init_service_manager.c\"",
+        "endpoint": "search/issues",
+        "total_count": 0,
+        "items": []
+      },
+      {
+        "query": "\"failed to get gid\" openharmony",
+        "endpoint": "search/issues",
+        "total_count": 0,
+        "items": []
+      },
+      {
+        "query": "repo:openharmony/third_party_musl getgrent group",
+        "endpoint": "search/issues",
+        "http_ok": false,
+        "error": "TLS connect error during query; not retried as result; recorded as unavailable"
+      },
+      {
+        "query": "repo:openharmony/startup_init gid",
+        "endpoint": "search/commits",
+        "total_count": 105,
+        "note": "broad keyword count only; top URLs recorded but not inspected/downloaded; not proof of direct group-resolution implementation"
+      },
+      {
+        "query": "repo:openharmony/startup_init group",
+        "endpoint": "search/commits",
+        "total_count": 87,
+        "note": "broad keyword count only; no relevance claim"
+      }
+    ],
+    "r97_cached_community_check": {
+      "files_in_cache": 35,
+      "r97_sources_verified": "35/35",
+      "terms_checked": [
+        "getgrnam",
+        "getgrgid",
+        "getgrent",
+        "getpwnam",
+        "getpwuid",
+        "getpwent",
+        "/etc/group",
+        "/etc/passwd"
+      ],
+      "hit_counts": {
+        "getgrnam": 0,
+        "getgrgid": 0,
+        "getgrent": 0,
+        "getpwnam": 0,
+        "getpwuid": 0,
+        "getpwent": 0,
+        "/etc/group": 0,
+        "/etc/passwd": 0
+      },
+      "limitation": "R97 main review found no direct group-resolution implementation in the four P0 commit trees and nine startup-script sources; this local check over the cached R97 files also found zero literal hits for these terms. This is not a full-repository absence proof and is not expanded into one."
+    },
+    "result": "No usable public community issue or snippet for the specific release-group vs staged-supplement, two-file single-bind, or group-resolution vector was found in these public queries. OpenHarmony official sources are used only as static semantic reference; absence of community results is not evidence of absence or behavior."
+  },
+  "key_findings": [
+    "OH6 GetServiceGids: single non-array GID failure returns SERVICE_FAILURE and logs :322 Service error; outer ParseOneService maps failure to :1218 parse config error. Array loop logs :331 warning and continues per failing member; if zero members resolve it falls back to UID. Therefore warning absence/disappearance cannot prove group read or correct identity.",
+    "QEMU variant startup_init@41d893d0 uses \"failed get gid.\" at :332 and ParseOneService lines :1100/:1102 (lowercase failed get uid/gid messages) versus OH6 :331 \"failed to get gid.\", :1037/:1039; analyzer must count OH6 and QEMU variants separately and never mix them as one measurement.",
+    "OH6 DecodeGid resolves named GID via getgrnam then getgrent fallback; OH6 musl getgr_a.c/getgrent.c/getgrent_a.c open and parse /etc/group. These are public semantic references only; commercial binary/ABI equivalence is unproven.",
+    "R103 static reproduction: R102->R103 same 247 definitions/token sets; UID failure 239->0; R103 238/239 have same-name GID signals (223 array +15 single; 1 no-GID service no signal); 631 :331 warning lines /227 services = 223 target239 array services 612 lines +4 decimal-uid array services 19 lines; per-service warning count equals static non-numeric GID array count for all 227; member identity is not in warning log and cannot be inferred.",
+    "R103 single GID failure triple: 15 services each immediate :322 -> :1039 -> :1218 same name; parse errors 16 = 15 single-GID + 1 path-missing service; missing path kept separate and not attributed to group table.",
+    "Main new findings reproduced: R102 SetOwner invalid uid at :325 4 -> R103 0; invalid gid at :327 0 -> 4; 4 owner failure path lines same order/set and 4 distinct paths both rounds; R103 4 invalid gid lines cite 2 distinct group names and both are in L53 release group; mkdir failures 14 (errno2 10, errno13 4) and mode failures 175 (path top /sys 174, /dev 1; 40 truncated lines) same counts/order in both rounds.",
+    "Group table comparison: L53 release system/etc/group 8675 B/358 lines/sha 580f6cf0..., staged control 8696 B/359 lines/sha 5927999a...; staged is release +21 B suffix = 1 supplemental line (not copied into R104 image). 247 system configs contain 646 named GID references /197 distinct names: 644 covered by release, 1 only by historical supplement (array index 2 not first; service token c83288595d1a...), 1 absent from both (array index 0 first; token 168b4a666e0d...); both exception services are in original 239 set and have other release-covered members in same array.",
+    "R93 historical non-strict control: only one :331 array warning line falls in the missing-both exception service; supplement-only exception service has no warning and has started/exec entries. Different baseline/context; no causal or equivalence claim. R104 keeps both exceptions as separate controls and compares other services independently; no prefill of expected warning count 2 or 0.",
+    "R104 design: original release group only in new two-file fourth ext4, passwd first then group write/bind; lower-layer staged group raw unchanged but not included in image; disclose 21 B/1 line difference and mount layout change (one bind -> two binds); effects cannot be uniquely attributed to labels; labels built from pinned L53 two file_contexts strict PCRE2+native rules; original EROFS xattr unverified; labels only pre-policy storage metadata, not SELinux authorization or commercial syscall success proof."
+  ],
+  "limitations": [
+    "All public sources are static references on Linux/OpenHarmony trees; none was compiled or executed in this round; no commercial binary/ABI equivalence proof.",
+    "R97 community check and public issue search results are bounded/non-exhaustive; absence of results is not evidence.",
+    "R104 phase 1 is strictly offline; no VM, runner, commercial ELF execution, once.used/run-* creation, or R105 start.",
+    "Commercial input content, raw logs, service names, group/account names or values, labels, seed and private paths are not stored in repo or source JSON.",
+    "Only pre-policy filesystem metadata and shim identity checks are prepared; not policy authorization, service usability, IPC, stability or device evidence."
+  ],
+  "sources_recheck": {
+    "utc": "2026-12-16T02:01:08Z",
+    "kernel_gitcode_commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+    "kernel_refs": {
+      "fs/namespace.c": [
+        "127",
+        "203",
+        "1162",
+        "2585-2612"
+      ],
+      "fs/stat.c": [
+        "250-251",
+        "653"
+      ],
+      "fs/proc_namespace.c": [
+        "135-143"
+      ]
+    },
+    "entries_updated": 3,
+    "limitation": "R70 kernel public source static semantics only; original commercial/Kernel evidence unchanged and read-only."
+  },
+  "ordinal2_remediation_note": "R104 ordinal2 main pre-review: kernel line refs supplemented; resource source semantics unchanged; no commercial content."
+}

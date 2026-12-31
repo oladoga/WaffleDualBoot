@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0.0",
+  "evidence_class": "STATIC_SOURCE_AUDIT_AND_BLUEPRINT",
+  "device": {
+    "codename": "waffle",
+    "marketing_name": "OnePlus 12",
+    "assert_models": ["OP5929L1", "OP595DL1"],
+    "soc": "SM8650",
+    "board_platform": "pineapple",
+    "arch": "arm64",
+    "page_size_bytes": 4096,
+    "usb_udc": "a600000.dwc3",
+    "boot_header_version": 4,
+    "chainload_partition": "init_boot",
+    "super_partition_bytes": 17179869184,
+    "kernel_baseline": {
+      "repo": "OnePlusOSS/android_kernel_oneplus_sm8650",
+      "branch": "oneplus/sm8650_b_16.0.0_oneplus12",
+      "commit": "b2696d4a2bda11cb74de35f839ef0cf6ccc1b9cb",
+      "linux_version": "6.1.141",
+      "gki_generation": "android14-6.1",
+      "config_stack": [
+        "arch/arm64/configs/gki_defconfig",
+        "arch/arm64/configs/vendor/pineapple_GKI.config",
+        "tools/sm8650_port/configs/waffle_ohos_gki.fragment"
+      ]
+    },
+    "primary_source_commits": {
+      "device_board_oniro": "fb2a6e33c8d495e6697a6b6ed3d596507c37c823",
+      "device_soc_oniro": "304d3a12417b65baf1911ece9f65980395085b11",
+      "vendor_oniro": "19532428ea0ddbdf11798ae5dcf56fc411739aa5",
+      "libhybris": "d352e5f0e85d682aae2fe0f843b71d79728d1571",
+      "android_device_oneplus_waffle": "0b070287e5cc20cef177face20fd1906ff7dae2a",
+      "android_device_oneplus_sm8650_common": "7713646699497cc09fd32225443f2b5b95d0feba",
+      "android_hardware_qcom_display": "f6f7c323daa307675ff086048d2e5dcb4198c237"
+    }
+  },
+  "graphics": {
+    "gpu": {
+      "name": "Qualcomm Adreno 750",
+      "kernel_module": "qcom/opensource/graphics-kernel (msm_kgsl.ko)",
+      "device_nodes": ["/dev/kgsl-3d0", "/dev/synx", "/dev/dma_heap"],
+      "gles_version": "3.2",
+      "vulkan_version": "1.3",
+      "egl_library": "/android/vendor/lib64/egl/libEGL_adreno.so",
+      "glesv1_library": "/android/vendor/lib64/egl/libGLESv1_CM_adreno.so",
+      "glesv2_library": "/android/vendor/lib64/egl/libGLESv2_adreno.so",
+      "vulkan_icd": "/android/vendor/lib64/hw/vulkan.adreno.so",
+      "support_libraries": [
+        "eglSubDriverAndroid.so",
+        "libgsl.so",
+        "libadreno_utils.so",
+        "libadreno_app_profiles.so",
+        "libllvm-glnext.so",
+        "libllvm-qgl.so",
+        "libllvm-qcom.so",
+        "libkcl.so",
+        "libsynx.so"
+      ],
+      "libhybris_env": {
+        "LIBEGL": "/android/vendor/lib64/egl/libEGL_adreno.so",
+        "LIBGLESV2": "/android/vendor/lib64/egl/libGLESv2_adreno.so",
+        "WANT_ADRENO_QUIRKS": "evaluate_for_libllvm_glnext_malloc45"
+      },
+      "stage1_render_backend": "GLES_3_2_with_rosen_ui_first_disabled",
+      "vulkan_wsi_status": "missing_in_libhybris_requires_ohos_vulkan_platform_phase2"
+    },
+    "display_hwc": {
+      "interface": "android.hardware.graphics.composer3.IComposer/default",
+      "transport": "AIDL_over_android_binder",
+      "aidl_version": 3,
+      "vendor_services": [
+        "vendor.qti.hardware.display.composer-service",
+        "odm/bin/hw/vendor.oplus.hardware.displaypanelfeature-service",
+        "odm/bin/hw/vendor.pixelworks.hardware.feature-service",
+        "odm/bin/irisConfig"
+      ],
+      "extra_display_hals": [
+        "vendor.qti.hardware.display.config (v11)",
+        "vendor.qti.hardware.display.color (v1)",
+        "vendor.qti.hardware.display.postproc (v1)"
+      ],
+      "panel_spec": {
+        "native_resolution": "1440x3168",
+        "scaled_resolution": "1080x2376",
+        "density_dpi": 640,
+        "panel_type": "LTPO_OLED_1_120Hz_HDR_Pixelworks_Iris7",
+        "drm_node": "/dev/dri/card0",
+        "kernel_module": "qcom/opensource/display-drivers/msm (msm_drm.ko)"
+      },
+      "ohos_bridge": "device_soc_oniro/hybris_generic/hardware/display -> libhwc2_compat_layer.so",
+      "composition_stage1": "sticky_CLIENT_GPU_composite_with_zero_copy_DMABUF_HWC3_scanout_and_hw_vsync"
+    },
+    "gralloc_allocator": {
+      "interface": "android.hardware.graphics.allocator.IAllocator/default",
+      "transport": "AIDL_over_android_binder",
+      "aidl_version": 1,
+      "vendor_service": "vendor.qti.hardware.display.allocator-service",
+      "dma_heaps": [
+        "/dev/dma_heap/qcom,system",
+        "/dev/dma_heap/qcom,qseecom",
+        "/dev/dma_heap/qcom,ubwcp"
+      ],
+      "support_libraries": ["libubwcp.so"],
+      "ohos_bridge": "allocator_host -> HybrisBufferVdiImpl -> libui_compat_layer.so"
+    },
+    "gralloc_mapper": {
+      "interface": "android.hardware.graphics.mapper@4.0::IMapper/default",
+      "qti_extension": "vendor.qti.hardware.display.mapper@4.0",
+      "transport": "HIDL_4_0_passthrough_dlopen",
+      "library_path": "/vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so",
+      "android_prefixed_path": "/android/vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so",
+      "support_libraries": [
+        "libgralloccore.so",
+        "libgrallocutils.so",
+        "libgralloc.qti.so"
+      ],
+      "selective_bind_mounts": [
+        {
+          "source": "/root/android/vendor/lib64/hw",
+          "target": "/root/vendor/lib64/hw",
+          "reason": "Satisfy GraphicBufferMapper literal /vendor/lib64/hw lookup without exposing full /vendor/lib64 to musl"
+        },
+        {
+          "source": "/root/android/vendor/lib64/egl",
+          "target": "/root/vendor/lib64/egl",
+          "reason": "Expose Adreno EGL/GLES libraries without poisoning OHOS musl library search path"
+        }
+      ]
+    }
+  },
+  "input_and_touch": {
+    "architecture": "HBP_userspace_assisted_evdev",
+    "kernel_modules": [
+      "oplus/kernel/tp/hbp/hbp",
+      "oplus/kernel/touchpanel/synaptics_hbp",
+      "oplus/kernel/touchpanel/oplus_touchscreen_v2",
+      "oplus/kernel/device_info/tri_state_key"
+    ],
+    "androidd_required_daemons": [
+      "odm/bin/touchDaemon",
+      "odm/bin/hw/vendor-oplus-hardware-touch-V2-service"
+    ],
+    "device_and_proc_nodes": [
+      "/dev/input/event*",
+      "/dev/hbtp_input",
+      "/proc/touchpanel/tp_fw_update"
+    ],
+    "ohos_consumer": "multimodalinput (direct Linux evdev Type-B MT; zero KHDF required)"
+  },
+  "power_thermal_scheduler": {
+    "scheduler": "Qualcomm WALT (CONFIG_SCHED_WALT=m) 2+3+2+1 core_ctl",
+    "post_boot_script": "init.kernel.post_boot-pineapple_default_2_3_2_1.sh",
+    "kernel_modules": [
+      "qcom-cpufreq-hw.ko",
+      "qcom-dcvs.ko",
+      "dcvs_fp.ko",
+      "bcl_pmic5.ko",
+      "oplus_bsp_sched_assist.ko",
+      "oplus_bsp_qos_sched.ko",
+      "cpufreq_uag.ko"
+    ],
+    "androidd_required_daemons": [
+      "vendor/bin/thermal-engine-v2",
+      "vendor/bin/pm-service",
+      "vendor/bin/msm_irqbalance",
+      "vendor/bin/vendor.qti.qspa-service",
+      "android.hardware.thermal-service.qti",
+      "android.hardware.power-service-qti",
+      "vendor.qti.hardware.perf2-hal-service"
+    ],
+    "ohos_power_host_interface": "standard Linux /sys/power/*, /sys/class/power_supply/*, /sys/class/thermal/*, /sys/class/oplus_chg/*"
+  },
+  "other_subsystems": {
+    "audio": {
+      "hal": "android.hardware.audio@7.1::IDevicesFactory (HIDL 7.1, audio.primary.pineapple.so, PAL/AGM over ADSP)",
+      "ohos_bridge": "libaudio_primary_impl_vdi.z.so + hooks.c /odm/etc and /vendor/etc redirects"
+    },
+    "sensors": {
+      "hal": "android.hardware.sensors-service.multihal + vendor/bin/sensors.qti + vendor/bin/sscrpcd (SEE/QSH)",
+      "ohos_bridge": "hybris.sensor.backend=sensorservice"
+    },
+    "media_codec2": {
+      "hal": "vendor.qti.media.c2@1.0-service + vendor.qti.media.c2audio@1.0-service (Iris VPU)",
+      "ohos_bridge": "device_soc_oniro/hybris_generic/hardware/hybris_codec + androidd ashmem_boot_id_link"
+    },
+    "connectivity": {
+      "wifi": "qcacld-3.0/.kiwi_v2 + vendor/bin/cnss-daemon -> native nl80211 wlan0 in shared net NS",
+      "bluetooth": "android.hardware.bluetooth@1.1::IBluetoothHci + bt-kernel -> hybris.bt.backend=hal",
+      "modem_ril": "qrtr-ns + pm-service + rild -> libril_vendor_hybris.z.so (AIDL Radio)"
+    },
+    "tee_security": {
+      "hal": "vendor/bin/qseecomd + android.hardware.security.keymint-service-qti + NXP StrongBox + gatekeeper",
+      "device_nodes": ["/dev/qseecom", "/dev/smcinvoke"],
+      "honest_boundary": "QTEE/QFPROM is OEM-locked to OnePlus root; cannot execute Huawei .sec TAs or Huawei CBG production attestation"
+    }
+  },
+  "storage_mounts": {
+    "ro_dynamic_partitions_in_super": [
+      {"name": "vendor", "fs_type": "erofs", "mount_point": "/root/android/vendor", "flags": ["ro"]},
+      {"name": "vendor_dlkm", "fs_type": "erofs", "mount_point": "/root/android/vendor_dlkm", "flags": ["ro"]},
+      {"name": "system_dlkm", "fs_type": "erofs", "mount_point": "/root/android/system_dlkm", "flags": ["ro"]},
+      {"name": "odm", "fs_type": "erofs", "mount_point": "/root/android/odm", "flags": ["ro"]}
+    ],
+    "ro_firmware_mounts": [
+      {
+        "partition": "modem",
+        "slotselect": true,
+        "fs_type": "vfat",
+        "mount_point": "/vendor/firmware_mnt",
+        "flags": ["ro", "shortname=lower"],
+        "purpose": "Adreno/ADSP/CDSP/SLPI/Wi-Fi/Modem firmware images loaded by pm-service and kernel firmware_class"
+      },
+      {
+        "partition": "dsp",
+        "slotselect": true,
+        "fs_type": "ext4",
+        "mount_point": "/vendor/dsp",
+        "flags": ["ro", "nosuid", "nodev", "barrier=1"],
+        "purpose": "Qualcomm ADSP/CDSP/SLPI skels and audio/sensor DSP shared objects"
+      },
+      {
+        "partition": "bluetooth",
+        "slotselect": true,
+        "fs_type": "vfat",
+        "mount_point": "/vendor/bt_firmware",
+        "flags": ["ro", "shortname=lower"],
+        "purpose": "FastConnect 7800 Bluetooth NVM/RAM firmware"
+      }
+    ],
+    "copy_not_factory_nv_partitions": [
+      {
+        "partition": "persist",
+        "loop_image": "/data/vendor/halium-nv/persist.img",
+        "fs_type": "ext4",
+        "mount_point": "/mnt/vendor/persist",
+        "host_mount": true,
+        "policy": "copy_once_factory_untouched",
+        "purpose": "Display, camera, sensor, audio, and Widevine calibration data"
+      },
+      {
+        "partition": "oplusreserve2",
+        "loop_image": "/data/vendor/halium-nv/oplusreserve2.img",
+        "fs_type": "ext4",
+        "mount_point": "/mnt/vendor/oplusreserve",
+        "host_mount": false,
+        "policy": "copy_once_factory_untouched",
+        "purpose": "OPLUS runtime reserve metadata"
+      },
+      {
+        "partition": "qmcs",
+        "loop_image": "/data/vendor/halium-nv/qmcs.img",
+        "fs_type": "vfat",
+        "mount_point": "/mnt/vendor/qmcs",
+        "host_mount": false,
+        "policy": "copy_once_factory_untouched",
+        "purpose": "Qualcomm modem configuration storage"
+      },
+      {
+        "partition": "spunvm",
+        "loop_image": "/data/vendor/halium-nv/spunvm.img",
+        "fs_type": "vfat",
+        "mount_point": "/mnt/vendor/spunvm",
+        "host_mount": false,
+        "policy": "copy_once_factory_untouched",
+        "purpose": "SPU non-volatile memory store"
+      }
+    ]
+  },
+  "oniro_hybris_generic_deltas": [
+    {
+      "id": "DELTA-01",
+      "repo": "device_board_oniro",
+      "file": "hybris_generic/kernel/gki-6.1/patches/kernel-source/ohos-adaptation.patch",
+      "change": "Replace binder_internal.h struct mutations with tools/sm8650_port/kernel/binder_token_store.{c,h} external sharded RCU/spinlock side-table so all SM8650 QCOM/OPLUS binder KMI CRCs and struct layouts remain 100% stock-identical."
+    },
+    {
+      "id": "DELTA-02",
+      "repo": "device_soc_oniro",
+      "file": "hybris_generic/hardware/display/src/display_gralloc/hybris_buffer_vdi_impl.cpp",
+      "change": "Add /android/vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so to PreloadGrallocMapper()."
+    },
+    {
+      "id": "DELTA-03",
+      "repo": "device_soc_oniro",
+      "file": "hybris_generic/hardware/display/src/display_composer/hybris_composer_vdi_impl.cpp",
+      "change": "Add /android/vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so to PreloadGrallocMapper() and verify AIDL composer3 v3 compatibility in libhwc2_compat_layer.so."
+    },
+    {
+      "id": "DELTA-04",
+      "repo": "libhybris",
+      "file": "hybris/egl/platforms/ohos/eglplatform_ohos.cpp",
+      "change": "Add /android/vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so to PreloadGrallocMapper() and validate Adreno 750 EGL/GLESv2 loading via LIBEGL/LIBGLESV2."
+    },
+    {
+      "id": "DELTA-05",
+      "repo": "libhybris",
+      "file": "hybris/common/hooks.c",
+      "change": "Add open_redirects entries for /odm/etc/mixer_paths, /odm/etc/resourcemanager, /odm/etc/acdbdata, /odm/lib64/lib, and /vendor/firmware_mnt -> /android/...; enable /android/halium-overlay/hybris-system-first-deps for VNDK-less Android 16 linker namespace isolation."
+    },
+    {
+      "id": "DELTA-06",
+      "repo": "device_board_oniro",
+      "file": "hybris_generic/launcher/init-chainload.sh",
+      "change": "Add HYBRIS_DEVICE=waffle case: mount stock odm (erofs RO) at /root/android/odm, mount modem/dsp/bluetooth RO firmware partitions, preserve vendor_boot first-stage QCOM/OPLUS modules, and bind /root/android/vendor/lib64/{hw,egl}."
+    },
+    {
+      "id": "DELTA-07",
+      "repo": "device_board_oniro",
+      "file": "hybris_generic/launcher/androidd.c",
+      "change": "Add g_nv_parts_waffle[] (copy-not-factory loop images for persist, oplusreserve2, qmcs, spunvm), bind-mount /dev/kgsl-3d0, /dev/synx, /dev/qseecom, /dev/smcinvoke, /dev/hbtp_input (and add /dev/kgsl-3d0 to shared-node relabel skip list), and verify HWC3 v3 readiness probe."
+    },
+    {
+      "id": "DELTA-08",
+      "repo": "vendor_oniro",
+      "file": "hybris_generic/etc/init/init.waffle.cfg",
+      "change": "Create per-device init.waffle.cfg: configure binderfs, /dev/__properties__, firmware_class path (/android/vendor/firmware_mnt:/android/vendor/firmware), LIBEGL/LIBGLESV2 Adreno 750 overrides, USB UDC a600000.dwc3, audio/camera VDI, sensorservice, and hal BT backend."
+    }
+  ]
+}

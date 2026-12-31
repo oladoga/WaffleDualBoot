@@ -1,0 +1,629 @@
+{
+  "fetched_utc": "2026-12-16T03:50Z",
+  "github_exact_commit_crosscheck": {
+    "differing": [
+      {
+        "actual_repo_name_in_main_note": "hiviewdfx_faultloggerd",
+        "github_bytes": 20479,
+        "github_commit": "d3683b89f1474a6213b895374601d721b01e94b4",
+        "github_execl_line": 291,
+        "github_sha256": "5b7dac942cd35b041c8ad6f9f584f6f7b6d837b71cf9bafc8cce2d84fc7452ca",
+        "path": "interfaces/innerkits/signal_handler/dfx_dumprequest.c",
+        "r100_cache_bytes": 19353,
+        "r100_cache_sha256": "47db48e07d915dd5bde95c0ec19e13859d1039e3f39c155355188a01bb9627a5",
+        "r100_gitee_branch": "OpenHarmony-6.0-Release head 7a929d93",
+        "r100_gitee_execl_line": 281,
+        "repo": "openharmony/hiviewdfx_faultloggerd",
+        "semantics": "both line 290/280 log then line 291/281 execl(PROCESSDUMP_PATH, processdump, -signalhandler, NULL); do not mix line numbers/hashes"
+      }
+    ],
+    "entries": 13,
+    "matches_r100_cache": 12,
+    "note": "12/13 exact-commit GitHub bytes equal R100 cache; only hivewdfx dfx_dumprequest.c differs; R100 old index preserved unchanged"
+  },
+  "key_findings": [
+    "OH6 label_file.c:818-837 collects SELABEL_OPT_PATH options in reverse option order; security_selinux_adapter passes system then vendor, so OH processes vendor then system. label_file.h:149-230 computes hasMetaChars and sort_specs moves exact specs after meta specs preserving order; label_file.c:1095-1111 lookup scans reverse and uses last matching spec (stem/mode filtered).",
+    "OH6 regex.c:79-80 compiles anchored ^...$ patterns with PCRE2_DOTALL; label_file.h:380-399 creates ^regex$; read_spec_entry (label_support.c:27-55) is strict ASCII whitespace tokenizer, comment lines start # after whitespace.",
+    "L53 source rule computation (own strict matcher + independent native PCRE2 helper cross-check): system file_contexts has 1478 non-comment two-field lines (1487 total, 9 empty), vendor file_contexts 499 (503 total, 4 empty), 0 comments/3-field/other; both target dirs and all 5+4 direct files match only system file_contexts lines 142 and 145 (system paths) and 270 and 274 (vendor paths); vendor file_contexts has zero matches; final last-match lines are 145 (system) and 274 (vendor); labels 29 bytes text -> xattr value label+NUL = 30 bytes. Main precheck numbers matched as comparison only.",
+    "Kernel R70 fs/xattr.c:443-457 vfs_getxattr security.* calls LSM xattr_getsecurity; security/selinux/hooks.c:3415-3421 selinux_inode_getsecurity returns -EOPNOTSUPP if !selinux_initialized() or non-selinux suffix, so vfs_getxattr falls through to __vfs_getxattr on-disk bytes. Before policy load getxattr only represents underlying storage bytes, not authorization success. hooks.c:1429-1502 is inode_doinit_with_dentry SECURITY_FS_USE_XATTR/NATIVE path for policy labeling after policy load; access authorization is separate AVC.",
+    "e2fsprogs/AOSP xattr encoding and length: OH libselinux lsetfilecon.c:12 and setfilecon.c:12; AOSP external/selinux libselinux setfilecon.c:12 and lsetfilecon.c:12 use strlen(context)+1 (includes NUL). e2fsprogs 1.47.2 debugfs/xattrs.c:301-311 ea_set -f reads raw file bytes and passes raw length; lib/ext2fs/ext_attr.c:1590-1620 copies value_len bytes verbatim (no NUL add/trim); misc/create_inode.c lgetxattr value_size raw copy; AOSP e2fsprogs create_inode.c:196-221 same raw value_size copy. R101 image value file is label + NUL (30 bytes), debugfs ea_get readback exact bytes incl NUL verified.",
+    "R101 limitation: labels are generated at distribution-build time from pinned source file_contexts; original commercial EROFS security.selinux xattr was not directly read/verified; no claim of SELinux policy behavior, authorization success, commercial boot, IPC, M1, or SIGSEGV causality."
+  ],
+  "l53_rule_computation": {
+    "chosen_line_system": 145,
+    "chosen_line_vendor": 274,
+    "label_text_len": 29,
+    "native_pcre2_cross_checked": true,
+    "raw_label_values_recorded": false,
+    "source_system_sha256": "1f5f8304458c44abab52c229438a7af4224b4d344dca90b1cdfb41628bc03b65",
+    "source_vendor_sha256": "620c6a1173c5c9ea5d9ae8d70647bc26069ab9f2b59290c917b78061c0fc20b9",
+    "system_paths_matched_lines": [
+      142,
+      145
+    ],
+    "vendor_file_contexts_matches": 0,
+    "vendor_paths_matched_lines": [
+      270,
+      274
+    ],
+    "xattr_len_with_nul": 30
+  },
+  "method": "targeted public HTTPS GET only; GitHub raw exact commits for 5 OH6 repos; raw.gitcode.com exact commit for kernel; android.googlesource.com commit TXT for AOSP; local cached e2fsprogs 1.47.2; no uploads; no upstream scripts executed; caches under gitignored artifacts/r101/cache/sources and artifacts/r100 cache",
+  "r100_cache_verification": {
+    "files": 23,
+    "mismatches": 0,
+    "note": "main review independently verified 23 R100 cache hashes; this round repeated verification, 23/23 byte+sha match"
+  },
+  "schema": "r101_public_sources_v1",
+  "sources": [
+    {
+      "bytes": 10349,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/LICENSE",
+      "commit_main_given": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "license": "Apache-2.0 (LICENSE)",
+      "limitation": "static source semantics only; exact commit confirmed via GitHub raw; differs from R100 Gitee branch cache only where marked",
+      "line_numbers": null,
+      "matches_r100_cache": true,
+      "path": "LICENSE",
+      "purpose": "License record",
+      "r100_cache_sha256": "9264a6b3c134511ccfcae48ed3808320688ae6933ec4fc547476a005095fc1ef",
+      "repo": "openharmony/startup_init",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "9264a6b3c134511ccfcae48ed3808320688ae6933ec4fc547476a005095fc1ef",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/LICENSE"
+    },
+    {
+      "bytes": 6665,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/modules/selinux/selinux_adp.c",
+      "commit_main_given": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "license": "Apache-2.0 (LICENSE)",
+      "limitation": "static source semantics only; exact commit confirmed via GitHub raw; differs from R100 Gitee branch cache only where marked",
+      "line_numbers": null,
+      "matches_r100_cache": true,
+      "path": "services/modules/selinux/selinux_adp.c:40-65",
+      "purpose": "LoadSelinuxPolicy logs load_policy success/failure, setcon, RestoreconRecurse(/dev); matches R99 log points",
+      "r100_cache_sha256": "14296f0c25f7272a3a135a632908e8783197a4382f2a668b7e41e3c343a46e6e",
+      "repo": "openharmony/startup_init",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "14296f0c25f7272a3a135a632908e8783197a4382f2a668b7e41e3c343a46e6e",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/modules/selinux/selinux_adp.c"
+    },
+    {
+      "bytes": 10174,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__security_selinux_adapter/61f025b138bd4b3a6b63b0d4847753a7249f1e41/LICENSE",
+      "commit_main_given": "61f025b138bd4b3a6b63b0d4847753a7249f1e41",
+      "license": "Apache-2.0 (LICENSE)",
+      "limitation": "static source semantics only; exact commit confirmed via GitHub raw; differs from R100 Gitee branch cache only where marked",
+      "line_numbers": null,
+      "matches_r100_cache": true,
+      "path": "LICENSE",
+      "purpose": "License record",
+      "r100_cache_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "repo": "openharmony/security_selinux_adapter",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "url": "https://raw.githubusercontent.com/openharmony/security_selinux_adapter/61f025b138bd4b3a6b63b0d4847753a7249f1e41/LICENSE"
+    },
+    {
+      "bytes": 7210,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__security_selinux_adapter/61f025b138bd4b3a6b63b0d4847753a7249f1e41/framework/policycoreutils/src/selinux_restorecon.c",
+      "commit_main_given": "61f025b138bd4b3a6b63b0d4847753a7249f1e41",
+      "license": "Apache-2.0 (LICENSE)",
+      "limitation": "static source semantics only; exact commit confirmed via GitHub raw; differs from R100 Gitee branch cache only where marked",
+      "line_numbers": null,
+      "matches_r100_cache": true,
+      "path": "framework/policycoreutils/src/selinux_restorecon.c:29-74",
+      "purpose": "SetFileContextsHandle checks system/vendor file_contexts R_OK and only then adds SELABEL_OPT_PATH; RestoreconCommon fails if handle null",
+      "r100_cache_sha256": "6379a7863973b2e5bec8bf3b72550616648e9974b846bb8f50d676fb2d3bb4cb",
+      "repo": "openharmony/security_selinux_adapter",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "6379a7863973b2e5bec8bf3b72550616648e9974b846bb8f50d676fb2d3bb4cb",
+      "url": "https://raw.githubusercontent.com/openharmony/security_selinux_adapter/61f025b138bd4b3a6b63b0d4847753a7249f1e41/framework/policycoreutils/src/selinux_restorecon.c"
+    },
+    {
+      "bytes": 1034,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/LICENSE",
+      "commit_main_given": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE); BUILD.gn references $LIBSELINUX_ROOT_DIR/LICENSE",
+      "limitation": "static source semantics only; exact commit confirmed via GitHub raw; differs from R100 Gitee branch cache only where marked",
+      "line_numbers": null,
+      "matches_r100_cache": true,
+      "path": "libselinux/LICENSE",
+      "purpose": "License record",
+      "r100_cache_sha256": "86657b4c0fe868d7cbd977cb04c63b6c667e08fa51595a7bc846ad4bed8fc364",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "86657b4c0fe868d7cbd977cb04c63b6c667e08fa51595a7bc846ad4bed8fc364",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/LICENSE"
+    },
+    {
+      "bytes": 14275,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/BUILD.gn",
+      "commit_main_given": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE); BUILD.gn references $LIBSELINUX_ROOT_DIR/LICENSE",
+      "limitation": "static source semantics only; exact commit confirmed via GitHub raw; differs from R100 Gitee branch cache only where marked",
+      "line_numbers": null,
+      "matches_r100_cache": true,
+      "path": "BUILD.gn:234-256,284-295",
+      "purpose": "libselinux compiled with -DOHOS_FC_INIT; license file path point",
+      "r100_cache_sha256": "92fbdf3285b0f769b92b3a2d679294db4aa5c0fe0575f7c20893ccffb2fe426e",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "92fbdf3285b0f769b92b3a2d679294db4aa5c0fe0575f7c20893ccffb2fe426e",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/BUILD.gn"
+    },
+    {
+      "bytes": 33866,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_file.c",
+      "commit_main_given": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE); BUILD.gn references $LIBSELINUX_ROOT_DIR/LICENSE",
+      "limitation": "static source semantics only; exact commit confirmed via GitHub raw; differs from R100 Gitee branch cache only where marked",
+      "line_numbers": null,
+      "matches_r100_cache": true,
+      "path": "libselinux/src/label_file.c:795-817",
+      "purpose": "OHOS_FC_INIT init() counts SELABEL_OPT_PATH; path_nums==0 logs No specific file_contexts provided then finish status -1",
+      "r100_cache_sha256": "b074e20614ecd3a53c59682aca56cdcbca45a185ac161bccfbf0b128313d5db2",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "b074e20614ecd3a53c59682aca56cdcbca45a185ac161bccfbf0b128313d5db2",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_file.c"
+    },
+    {
+      "bytes": 1034,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/LICENSE",
+      "commit_main_given": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE); BUILD.gn references $LIBSELINUX_ROOT_DIR/LICENSE",
+      "limitation": "static source semantics only; exact commit confirmed via GitHub raw; differs from R100 Gitee branch cache only where marked",
+      "line_numbers": null,
+      "matches_r100_cache": true,
+      "path": "libselinux/LICENSE",
+      "purpose": "libselinux public domain license text",
+      "r100_cache_sha256": "86657b4c0fe868d7cbd977cb04c63b6c667e08fa51595a7bc846ad4bed8fc364",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "86657b4c0fe868d7cbd977cb04c63b6c667e08fa51595a7bc846ad4bed8fc364",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/LICENSE"
+    },
+    {
+      "bytes": 10174,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__hiviewdfx_faultloggerd/d3683b89f1474a6213b895374601d721b01e94b4/LICENSE",
+      "commit_main_given": "d3683b89f1474a6213b895374601d721b01e94b4",
+      "license": "Apache-2.0 (LICENSE)",
+      "limitation": "static source semantics only; exact commit confirmed via GitHub raw; differs from R100 Gitee branch cache only where marked",
+      "line_numbers": null,
+      "matches_r100_cache": true,
+      "path": "LICENSE",
+      "purpose": "License record",
+      "r100_cache_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "repo": "openharmony/hiviewdfx_faultloggerd",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "url": "https://raw.githubusercontent.com/openharmony/hiviewdfx_faultloggerd/d3683b89f1474a6213b895374601d721b01e94b4/LICENSE"
+    },
+    {
+      "bytes": 14979,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__hiviewdfx_faultloggerd/d3683b89f1474a6213b895374601d721b01e94b4/interfaces/innerkits/signal_handler/dfx_signal_handler.c",
+      "commit_main_given": "d3683b89f1474a6213b895374601d721b01e94b4",
+      "license": "Apache-2.0 (LICENSE)",
+      "limitation": "static source semantics only; exact commit confirmed via GitHub raw; differs from R100 Gitee branch cache only where marked",
+      "line_numbers": null,
+      "matches_r100_cache": true,
+      "path": "interfaces/innerkits/signal_handler/dfx_signal_handler.c:269-301,303-315",
+      "purpose": "SIGSEGV in crash signal chain; DumpRequest -> DfxDumpRequest diagnostic path",
+      "r100_cache_sha256": "1f8f517922883531e781b81e99e6fed7dde46675ce1bb8c25b3d18eb236c5111",
+      "repo": "openharmony/hiviewdfx_faultloggerd",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "1f8f517922883531e781b81e99e6fed7dde46675ce1bb8c25b3d18eb236c5111",
+      "url": "https://raw.githubusercontent.com/openharmony/hiviewdfx_faultloggerd/d3683b89f1474a6213b895374601d721b01e94b4/interfaces/innerkits/signal_handler/dfx_signal_handler.c"
+    },
+    {
+      "bytes": 20479,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__hiviewdfx_faultloggerd/d3683b89f1474a6213b895374601d721b01e94b4/interfaces/innerkits/signal_handler/dfx_dumprequest.c",
+      "commit_main_given": "d3683b89f1474a6213b895374601d721b01e94b4",
+      "license": "Apache-2.0 (LICENSE)",
+      "limitation": "static source semantics only; exact commit confirmed via GitHub raw; differs from R100 Gitee branch cache only where marked ; dfx_dumprequest.c differs: Gitee branch cache line 281 vs GitHub exact commit line 291; execl semantics equivalent",
+      "line_numbers": {
+        "dfx_dumprequest.c": {
+          "gitee_branch_cache": 281,
+          "github_exact_commit": 291
+        }
+      },
+      "matches_r100_cache": false,
+      "path": "interfaces/innerkits/signal_handler/dfx_dumprequest.c:275-285",
+      "purpose": "execl(PROCESSDUMP_PATH, processdump, -signalhandler) with execl processdump log; processdump may belong to crash diagnostics",
+      "r100_cache_sha256": "47db48e07d915dd5bde95c0ec19e13859d1039e3f39c155355188a01bb9627a5",
+      "repo": "openharmony/hiviewdfx_faultloggerd",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "5b7dac942cd35b041c8ad6f9f584f6f7b6d837b71cf9bafc8cce2d84fc7452ca",
+      "url": "https://raw.githubusercontent.com/openharmony/hiviewdfx_faultloggerd/d3683b89f1474a6213b895374601d721b01e94b4/interfaces/innerkits/signal_handler/dfx_dumprequest.c"
+    },
+    {
+      "bytes": 2290,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__build/63f48f806337bd44565433ca2c0e56c75557f381/LICENSE",
+      "commit_main_given": "63f48f806337bd44565433ca2c0e56c75557f381",
+      "license": "Apache-2.0 (LICENSE)",
+      "limitation": "static source semantics only; exact commit confirmed via GitHub raw; differs from R100 Gitee branch cache only where marked",
+      "line_numbers": null,
+      "matches_r100_cache": true,
+      "path": "LICENSE",
+      "purpose": "License record",
+      "r100_cache_sha256": "6607ac026a0897320ac0389f1780039bdacff13556e69cd055019831e1b36e62",
+      "repo": "openharmony/build",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "6607ac026a0897320ac0389f1780039bdacff13556e69cd055019831e1b36e62",
+      "url": "https://raw.githubusercontent.com/openharmony/build/63f48f806337bd44565433ca2c0e56c75557f381/LICENSE"
+    },
+    {
+      "bytes": 5035,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__build/63f48f806337bd44565433ca2c0e56c75557f381/ohos/images/mkimage/mkextimage.py",
+      "commit_main_given": "63f48f806337bd44565433ca2c0e56c75557f381",
+      "license": "Apache-2.0 (LICENSE)",
+      "limitation": "static source semantics only; exact commit confirmed via GitHub raw; differs from R100 Gitee branch cache only where marked",
+      "line_numbers": null,
+      "matches_r100_cache": true,
+      "path": "ohos/images/mkimage/mkextimage.py:95-123",
+      "purpose": "OpenHarmony build_run_e2fsdroid invokes e2fsdroid -f src_dir -a mount_point with optional -S file_context and -C dac config",
+      "r100_cache_sha256": "7c72add1aa6b71197d662c7bd298bf406d5a8cb3bd2cad238a7c37fc911fbb2e",
+      "repo": "openharmony/build",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "7c72add1aa6b71197d662c7bd298bf406d5a8cb3bd2cad238a7c37fc911fbb2e",
+      "url": "https://raw.githubusercontent.com/openharmony/build/63f48f806337bd44565433ca2c0e56c75557f381/ohos/images/mkimage/mkextimage.py"
+    },
+    {
+      "bytes": 12857,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_file.h",
+      "commit_main_given": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Static source semantics only",
+      "line_numbers": {
+        "compile_regex_anchor": "380-399",
+        "sort_specs": "193-230",
+        "spec_hasMetaChars": "149-192"
+      },
+      "path": "libselinux/src/label_file.h",
+      "purpose": "OH6 spec_hasMetaChars/sort_specs/compile_regex anchoring semantics",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "9baa8b136e120c82cfbf0b7f2a3e9e3368951de766917eb228b16e41064c8e57",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_file.h"
+    },
+    {
+      "bytes": 14809,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/regex.c",
+      "commit_main_given": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Static source semantics only",
+      "line_numbers": {
+        "regex_match": "220-270",
+        "regex_prepare_data": "72-90"
+      },
+      "path": "libselinux/src/regex.c",
+      "purpose": "OH6 regex_prepare_data PCRE2_DOTALL and regex_match semantics",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "c59fe5712fef1a296b754c301493df540ccd42a46b1a647ab6d33d7f93eee0d9",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/regex.c"
+    },
+    {
+      "bytes": 4914,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_support.c",
+      "commit_main_given": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Static source semantics only",
+      "line_numbers": {
+        "read_spec_entries": "65-112",
+        "read_spec_entry": "27-55"
+      },
+      "path": "libselinux/src/label_support.c",
+      "purpose": "OH6 read_spec_entry/read_spec_entries strict ASCII whitespace tokenizer",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "5d1b5ba58a910b47344aa2d0b19fb1075f8c46f1bfbca301ee50f9a90c8aa8bf",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_support.c"
+    },
+    {
+      "bytes": 802,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/lsetfilecon.c",
+      "commit_main_given": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Static source only; no host setxattr performed",
+      "line_numbers": {
+        "lsetfilecon_raw_setxattr": "12"
+      },
+      "path": "libselinux/src/lsetfilecon.c",
+      "purpose": "OH6 xattr value length strlen(context)+1 including NUL",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "9195f4ba102d5f6c97928a75475f69b058077205f8703caf7ddadea06936d7fe",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/lsetfilecon.c"
+    },
+    {
+      "bytes": 796,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/setfilecon.c",
+      "commit_main_given": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Static source only; no host setxattr performed",
+      "line_numbers": {
+        "setfilecon_raw_setxattr": "12"
+      },
+      "path": "libselinux/src/setfilecon.c",
+      "purpose": "OH6 setfilecon_raw xattr length strlen(context)+1 including NUL",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "d8577792273cc92bd73912b7f6a149370ed55a488134b0a7447ccb0072039c6a",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/setfilecon.c"
+    },
+    {
+      "bytes": 4498,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_internal.h",
+      "commit_main_given": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Static source only",
+      "line_numbers": {
+        "declaration": "148-151"
+      },
+      "path": "libselinux/src/label_internal.h",
+      "purpose": "OH6 read_spec_entries declaration",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "d85a4698b9c85e28413f5daa668ccc15e0d85e9cb7d744834c661aa2bdfead10",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_internal.h"
+    },
+    {
+      "bytes": 33866,
+      "cache_path": "artifacts/r101/cache/sources/github/openharmony__third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_file.c",
+      "commit_main_given": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Static source only",
+      "line_numbers": {
+        "No specific file_contexts provided": "814-817",
+        "lookup reverse last match wins": "1095-1111",
+        "spec_file reverse collect": "818-837"
+      },
+      "path": "libselinux/src/label_file.c",
+      "purpose": "OH6 init zero-path log + reverse match order + OHOS_FC_INIT spec_file reverse collection",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "b074e20614ecd3a53c59682aca56cdcbca45a185ac161bccfbf0b128313d5db2",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_file.c"
+    },
+    {
+      "bytes": 37518,
+      "cache_path": "artifacts/r101/cache/sources/gitcode/openharmony__kernel_linux_6.6/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/xattr.c",
+      "commit_main_given": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0 WITH Linux-syscall-note (COPYING; SPDX GPL-2.0)",
+      "limitation": "Static R70 source semantics only; pre-policy getxattr returns on-disk xattr bytes, not authorization success; not proof of commercial image xattr",
+      "line_numbers": {
+        "vfs_getxattr_security_path": "443-457"
+      },
+      "path": "fs/xattr.c",
+      "purpose": "vfs_getxattr: security.* falls back to underlying storage when LSM xattr_getsecurity returns -EOPNOTSUPP",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "ad15505608809fa8d2118193bd9edc1728cacaa1ca58b7dc243b502716ada422",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/xattr.c"
+    },
+    {
+      "bytes": 194366,
+      "cache_path": "artifacts/r101/cache/sources/gitcode/openharmony__kernel_linux_6.6/14c77f1541a53e814d89ad6dea5f7f211f9895a6/security/selinux/hooks.c",
+      "commit_main_given": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0 WITH Linux-syscall-note (COPYING; SPDX GPL-2.0)",
+      "limitation": "Static R70 source semantics only; pre-policy getxattr returns on-disk xattr bytes, not authorization success; not proof of commercial image xattr",
+      "line_numbers": {
+        "inode_doinit_with_dentry": "1429-1502",
+        "selinux_inode_getsecurity_not_initialized": "3415-3421"
+      },
+      "path": "security/selinux/hooks.c",
+      "purpose": "inode_doinit_with_dentry fsuse XATTR path and selinux_inode_getsecurity pre-policy EOPNOTSUPP fallback",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "d44694becafdfb92b7cb35324236db03278eb25c248d1b75264a8eaf529760f4",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/security/selinux/hooks.c"
+    },
+    {
+      "bytes": 59445,
+      "cache_path": "artifacts/r101/cache/sources/gitcode/openharmony__kernel_linux_6.6/14c77f1541a53e814d89ad6dea5f7f211f9895a6/drivers/block/loop.c",
+      "commit_main_given": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0 WITH Linux-syscall-note (COPYING; SPDX GPL-2.0)",
+      "limitation": "Static R70 source semantics only; pre-policy getxattr returns on-disk xattr bytes, not authorization success; not proof of commercial image xattr",
+      "line_numbers": {
+        "lo_release_autoclear": "1749-1765",
+        "loop_configure": "989-1110",
+        "loop_get_status": "1324-1356",
+        "loop_init": "2247-2292",
+        "loop_set_status/clear": "1132-1255"
+      },
+      "path": "drivers/block/loop.c",
+      "purpose": "loop_configure LO_FLAGS/read-only, loop_get_status lo_device encoding via vfs_getattr, lo_release autoclear, LOOP_CONFIGURE ioctl",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "c0f4329979a36a19b237f5065b535e89700812907dc2253eaa6ed78a99a34869",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/drivers/block/loop.c"
+    },
+    {
+      "bytes": 3411,
+      "cache_path": "artifacts/r101/cache/sources/gitcode/openharmony__kernel_linux_6.6/14c77f1541a53e814d89ad6dea5f7f211f9895a6/include/uapi/linux/loop.h",
+      "commit_main_given": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0 WITH Linux-syscall-note (COPYING; SPDX GPL-2.0)",
+      "limitation": "Static R70 source semantics only; pre-policy getxattr returns on-disk xattr bytes, not authorization success; not proof of commercial image xattr",
+      "line_numbers": {
+        "flags": "17-31"
+      },
+      "path": "include/uapi/linux/loop.h",
+      "purpose": "LO_FLAGS_READ_ONLY/AUTOCLEAR values and LOOP_CONFIGURE_SETTABLE_FLAGS",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "171a2fbdeaee75052279bddfed149cee599a8e9cb94f753b4ba5c5da19ba8324",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/include/uapi/linux/loop.h"
+    },
+    {
+      "bytes": 1843,
+      "cache_path": "artifacts/r101/cache/sources/gitcode/openharmony__kernel_linux_6.6/14c77f1541a53e814d89ad6dea5f7f211f9895a6/include/linux/kdev_t.h",
+      "commit_main_given": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0 WITH Linux-syscall-note (COPYING; SPDX GPL-2.0)",
+      "limitation": "Static R70 source semantics only; pre-policy getxattr returns on-disk xattr bytes, not authorization success; not proof of commercial image xattr",
+      "line_numbers": {
+        "encode": "57-70"
+      },
+      "path": "include/linux/kdev_t.h",
+      "purpose": "huge_encode_dev == new_encode_dev encoding used for lo_device",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "88c47d8d1979f2c0e11aca3ad52f07d8da574db821a5a2b17bf64c5495991015",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/include/linux/kdev_t.h"
+    },
+    {
+      "bytes": 796,
+      "cache_path": "artifacts/r101/cache/sources/aosp/selinux-setfilecon.c",
+      "commit_main_given": "6f8f496eabd35f28dfa6b4be5fc82e325e1df620",
+      "license": "libselinux public domain (libselinux/LICENSE); repo root LICENSE notice",
+      "limitation": "Static source only",
+      "line_numbers": {
+        "setxattr": "12"
+      },
+      "path": "libselinux/src/setfilecon.c",
+      "purpose": "AOSP libselinux setxattr length strlen(context)+1 including NUL",
+      "repo": "platform/external/selinux",
+      "retrieval": "android_googlesource_commit_txt",
+      "sha256": "d8577792273cc92bd73912b7f6a149370ed55a488134b0a7447ccb0072039c6a",
+      "url": "https://android.googlesource.com/platform/external/selinux/+/6f8f496eabd35f28dfa6b4be5fc82e325e1df620/libselinux/src/setfilecon.c"
+    },
+    {
+      "bytes": 802,
+      "cache_path": "artifacts/r101/cache/sources/aosp/selinux-lsetfilecon.c",
+      "commit_main_given": "6f8f496eabd35f28dfa6b4be5fc82e325e1df620",
+      "license": "libselinux public domain (libselinux/LICENSE); see root LICENSE",
+      "limitation": "Static source only",
+      "line_numbers": {
+        "lsetxattr": "12"
+      },
+      "path": "libselinux/src/lsetfilecon.c",
+      "purpose": "AOSP libselinux lsetxattr length strlen(context)+1 including NUL",
+      "repo": "platform/external/selinux",
+      "retrieval": "android_googlesource_commit_txt",
+      "sha256": "9195f4ba102d5f6c97928a75475f69b058077205f8703caf7ddadea06936d7fe",
+      "url": "https://android.googlesource.com/platform/external/selinux/+/6f8f496eabd35f28dfa6b4be5fc82e325e1df620/libselinux/src/lsetfilecon.c"
+    },
+    {
+      "bytes": 26292,
+      "cache_path": "artifacts/r101/cache/sources/aosp/e2fsprogs-create_inode.c",
+      "commit_main_given": "ef148046cf58dc1009da35ed9edb7a7425e19f39",
+      "license": "GPL-2.0/LGPL-2.0 (NOTICE)",
+      "limitation": "Static source only; upstream e2fsprogs 1.47.2 also inspected locally",
+      "line_numbers": {
+        "lgetxattr": "196-221"
+      },
+      "path": "misc/create_inode.c",
+      "purpose": "AOSP e2fsprogs create_inode copies lgetxattr value_size bytes verbatim to ext2fs_xattr_set (no NUL add/trim)",
+      "repo": "platform/external/e2fsprogs",
+      "retrieval": "android_googlesource_commit_txt",
+      "sha256": "ad66e74eb64b8b8d03ba950c1c2316f578dff49b7043c46473cf18e5a5d3293c",
+      "url": "https://android.googlesource.com/platform/external/e2fsprogs/+/ef148046cf58dc1009da35ed9edb7a7425e19f39/misc/create_inode.c"
+    },
+    {
+      "bytes": 289,
+      "cache_path": "artifacts/r101/cache/sources/aosp/selinux-LICENSE",
+      "commit_main_given": "6f8f496eabd35f28dfa6b4be5fc82e325e1df620",
+      "license": "AOSP repository root license notice",
+      "limitation": "Static license record only",
+      "path": "LICENSE",
+      "purpose": "License record",
+      "repo": "platform/external/selinux",
+      "retrieval": "android_googlesource_commit_txt",
+      "sha256": "44bdcd6907872cfa80e0fbcc9851d6bec707c91beb1de0b7347f131f5542f300",
+      "url": "https://android.googlesource.com/platform/external/selinux/+/6f8f496eabd35f28dfa6b4be5fc82e325e1df620/LICENSE"
+    },
+    {
+      "bytes": 1034,
+      "cache_path": "artifacts/r101/cache/sources/aosp/selinux-libselinux-LICENSE",
+      "commit_main_given": "6f8f496eabd35f28dfa6b4be5fc82e325e1df620",
+      "license": "libselinux public domain LICENSE",
+      "limitation": "Static license record only",
+      "path": "libselinux/LICENSE",
+      "purpose": "License record",
+      "repo": "platform/external/selinux",
+      "retrieval": "android_googlesource_commit_txt",
+      "sha256": "86657b4c0fe868d7cbd977cb04c63b6c667e08fa51595a7bc846ad4bed8fc364",
+      "url": "https://android.googlesource.com/platform/external/selinux/+/6f8f496eabd35f28dfa6b4be5fc82e325e1df620/libselinux/LICENSE"
+    },
+    {
+      "bytes": 44585,
+      "cache_path": "artifacts/r101/cache/sources/aosp/e2fsprogs-NOTICE",
+      "commit_main_given": "ef148046cf58dc1009da35ed9edb7a7425e19f39",
+      "license": "e2fsprogs GPL-2.0/LGPL-2.0 NOTICE",
+      "limitation": "Static license record only",
+      "path": "NOTICE",
+      "purpose": "License record",
+      "repo": "platform/external/e2fsprogs",
+      "retrieval": "android_googlesource_commit_txt",
+      "sha256": "5da5ef153e559c1d990d4c3eedbedd4442db892d37eae1f35fff069de8ec9020",
+      "url": "https://android.googlesource.com/platform/external/e2fsprogs/+/ef148046cf58dc1009da35ed9edb7a7425e19f39/NOTICE"
+    },
+    {
+      "bytes": 10746,
+      "cache_path": "artifacts/r100/cache/e2fsprogs/src/debugfs/xattrs.c",
+      "commit_main_given": "v1.47.2 tar 08242e64ca0e8194d9c1caad49762b19209a06318199b63ce74ae4ef2d74e63c",
+      "license": "GPL-2.0/LGPL-2.0 (e2fsprogs 1.47.2 NOTICE/COPYING)",
+      "limitation": "Local audited source only; no upstream script executed",
+      "line_numbers": {
+        "ea_set": "289-313",
+        "parse_c_string": "301-309"
+      },
+      "path": "debugfs/xattrs.c",
+      "purpose": "e2fsprogs 1.47.2 debugfs ea_set -f reads raw file bytes (up to blocksize) and passes raw length to ext2fs_xattr_set; CLI string uses parse_c_string",
+      "repo": "local/e2fsprogs-1.47.2",
+      "retrieval": "cached_local_source",
+      "sha256": "b61533ad8b2a43502e3b3c2ed99ae168f02ab00f036b5b019840a2344b861133",
+      "url": "local cached official e2fsprogs-1.47.2.tar.xz (tar SHA pinned in artifacts/r100)"
+    },
+    {
+      "bytes": 44637,
+      "cache_path": "artifacts/r100/cache/e2fsprogs/src/lib/ext2fs/ext_attr.c",
+      "commit_main_given": "v1.47.2 tar 08242e64ca0e8194d9c1caad49762b19209a06318199b63ce74ae4ef2d74e63c",
+      "license": "GPL-2.0/LGPL-2.0 (e2fsprogs 1.47.2 NOTICE/COPYING)",
+      "limitation": "Local audited source only; no upstream script executed",
+      "line_numbers": {
+        "xattr_get": "1183-1214",
+        "xattr_set_raw_copy": "1590-1620"
+      },
+      "path": "lib/ext2fs/ext_attr.c",
+      "purpose": "ext2fs_xattr_set copies value_len bytes verbatim for non-POSIX-ACL attrs; ea_get returns exact stored value_len bytes",
+      "repo": "local/e2fsprogs-1.47.2",
+      "retrieval": "cached_local_source",
+      "sha256": "f44eded21923ccc7c08609c19f6a9f1d07fdafefddb9079e7120ead9a015d0fa",
+      "url": "local cached official e2fsprogs-1.47.2.tar.xz (tar SHA pinned in artifacts/r100)"
+    },
+    {
+      "bytes": 27270,
+      "cache_path": "artifacts/r100/cache/e2fsprogs/src/misc/create_inode.c",
+      "commit_main_given": "v1.47.2 tar 08242e64ca0e8194d9c1caad49762b19209a06318199b63ce74ae4ef2d74e63c",
+      "license": "GPL-2.0/LGPL-2.0 (e2fsprogs 1.47.2 NOTICE/COPYING)",
+      "limitation": "Local audited source only; no upstream script executed",
+      "line_numbers": {
+        "lgetxattr": "192-244"
+      },
+      "path": "misc/create_inode.c",
+      "purpose": "e2fsprogs create_inode copies lgetxattr value_size raw bytes",
+      "repo": "local/e2fsprogs-1.47.2",
+      "retrieval": "cached_local_source",
+      "sha256": "695914ed1b9072b21a7d056ccd15d5764cf67b7f637633ed1cab32f417ac1d4f",
+      "url": "local cached official e2fsprogs-1.47.2.tar.xz (tar SHA pinned in artifacts/r100)"
+    },
+    {
+      "bytes": 2800,
+      "cache_path": "artifacts/r100/cache/e2fsprogs/src/lib/support/cstring.c",
+      "commit_main_given": "v1.47.2 tar 08242e64ca0e8194d9c1caad49762b19209a06318199b63ce74ae4ef2d74e63c",
+      "license": "GPL-2.0/LGPL-2.0 (e2fsprogs 1.47.2 NOTICE/COPYING)",
+      "limitation": "Local audited source only; no upstream script executed",
+      "line_numbers": {
+        "parse_c_string": "16-100"
+      },
+      "path": "lib/support/cstring.c",
+      "purpose": "parse_c_string C-escape parser for CLI value form only",
+      "repo": "local/e2fsprogs-1.47.2",
+      "retrieval": "cached_local_source",
+      "sha256": "c0e9e59c121af0533af4a12725a5ff9b7ed065318e08ce043a9d3e5628d4f6ef",
+      "url": "local cached official e2fsprogs-1.47.2.tar.xz (tar SHA pinned in artifacts/r100)"
+    }
+  ]
+}

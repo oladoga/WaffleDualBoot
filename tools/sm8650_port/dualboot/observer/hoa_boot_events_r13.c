@@ -1,0 +1,483 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Bounded 115-second, output-only early boot observation for v40r13 on isolated ACM1.
+// Emits HOA5 fixed-bit frames + deduplicated sanitized AVC7 tuples (zero paths/serials)
+// + sanitized SVC7 lifecycle, noise-filtered Halium init action/service trace, and desktop probes.
+#include <linux/module.h>
+#include <linux/kmsg_dump.h>
+#include <linux/ktime.h>
+#include <linux/pid.h>
+#include <linux/sched.h>
+#include <linux/sched/signal.h>
+#include <linux/string.h>
+#include <linux/tty.h>
+#include <linux/workqueue.h>
+#include "markers_r5.h"
+
+#define MAX_AVC_UNIQUE 128
+#define MAX_SVC_EVENTS 320
+
+static struct tty_struct *out;
+static struct kmsg_dump_iter iter;
+static char record[1536];
+static u64 seen, sent, start_us, next_us;
+static unsigned int serial;
+static u64 avc_hashes[MAX_AVC_UNIQUE];
+static unsigned int avc_count;
+static u64 svc_hashes[MAX_SVC_EVENTS];
+static unsigned int svc_count;
+static unsigned int adlog_count, hinit_count, hsvc_count, hdisp_count;
+static void observe_r13(struct work_struct *work);
+static DECLARE_DELAYED_WORK(poll_work, observe_r13);
+
+static void write_acm(const char *buf, int n)
+{
+    if (!out || n <= 0)
+        return;
+    tty_lock(out);
+    out->ops->write(out, (const unsigned char *)buf, n);
+    tty_unlock(out);
+}
+
+static u64 fnv1a_str(u64 h, const char *s)
+{
+    while (*s) {
+        h ^= (unsigned char)*s++;
+        h *= 1099511628211ULL;
+    }
+    h ^= 0xffULL;
+    h *= 1099511628211ULL;
+    return h;
+}
+
+static int is_safe_id(char c)
+{
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+           (c >= '0' && c <= '9') || c == '_' || c == '.' || c == '-';
+}
+
+static void copy_token(const char *src, char *dst, size_t max_len, int allow_space)
+{
+    size_t i = 0;
+
+    if (!src) {
+        dst[0] = '-';
+        dst[1] = 0;
+        return;
+    }
+    while (*src && i + 1 < max_len) {
+        char c = *src++;
+        if (allow_space && c == ' ') {
+            if (i > 0 && dst[i - 1] != ',')
+                dst[i++] = ',';
+            continue;
+        }
+        if (is_safe_id(c))
+            dst[i++] = c;
+        else
+            break;
+    }
+    while (i > 0 && dst[i - 1] == ',')
+        i--;
+    if (!i) {
+        dst[0] = '-';
+        dst[1] = 0;
+    } else {
+        dst[i] = 0;
+    }
+}
+
+static void copy_slug(const char *src, char *dst, size_t max_len)
+{
+    size_t i = 0;
+
+    if (!src) {
+        dst[0] = '-';
+        dst[1] = 0;
+        return;
+    }
+    while (*src == ' ' || *src == '\t')
+        src++;
+    while (*src && *src != '\n' && *src != '\r' && i + 1 < max_len) {
+        char c = *src++;
+        if (is_safe_id(c)) {
+            dst[i++] = c;
+        } else {
+            if (i > 0 && dst[i - 1] != '_')
+                dst[i++] = '_';
+        }
+    }
+    while (i > 0 && dst[i - 1] == '_')
+        i--;
+    if (!i) {
+        dst[0] = '-';
+        dst[1] = 0;
+    } else {
+        dst[i] = 0;
+    }
+}
+
+static void extract_selinux_type(const char *rec, const char *key, char *dst, size_t max_len)
+{
+    const char *p = strstr(rec, key);
+    const char *c1, *c2;
+
+    if (!p) {
+        dst[0] = '-';
+        dst[1] = 0;
+        return;
+    }
+    p += strlen(key);
+    c1 = strchr(p, ':');
+    if (!c1) {
+        copy_token(p, dst, max_len, 0);
+        return;
+    }
+    c2 = strchr(c1 + 1, ':');
+    if (!c2) {
+        copy_token(c1 + 1, dst, max_len, 0);
+        return;
+    }
+    copy_token(c2 + 1, dst, max_len, 0);
+}
+
+static void maybe_emit_avc(const char *rec, u64 now)
+{
+    const char *p_open, *p_comm, *p_tcls, *p_ioc;
+    char perm[32], comm[24], sctx[36], tctx[36], tcls[24], ioc[16];
+    char line[224];
+    u64 h;
+    unsigned int i;
+    int n;
+
+    if (avc_count >= MAX_AVC_UNIQUE)
+        return;
+    if (!strstr(rec, "avc:") || !strstr(rec, "denied"))
+        return;
+    p_open = strchr(rec, '{');
+    if (!p_open)
+        return;
+    p_open++;
+    while (*p_open == ' ')
+        p_open++;
+    copy_token(p_open, perm, sizeof(perm), 1);
+
+    p_comm = strstr(rec, "comm=\"");
+    copy_token(p_comm ? p_comm + 6 : NULL, comm, sizeof(comm), 0);
+
+    extract_selinux_type(rec, "scontext=", sctx, sizeof(sctx));
+    extract_selinux_type(rec, "tcontext=", tctx, sizeof(tctx));
+
+    p_tcls = strstr(rec, "tclass=");
+    copy_token(p_tcls ? p_tcls + 7 : NULL, tcls, sizeof(tcls), 0);
+
+    p_ioc = strstr(rec, "ioctlcmd=");
+    copy_token(p_ioc ? p_ioc + 9 : NULL, ioc, sizeof(ioc), 0);
+
+    h = 14695981039346656037ULL;
+    h = fnv1a_str(h, sctx);
+    h = fnv1a_str(h, tctx);
+    h = fnv1a_str(h, tcls);
+    h = fnv1a_str(h, perm);
+    h = fnv1a_str(h, ioc);
+    for (i = 0; i < avc_count; i++) {
+        if (avc_hashes[i] == h)
+            return;
+    }
+    avc_hashes[avc_count++] = h;
+    n = scnprintf(line, sizeof(line), "\nAVC7 %llu %s %s %s %s %s %s END\n",
+                  now, sctx, tctx, tcls, perm, comm, ioc);
+    write_acm(line, n);
+}
+
+static void emit_svc(u64 now, const char *kind, const char *tok, int max_dups)
+{
+    char line[160];
+    u64 h;
+    unsigned int i, seen_cnt = 0;
+    int n;
+
+    if (svc_count >= MAX_SVC_EVENTS)
+        return;
+    h = 14695981039346656037ULL;
+    h = fnv1a_str(h, kind);
+    h = fnv1a_str(h, tok);
+    if (max_dups > 0) {
+        for (i = 0; i < svc_count; i++) {
+            if (svc_hashes[i] == h) {
+                seen_cnt++;
+                if ((int)seen_cnt >= max_dups)
+                    return;
+            }
+        }
+    }
+    svc_hashes[svc_count++] = h;
+    n = scnprintf(line, sizeof(line), "\nSVC7 %llu %s %s END\n", now, kind, tok);
+    write_acm(line, n);
+}
+
+static void maybe_emit_svc(const char *rec, u64 now)
+{
+    const char *p;
+    char tok[56];
+
+    if (svc_count >= MAX_SVC_EVENTS)
+        return;
+
+    p = strstr(rec, "v40r13 probe ");
+    if (p) {
+        copy_token(p + 13, tok, sizeof(tok), 0);
+        emit_svc(now, "probe", tok, 0);
+        return;
+    }
+
+    p = strstr(rec, "v40r13 halium ");
+    if (p) {
+        copy_token(p + 14, tok, sizeof(tok), 0);
+        emit_svc(now, "halium", tok, 0);
+        return;
+    }
+
+    p = strstr(rec, "v40r13 hstat ");
+    if (p) {
+        copy_token(p + 13, tok, sizeof(tok), 0);
+        emit_svc(now, "hstat", tok, 0);
+        return;
+    }
+
+    p = strstr(rec, "critical service crashed ");
+    if (p) {
+        copy_token(p + 25, tok, sizeof(tok), 0);
+        emit_svc(now, "crit", tok, 0);
+        return;
+    }
+
+    p = strstr(rec, "ServiceStart");
+    if (p) {
+        if (strstr(p, "composer_host")) emit_svc(now, "start", "composer_host", 2);
+        else if (strstr(p, "allocator_host")) emit_svc(now, "start", "allocator_host", 2);
+        else if (strstr(p, "render_service")) emit_svc(now, "start", "render_service", 2);
+        else if (strstr(p, "foundation")) emit_svc(now, "start", "foundation", 2);
+        else if (strstr(p, "appspawn")) emit_svc(now, "start", "appspawn", 2);
+        else if (strstr(p, "samgr")) emit_svc(now, "start", "samgr", 2);
+        else if (strstr(p, "storage_daemon")) emit_svc(now, "start", "storage_daemon", 2);
+        else if (strstr(p, "hdf_devmgr")) emit_svc(now, "start", "hdf_devmgr", 2);
+        else if (strstr(p, "bootanimation")) emit_svc(now, "start", "bootanimation", 2);
+        else if (strstr(p, "audio_host")) emit_svc(now, "start", "audio_host", 2);
+        else if (strstr(p, "codec_host")) emit_svc(now, "start", "codec_host", 2);
+        else if (strstr(p, "sensor_host")) emit_svc(now, "start", "sensor_host", 2);
+        else if (strstr(p, "blue_host")) emit_svc(now, "start", "blue_host", 2);
+        return;
+    }
+
+    p = strstr(rec, "ServiceReap");
+    if (p) {
+        if (strstr(p, "render_service")) emit_svc(now, "reap", "render_service", 4);
+        else if (strstr(p, "composer_host")) emit_svc(now, "reap", "composer_host", 4);
+        else if (strstr(p, "allocator_host")) emit_svc(now, "reap", "allocator_host", 4);
+        else if (strstr(p, "foundation")) emit_svc(now, "reap", "foundation", 4);
+        else if (strstr(p, "appspawn")) emit_svc(now, "reap", "appspawn", 4);
+        else if (strstr(p, "samgr")) emit_svc(now, "reap", "samgr", 4);
+        else if (strstr(p, "storage_daemon")) emit_svc(now, "reap", "storage_daemon", 4);
+        else if (strstr(p, "hdf_devmgr")) emit_svc(now, "reap", "hdf_devmgr", 4);
+        else if (strstr(p, "bootanimation")) emit_svc(now, "reap", "bootanimation", 4);
+        return;
+    }
+
+    if (strstr(rec, "stage=5e")) {
+        if (strstr(rec, "skip")) emit_svc(now, "androidd", "skip_selinux", 1);
+        else if (strstr(rec, "err_cd")) emit_svc(now, "androidd", "err_cd_root", 1);
+        else if (strstr(rec, "launching")) emit_svc(now, "androidd", "launching", 1);
+        return;
+    }
+
+    p = strstr(rec, "androidd: ");
+    if (p) {
+        if (adlog_count < 32) {
+            copy_slug(p + 10, tok, 52);
+            emit_svc(now, "adlog", tok, 1);
+            adlog_count++;
+        }
+        if (strstr(p, "startup")) emit_svc(now, "androidd", "startup", 1);
+        else if (strstr(p, "Halium NS launched")) emit_svc(now, "androidd", "ns_launched", 1);
+        else if (strstr(p, "Halium NS exited")) emit_svc(now, "androidd", "ns_exited", 2);
+        else if (strstr(p, "child exited")) emit_svc(now, "androidd", "child_exited", 2);
+        else if (strstr(p, "IComposer registered")) emit_svc(now, "androidd", "composer_reg", 2);
+        else if (strstr(p, "timed out")) emit_svc(now, "androidd", "timeout", 2);
+        else if (strstr(p, "Halium init")) emit_svc(now, "androidd", "halium_init", 1);
+        else if (strstr(p, "selinux overlay")) emit_svc(now, "androidd", "se_ovl", 2);
+        else if (strstr(p, "composer")) emit_svc(now, "androidd", "composer_evt", 4);
+        else if (strstr(p, "ready")) emit_svc(now, "androidd", "ready", 2);
+        else if (strstr(p, "failed") || strstr(p, "error")) emit_svc(now, "androidd", "err", 4);
+        return;
+    }
+
+    if (strstr(rec, "v40r13 ")) {
+        if (strstr(rec, "stage_con=ok")) emit_svc(now, "init", "stage_con_ok", 1);
+        else if (strstr(rec, "cil=r13_ready")) emit_svc(now, "init", "cil_r13_ready", 1);
+        else if (strstr(rec, "halium_ctx=ok")) emit_svc(now, "init", "halium_ctx_ok", 1);
+        return;
+    }
+
+    /* Noise-filtered AOSP Halium /system/bin/init action & service trace */
+    p = strstr(rec, "init: ");
+    if (p && !strstr(rec, "[Init]") && hinit_count < 64) {
+        if (strstr(p, "Unable to read config") ||
+            strstr(p, "Couldn't load property") ||
+            strstr(p, "Setting property") ||
+            strstr(p, "Setting product property") ||
+            strstr(p, "Overriding previous") ||
+            strstr(p, "Could not expand") ||
+            strstr(p, "Failed to umount"))
+            return;
+        if (strstr(p, "processing action") || strstr(p, "Starting service") ||
+            strstr(p, "Service ") || strstr(p, "Could not start") ||
+            strstr(p, "Cannot find") || strstr(p, "does not have") ||
+            strstr(p, "Wait for property") || strstr(p, "wait_for_prop") ||
+            strstr(p, "Command ") || strstr(p, "second stage") ||
+            strstr(p, "Forked subcontext") || strstr(p, "Unable to set") ||
+            strstr(p, "Fatal") || strstr(p, "FATAL") ||
+            strstr(p, "Failed") || strstr(p, "failed") ||
+            strstr(p, "Error") || strstr(p, "error") ||
+            strstr(p, "avc:") || strstr(p, "composer") || strstr(p, "allocator")) {
+            copy_slug(p + 6, tok, 52);
+            emit_svc(now, "hinit", tok, 1);
+            hinit_count++;
+            return;
+        }
+    }
+
+    if (hdisp_count < 24 && !strstr(rec, "[Init]") &&
+        (strstr(rec, "display.composer") || strstr(rec, "display.allocator") ||
+         strstr(rec, "IComposer") || strstr(rec, "IAllocator") ||
+         strstr(rec, "hwservicemanager.ready") || strstr(rec, "vendor.all.modules"))) {
+        copy_slug(rec, tok, 52);
+        emit_svc(now, "hdisp", tok, 1);
+        hdisp_count++;
+        return;
+    }
+
+    if (hsvc_count < 24) {
+        const char *q = strstr(rec, "servicemanager:");
+        if (!q) q = strstr(rec, "hwservicemanager:");
+        if (!q) q = strstr(rec, "selinux:");
+        if (q && (strstr(q, "fail") || strstr(q, "Fail") || strstr(q, "err") ||
+                  strstr(q, "Err") || strstr(q, "denied") || strstr(q, "Denied") ||
+                  strstr(q, "fatal") || strstr(q, "Fatal") || strstr(q, "Cannot") ||
+                  strstr(q, "Could not") || strstr(q, "Unable"))) {
+            copy_slug(q, tok, 52);
+            emit_svc(now, "hsvc", tok, 1);
+            hsvc_count++;
+            return;
+        }
+    }
+}
+
+static void release_port(void)
+{
+    struct tty_struct *tty = out;
+
+    if (!tty)
+        return;
+    out = NULL;
+    tty_lock(tty);
+    tty->ops->close(tty, NULL);
+    tty_unlock(tty);
+    tty_kclose(tty);
+}
+
+static unsigned int init_stage(void)
+{
+    char name[TASK_COMM_LEN] = {0};
+    struct task_struct *task;
+
+    rcu_read_lock();
+    task = find_task_by_vpid(1);
+    if (task)
+        get_task_comm(name, task);
+    rcu_read_unlock();
+    if (!name[0])
+        return 0;
+    if (!strcmp(name, "hoa_init"))
+        return 1;
+    if (!strcmp(name, "init"))
+        return 2;
+    return 3;
+}
+
+static void observe_r13(struct work_struct *work)
+{
+    int i, n, written;
+    size_t len;
+    char frame[104];
+    u64 now, age;
+    unsigned int stage;
+
+    now = ktime_get_mono_fast_ns() / 1000;
+    for (i = 0; i < 256; i++) {
+        if (!kmsg_dump_get_line(&iter, false, record, sizeof(record) - 1, &len))
+            break;
+        if (!len || len >= sizeof(record))
+            continue;
+        record[len] = 0;
+        seen |= hoa_classify_r5(record);
+        maybe_emit_avc(record, now);
+        maybe_emit_svc(record, now);
+    }
+    now = ktime_get_mono_fast_ns() / 1000;
+    age = now - start_us;
+    if (seen != sent || now >= next_us) {
+        stage = init_stage();
+        n = scnprintf(frame, sizeof(frame), "\nHOA5 %u %llu %u %016llx END\n",
+                      serial++, now, stage, seen);
+        tty_lock(out);
+        written = out->ops->write(out, (const unsigned char *)frame, n);
+        tty_unlock(out);
+        if (written == n)
+            sent = seen;
+        next_us = now + (age < 15000000 ? 40000 : 200000);
+    }
+    if (age >= 115000000 || serial >= 2700) {
+        release_port();
+        return;
+    }
+    schedule_delayed_work(&poll_work, age < 15000000 ? 1 : msecs_to_jiffies(20));
+}
+
+static int __init hoa_events_r13_init(void)
+{
+    dev_t dev;
+    int ret = tty_dev_name_to_number("ttyGS1", &dev);
+
+    if (ret)
+        return ret;
+    out = tty_kopen_exclusive(dev);
+    if (IS_ERR(out))
+        return PTR_ERR(out);
+    if (strcmp(tty_name(out), "ttyGS1") || !out->ops || !out->ops->open ||
+        !out->ops->close || !out->ops->write) {
+        ret = -ENODEV;
+    } else {
+        ret = out->ops->open(out, NULL);
+    }
+    tty_unlock(out);
+    if (ret) {
+        tty_kclose(out);
+        out = NULL;
+        return ret;
+    }
+    kmsg_dump_rewind(&iter);
+    start_us = ktime_get_mono_fast_ns() / 1000;
+    schedule_delayed_work(&poll_work, 1);
+    return 0;
+}
+
+static void __exit hoa_events_r13_exit(void)
+{
+    cancel_delayed_work_sync(&poll_work);
+    release_port();
+}
+
+module_init(hoa_events_r13_init);
+module_exit(hoa_events_r13_exit);
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Temporary OnePlus 12 115s fixed event + sanitized AVC/SVC/noise-filtered Halium-init/display logger (v40r13)");

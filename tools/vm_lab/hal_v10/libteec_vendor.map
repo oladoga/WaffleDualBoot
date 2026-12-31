@@ -1,0 +1,21 @@
+{
+    global:
+        TEEC_InitializeContext;
+        TEEC_FinalizeContext;
+        TEEC_OpenSession;
+        TEEC_CloseSession;
+        TEEC_InvokeCommand;
+        TEEC_RegisterSharedMemory;
+        TEEC_AllocateSharedMemory;
+        TEEC_ReleaseSharedMemory;
+        TEEC_RequestCancellation;
+        TEEC_SendSecfile;
+        TEEC_LoadSecfile;
+        TEEC_GetTEEVersion;
+        TEEC_EXT_RegisterAgent;
+        TEEC_EXT_WaitEvent;
+        TEEC_EXT_SendEventResponse;
+        TEEC_EXT_UnregisterAgent;
+    local:
+        *;
+};

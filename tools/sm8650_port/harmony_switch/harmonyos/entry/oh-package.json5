@@ -1,0 +1,8 @@
+{
+  "name": "entry",
+  "version": "43.12.0",
+  "description": "HarmonySwitch ArkTS entry module",
+  "main": "",
+  "license": "Apache-2.0",
+  "dependencies": {}
+}

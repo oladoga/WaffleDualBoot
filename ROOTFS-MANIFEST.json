@@ -1,0 +1,1388 @@
+{
+  "files": [
+    {
+      "bytes": 661568,
+      "elf": {
+        "dt_needed": [
+          "libc++.so",
+          "libc.so",
+          "libhilog.so",
+          "libhisysevent.z.so",
+          "librestorecon.z.so",
+          "libselinux.z.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x28ec0",
+        "features": {
+          "access_token": true,
+          "binder": true,
+          "hdf": false,
+          "init_module": true,
+          "mount": true,
+          "proc_sys": true,
+          "ptrace": true,
+          "reboot": true,
+          "seccomp": true
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 163508,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 472560,
+            "flags": "RE-",
+            "offset": 163520,
+            "rwx": false,
+            "vaddr": 167616
+          },
+          {
+            "align": 4096,
+            "filesz": 9704,
+            "flags": "RW-",
+            "offset": 636080,
+            "rwx": false,
+            "vaddr": 644272
+          },
+          {
+            "align": 4096,
+            "filesz": 400,
+            "flags": "RW-",
+            "offset": 645792,
+            "rwx": false,
+            "vaddr": 658080
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": "/lib/ld-musl-aarch64.so.1",
+        "reloc_summary": {
+          "total": 669,
+          "types": [
+            {
+              "count": 224,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 445,
+              "type": "R_AARCH64_RELR"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": null,
+        "symbol_versions": [],
+        "tls_segment": false
+      },
+      "kind": "elf",
+      "mode": "0755",
+      "path": "/system/bin/init",
+      "sha256": "45686d9fbb5542faee11fe6f0d2e6208c38afdc8d990617c06f17d438d1e967d"
+    },
+    {
+      "bytes": 348088,
+      "elf": {
+        "dt_needed": [
+          "libc.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0xa63c",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": false,
+          "mount": false,
+          "proc_sys": false,
+          "ptrace": false,
+          "reboot": false,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 38460,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 296516,
+            "flags": "RE-",
+            "offset": 38460,
+            "rwx": false,
+            "vaddr": 42556
+          },
+          {
+            "align": 4096,
+            "filesz": 5264,
+            "flags": "RW-",
+            "offset": 334976,
+            "rwx": false,
+            "vaddr": 343168
+          },
+          {
+            "align": 4096,
+            "filesz": 632,
+            "flags": "RW-",
+            "offset": 340248,
+            "rwx": false,
+            "vaddr": 352536
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": "/lib/ld-musl-aarch64.so.1",
+        "reloc_summary": {
+          "total": 517,
+          "types": [
+            {
+              "count": 86,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 431,
+              "type": "R_AARCH64_RELR"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": null,
+        "symbol_versions": [],
+        "tls_segment": false
+      },
+      "kind": "elf",
+      "mode": "0755",
+      "path": "/system/bin/sh",
+      "sha256": "c680971ed75ec5dc150e724d3c44736c438e417b4a11d6e4de35e07f42c995c0"
+    },
+    {
+      "bytes": 10288,
+      "kind": "text",
+      "mode": "0500",
+      "path": "/system/etc/init.cfg",
+      "sha256": "e7e102115c397f2d19c248dbca9c4d1b779fd5a12472c6f2e9a52645d40ca8ad"
+    },
+    {
+      "bytes": 626,
+      "kind": "text",
+      "mode": "0644",
+      "path": "/system/etc/ld-musl-aarch64.path",
+      "sha256": "d0be83dc8eb434945a550f87cc2307a841cc5e32aa65dc0ff1aeffed8ab307eb"
+    },
+    {
+      "bytes": 3574,
+      "kind": "text",
+      "mode": "0644",
+      "path": "/system/etc/ld-musl-namespace-aarch64.ini",
+      "sha256": "c60c44eb1fa1b000827e849933f2a3c0a2367d3d3148619f0c037bd36c5ad53e"
+    },
+    {
+      "bytes": 2129856,
+      "elf": {
+        "dt_needed": [],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x978c0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": true,
+          "mount": true,
+          "proc_sys": false,
+          "ptrace": true,
+          "reboot": true,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 616612,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 1441344,
+            "flags": "RE-",
+            "offset": 616640,
+            "rwx": false,
+            "vaddr": 620736
+          },
+          {
+            "align": 4096,
+            "filesz": 26792,
+            "flags": "RW-",
+            "offset": 2057984,
+            "rwx": false,
+            "vaddr": 2066176
+          },
+          {
+            "align": 4096,
+            "filesz": 15320,
+            "flags": "RW-",
+            "offset": 2084784,
+            "rwx": false,
+            "vaddr": 2097072
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 1863,
+          "types": [
+            {
+              "count": 1808,
+              "type": "R_AARCH64_RELATIVE"
+            },
+            {
+              "count": 34,
+              "type": "R_AARCH64_GLOB_DAT"
+            },
+            {
+              "count": 20,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 1,
+              "type": "R_AARCH64_TLSDESC"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "libc.so",
+        "symbol_versions": [],
+        "tls_segment": true
+      },
+      "kind": "elf",
+      "mode": "0755",
+      "path": "/system/lib/ld-musl-aarch64.so.1",
+      "sha256": "816579c5db4ad3e76ead08972350b2275a0f587ce3afc64ab9be52b7ef557763"
+    },
+    {
+      "bytes": 156416,
+      "elf": {
+        "dt_needed": [
+          "libc++.so",
+          "libc.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": false,
+          "mount": true,
+          "proc_sys": false,
+          "ptrace": false,
+          "reboot": true,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 44692,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 102684,
+            "flags": "RE-",
+            "offset": 44692,
+            "rwx": false,
+            "vaddr": 48788
+          },
+          {
+            "align": 4096,
+            "filesz": 1992,
+            "flags": "RW-",
+            "offset": 147376,
+            "rwx": false,
+            "vaddr": 155568
+          },
+          {
+            "align": 4096,
+            "filesz": 124,
+            "flags": "RW-",
+            "offset": 149376,
+            "rwx": false,
+            "vaddr": 161664
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 174,
+          "types": [
+            {
+              "count": 143,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 31,
+              "type": "R_AARCH64_RELR"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "libbegetutil.z.so",
+        "symbol_versions": [],
+        "tls_segment": true
+      },
+      "kind": "elf",
+      "mode": "0644",
+      "path": "/system/lib64/chipset-pub-sdk/libbegetutil.z.so",
+      "sha256": "e2b9df755d31be00063e4c82ce80c64bd3a92f57e965792bebe10a120c6aecab"
+    },
+    {
+      "bytes": 34032,
+      "elf": {
+        "dt_needed": [
+          "libc.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": false,
+          "mount": false,
+          "proc_sys": false,
+          "ptrace": false,
+          "reboot": false,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 10788,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 19676,
+            "flags": "RE-",
+            "offset": 10788,
+            "rwx": false,
+            "vaddr": 14884
+          },
+          {
+            "align": 4096,
+            "filesz": 664,
+            "flags": "RW-",
+            "offset": 30464,
+            "rwx": false,
+            "vaddr": 38656
+          },
+          {
+            "align": 4096,
+            "filesz": 32,
+            "flags": "RW-",
+            "offset": 31136,
+            "rwx": false,
+            "vaddr": 43424
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 22,
+          "types": [
+            {
+              "count": 18,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 4,
+              "type": "R_AARCH64_RELR"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "libcjson.z.so",
+        "symbol_versions": [],
+        "tls_segment": false
+      },
+      "kind": "elf",
+      "mode": "0644",
+      "path": "/system/lib64/chipset-pub-sdk/libcjson.z.so",
+      "sha256": "04c3fa87aaef29ef0b0437c1c3a55b2edc1ae8e0c037b94ec409c4ae046a3f2e"
+    },
+    {
+      "bytes": 81488,
+      "elf": {
+        "dt_needed": [
+          "libbegetutil.z.so",
+          "libc.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": false,
+          "mount": false,
+          "proc_sys": false,
+          "ptrace": false,
+          "reboot": false,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 14812,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 61924,
+            "flags": "RE-",
+            "offset": 14812,
+            "rwx": false,
+            "vaddr": 18908
+          },
+          {
+            "align": 4096,
+            "filesz": 1120,
+            "flags": "RW-",
+            "offset": 76736,
+            "rwx": false,
+            "vaddr": 84928
+          },
+          {
+            "align": 4096,
+            "filesz": 148,
+            "flags": "RW-",
+            "offset": 77864,
+            "rwx": false,
+            "vaddr": 90152
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 73,
+          "types": [
+            {
+              "count": 60,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 13,
+              "type": "R_AARCH64_RELR"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "libconfigpolicy_util.z.so",
+        "symbol_versions": [
+          "1.0"
+        ],
+        "tls_segment": false
+      },
+      "kind": "elf",
+      "mode": "0644",
+      "path": "/system/lib64/chipset-pub-sdk/libconfigpolicy_util.z.so",
+      "sha256": "405e6e5208138f9b10bae79993bf50e6ca8b54819299c8bf2b43d54c0b317ce1"
+    },
+    {
+      "bytes": 285368,
+      "elf": {
+        "dt_needed": [
+          "libbegetutil.z.so",
+          "libc++.so",
+          "libc.so",
+          "libcjson.z.so",
+          "libconfigpolicy_util.z.so",
+          "libhilog_encode.so",
+          "libsec_shared.z.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": false,
+          "mount": false,
+          "proc_sys": false,
+          "ptrace": false,
+          "reboot": false,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 85532,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 181620,
+            "flags": "RE-",
+            "offset": 85532,
+            "rwx": false,
+            "vaddr": 89628
+          },
+          {
+            "align": 4096,
+            "filesz": 7000,
+            "flags": "RW-",
+            "offset": 267152,
+            "rwx": false,
+            "vaddr": 275344
+          },
+          {
+            "align": 4096,
+            "filesz": 56,
+            "flags": "RW-",
+            "offset": 274160,
+            "rwx": false,
+            "vaddr": 286448
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 546,
+          "types": [
+            {
+              "count": 181,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 365,
+              "type": "R_AARCH64_RELR"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "libhilog.so",
+        "symbol_versions": [
+          "1.0"
+        ],
+        "tls_segment": false
+      },
+      "kind": "elf",
+      "mode": "0644",
+      "path": "/system/lib64/chipset-pub-sdk/libhilog.so",
+      "sha256": "972beafa29dca5b28d766a388a5f6d0acb0e5b0bba5fe8c8e12f57587c50388f"
+    },
+    {
+      "bytes": 100072,
+      "elf": {
+        "dt_needed": [
+          "libc++.so",
+          "libc.so",
+          "libhilog.so",
+          "libhitracechain.so",
+          "libsec_shared.z.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": false,
+          "mount": false,
+          "proc_sys": false,
+          "ptrace": false,
+          "reboot": false,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 22868,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 66124,
+            "flags": "RE-",
+            "offset": 22868,
+            "rwx": false,
+            "vaddr": 26964
+          },
+          {
+            "align": 4096,
+            "filesz": 4752,
+            "flags": "RW-",
+            "offset": 88992,
+            "rwx": false,
+            "vaddr": 97184
+          },
+          {
+            "align": 4096,
+            "filesz": 344,
+            "flags": "RW-",
+            "offset": 93752,
+            "rwx": false,
+            "vaddr": 106040
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 277,
+          "types": [
+            {
+              "count": 68,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 209,
+              "type": "R_AARCH64_RELR"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "libhisysevent.z.so",
+        "symbol_versions": [],
+        "tls_segment": false
+      },
+      "kind": "elf",
+      "mode": "0644",
+      "path": "/system/lib64/chipset-pub-sdk/libhisysevent.z.so",
+      "sha256": "f7fac33af456a3ef0ff437a43e8eb511393502c0f11cd67afc55ed9cf2926cde"
+    },
+    {
+      "bytes": 38800,
+      "elf": {
+        "dt_needed": [
+          "libbegetutil.z.so",
+          "libc++.so",
+          "libc.so",
+          "libhilog.so",
+          "libsec_shared.z.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": false,
+          "mount": false,
+          "proc_sys": false,
+          "ptrace": false,
+          "reboot": false,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 15244,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 17732,
+            "flags": "RE-",
+            "offset": 15244,
+            "rwx": false,
+            "vaddr": 19340
+          },
+          {
+            "align": 4096,
+            "filesz": 1624,
+            "flags": "RW-",
+            "offset": 32976,
+            "rwx": false,
+            "vaddr": 41168
+          },
+          {
+            "align": 4096,
+            "filesz": 72,
+            "flags": "RW-",
+            "offset": 34608,
+            "rwx": false,
+            "vaddr": 46896
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 107,
+          "types": [
+            {
+              "count": 65,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 42,
+              "type": "R_AARCH64_RELR"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "libhitracechain.so",
+        "symbol_versions": [
+          "1.0"
+        ],
+        "tls_segment": false
+      },
+      "kind": "elf",
+      "mode": "0644",
+      "path": "/system/lib64/chipset-pub-sdk/libhitracechain.so",
+      "sha256": "acb79bd71e6da8b1686cf3563da88d254a6468ed74396550e16204a8300a8cd5"
+    },
+    {
+      "bytes": 153096,
+      "elf": {
+        "dt_needed": [
+          "libc.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": false,
+          "mount": false,
+          "proc_sys": false,
+          "ptrace": false,
+          "reboot": false,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 31284,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 117212,
+            "flags": "RE-",
+            "offset": 31284,
+            "rwx": false,
+            "vaddr": 35380
+          },
+          {
+            "align": 4096,
+            "filesz": 1296,
+            "flags": "RW-",
+            "offset": 148496,
+            "rwx": false,
+            "vaddr": 156688
+          },
+          {
+            "align": 4096,
+            "filesz": 8,
+            "flags": "RW-",
+            "offset": 149800,
+            "rwx": false,
+            "vaddr": 162088
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 56,
+          "types": [
+            {
+              "count": 25,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 31,
+              "type": "R_AARCH64_RELR"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "libpcre2.z.so",
+        "symbol_versions": [],
+        "tls_segment": false
+      },
+      "kind": "elf",
+      "mode": "0644",
+      "path": "/system/lib64/chipset-pub-sdk/libpcre2.z.so",
+      "sha256": "11cabb412875151041f16312d3b504be3a78e0891896309b2371d5715b499a54"
+    },
+    {
+      "bytes": 63648,
+      "elf": {
+        "dt_needed": [
+          "libc.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": false,
+          "mount": false,
+          "proc_sys": false,
+          "ptrace": false,
+          "reboot": false,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 10852,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 48684,
+            "flags": "RE-",
+            "offset": 10852,
+            "rwx": false,
+            "vaddr": 14948
+          },
+          {
+            "align": 4096,
+            "filesz": 832,
+            "flags": "RW-",
+            "offset": 59536,
+            "rwx": false,
+            "vaddr": 67728
+          },
+          {
+            "align": 4096,
+            "filesz": 104,
+            "flags": "RW-",
+            "offset": 60376,
+            "rwx": false,
+            "vaddr": 72664
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 45,
+          "types": [
+            {
+              "count": 33,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 12,
+              "type": "R_AARCH64_RELR"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "libsec_shared.z.so",
+        "symbol_versions": [],
+        "tls_segment": false
+      },
+      "kind": "elf",
+      "mode": "0644",
+      "path": "/system/lib64/chipset-pub-sdk/libsec_shared.z.so",
+      "sha256": "c15614ce30fbae2d868d57fe689599df1dbfc7b007e79866c5429a72bced8e7a"
+    },
+    {
+      "bytes": 181576,
+      "elf": {
+        "dt_needed": [
+          "libc.so",
+          "libpcre2.z.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": false,
+          "mount": true,
+          "proc_sys": false,
+          "ptrace": false,
+          "reboot": false,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 55732,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 118076,
+            "flags": "RE-",
+            "offset": 55732,
+            "rwx": false,
+            "vaddr": 59828
+          },
+          {
+            "align": 4096,
+            "filesz": 3520,
+            "flags": "RW-",
+            "offset": 173808,
+            "rwx": false,
+            "vaddr": 182000
+          },
+          {
+            "align": 4096,
+            "filesz": 96,
+            "flags": "RW-",
+            "offset": 177336,
+            "rwx": false,
+            "vaddr": 189624
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 280,
+          "types": [
+            {
+              "count": 265,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 15,
+              "type": "R_AARCH64_RELR"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "libselinux.z.so",
+        "symbol_versions": [],
+        "tls_segment": true
+      },
+      "kind": "elf",
+      "mode": "0644",
+      "path": "/system/lib64/chipset-pub-sdk/libselinux.z.so",
+      "sha256": "b1db4ac3a0c81ce14492f2a72687a5f03a1a101f8896b40b04cf842146664acb"
+    },
+    {
+      "bytes": 11936,
+      "elf": {
+        "dt_needed": [
+          "libc++.so",
+          "libc.so",
+          "libsec_shared.z.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": false,
+          "mount": false,
+          "proc_sys": false,
+          "ptrace": false,
+          "reboot": false,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 2796,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 6564,
+            "flags": "RE-",
+            "offset": 2796,
+            "rwx": false,
+            "vaddr": 6892
+          },
+          {
+            "align": 4096,
+            "filesz": 616,
+            "flags": "RW-",
+            "offset": 9360,
+            "rwx": false,
+            "vaddr": 17552
+          },
+          {
+            "align": 4096,
+            "filesz": 24,
+            "flags": "RW-",
+            "offset": 9976,
+            "rwx": false,
+            "vaddr": 22264
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 23,
+          "types": [
+            {
+              "count": 12,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 6,
+              "type": "R_AARCH64_RELATIVE"
+            },
+            {
+              "count": 5,
+              "type": "R_AARCH64_GLOB_DAT"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "libhilog_encode.so",
+        "symbol_versions": [],
+        "tls_segment": false
+      },
+      "kind": "elf",
+      "mode": "0644",
+      "path": "/system/lib64/chipset-sdk-sp/libhilog_encode.so",
+      "sha256": "bb8c3fa76160fdbbfa906ba88fd331d8f809eef6c54078e8ede73c9e6fc71776"
+    },
+    {
+      "bytes": 1280888,
+      "elf": {
+        "dt_needed": [
+          "libc.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": false,
+          "mount": false,
+          "proc_sys": false,
+          "ptrace": false,
+          "reboot": false,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 601548,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 623668,
+            "flags": "RE-",
+            "offset": 601548,
+            "rwx": false,
+            "vaddr": 605644
+          },
+          {
+            "align": 4096,
+            "filesz": 38704,
+            "flags": "RW-",
+            "offset": 1225216,
+            "rwx": false,
+            "vaddr": 1233408
+          },
+          {
+            "align": 4096,
+            "filesz": 425,
+            "flags": "RW-",
+            "offset": 1263920,
+            "rwx": false,
+            "vaddr": 1276208
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 4146,
+          "types": [
+            {
+              "count": 1967,
+              "type": "R_AARCH64_ABS64"
+            },
+            {
+              "count": 1457,
+              "type": "R_AARCH64_RELATIVE"
+            },
+            {
+              "count": 379,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 343,
+              "type": "R_AARCH64_GLOB_DAT"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "libc++.so",
+        "symbol_versions": [],
+        "tls_segment": false
+      },
+      "kind": "elf",
+      "mode": "0644",
+      "path": "/system/lib64/libc++.so",
+      "sha256": "d7eb873bda1a67bcb9f42a6b4b2ac49cb3674b56d3c753eea946227fcd1030a4"
+    },
+    {
+      "bytes": 2129856,
+      "elf": {
+        "dt_needed": [],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x978c0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": true,
+          "mount": true,
+          "proc_sys": false,
+          "ptrace": true,
+          "reboot": true,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 616612,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 1441344,
+            "flags": "RE-",
+            "offset": 616640,
+            "rwx": false,
+            "vaddr": 620736
+          },
+          {
+            "align": 4096,
+            "filesz": 26792,
+            "flags": "RW-",
+            "offset": 2057984,
+            "rwx": false,
+            "vaddr": 2066176
+          },
+          {
+            "align": 4096,
+            "filesz": 15320,
+            "flags": "RW-",
+            "offset": 2084784,
+            "rwx": false,
+            "vaddr": 2097072
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 1863,
+          "types": [
+            {
+              "count": 1808,
+              "type": "R_AARCH64_RELATIVE"
+            },
+            {
+              "count": 34,
+              "type": "R_AARCH64_GLOB_DAT"
+            },
+            {
+              "count": 20,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 1,
+              "type": "R_AARCH64_TLSDESC"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "libc.so",
+        "symbol_versions": [],
+        "tls_segment": true
+      },
+      "kind": "elf",
+      "mode": "0755",
+      "path": "/system/lib64/libc.so",
+      "sha256": "816579c5db4ad3e76ead08972350b2275a0f587ce3afc64ab9be52b7ef557763"
+    },
+    {
+      "bytes": 12720,
+      "elf": {
+        "dt_needed": [
+          "libc.so",
+          "libsec_shared.z.so",
+          "libselinux.z.so"
+        ],
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "endianness": "little",
+        "entry": "0x0",
+        "features": {
+          "access_token": false,
+          "binder": false,
+          "hdf": false,
+          "init_module": false,
+          "mount": false,
+          "proc_sys": false,
+          "ptrace": false,
+          "reboot": false,
+          "seccomp": false
+        },
+        "gnu_properties": [],
+        "load_segments": [
+          {
+            "align": 4096,
+            "filesz": 4924,
+            "flags": "R--",
+            "offset": 0,
+            "rwx": false,
+            "vaddr": 0
+          },
+          {
+            "align": 4096,
+            "filesz": 4004,
+            "flags": "RE-",
+            "offset": 4924,
+            "rwx": false,
+            "vaddr": 9020
+          },
+          {
+            "align": 4096,
+            "filesz": 896,
+            "flags": "RW-",
+            "offset": 8928,
+            "rwx": false,
+            "vaddr": 17120
+          },
+          {
+            "align": 4096,
+            "filesz": 12,
+            "flags": "RW-",
+            "offset": 9832,
+            "rwx": false,
+            "vaddr": 22120
+          }
+        ],
+        "machine": "AArch64",
+        "pt_interp": null,
+        "reloc_summary": {
+          "total": 42,
+          "types": [
+            {
+              "count": 36,
+              "type": "R_AARCH64_JUMP_SLOT"
+            },
+            {
+              "count": 6,
+              "type": "R_AARCH64_RELR"
+            }
+          ]
+        },
+        "runpath_rpath": [],
+        "soname": "librestorecon.z.so",
+        "symbol_versions": [],
+        "tls_segment": false
+      },
+      "kind": "elf",
+      "mode": "0644",
+      "path": "/system/lib64/platformsdk/librestorecon.z.so",
+      "sha256": "f6339945556dd55cb6de48503bfa9b8a983e15e1d5d548b97840162922b6c0e1"
+    }
+  ],
+  "input_root_hash": "d9dfb4e7045db5e50d8881559ad74fb62c0f9da869b29251ece63622f2547186",
+  "limits": {
+    "max_file_bytes": 67108864,
+    "max_total_bytes": 268435456,
+    "scanned_bytes": 7683896,
+    "scanned_files": 19,
+    "skipped": []
+  },
+  "sample_id": "L53",
+  "schema_version": "1.0",
+  "source_kind": "COMMERCIAL_SAMPLE"
+}

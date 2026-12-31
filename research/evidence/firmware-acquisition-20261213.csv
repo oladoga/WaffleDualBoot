@@ -1,0 +1,3 @@
+id,label,url,expected_bytes,actual_bytes,sha256_selfcomputed,etag,last_modified,acquired_utc,stored_under
+L53,Mate 60 Pro 6.0.0.108 SP6 Base,REDACTED_EXTERNAL_OTA_URL,7005023837,7005023837,f32e36e8fe4ffa3d364a108105ff3504d0dd08ba543f01c60c172c1b90f0e317,"""f77603d48190fa7438164d52cc78c401-67""","Mon, 20 Oct 2025 07:45:32 GMT",2026-12-12T16:35:16Z,~/harmony-firmware/mate60pro-6.0.0.108-sp6/update_full_base.zip
+L100,Mate 60 Pro 7.0.0.111 SP10 Base,REDACTED_EXTERNAL_OTA_URL,7153778561,7153778561,d9aae6015d861026ac61b9db2e08da23a1611a864971d65d1d6bf08f0075a8c4,"""24717757df4727f3d7d2b7ce47c1de72-69""","Sat, 24 Oct 2026 00:59:47 GMT",2026-12-12T16:36:55Z,~/harmony-firmware/mate60pro-7.0.0.111-sp10/update_full_base.zip

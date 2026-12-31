@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# OnePlus 12 (CPH2581 / waffle / SM8650) Device-Target Pure-GKI 6.1
+# kCFI + BTF + OpenHarmony/Oniro + Remote Debug Kconfig fragment.
+#
+# Layered STRICTLY over PURE `arch/arm64/configs/gki_defconfig` ONLY
+# (NO `vendor/pineapple_GKI.config` — matching physical OnePlus 12
+# `/proc/config.gz` so every vendor driver loads cleanly as stock
+# vendor_dlkm / vendor_boot `.ko` modules).
+#
+# KMI preservation contract:
+#   - 100% match against physical OnePlus 12 stock GKI KMI toolchain flags
+#     (CONFIG_CFI_CLANG=y, CONFIG_CFI_PERMISSIVE=n, CONFIG_DEBUG_INFO_BTF=y,
+#     CONFIG_DEBUG_INFO_BTF_MODULES=y, CONFIG_MODULE_ALLOW_BTF_MISMATCH=y,
+#     CONFIG_LTO_NONE=y, CONFIG_SHADOW_CALL_STACK=y, CONFIG_MODVERSIONS=y).
+#   - ZERO protected header mutations (binder_token_store + access_token_store
+#     keep task_struct, binder_thread, binder_transaction, dma_buf, mm_struct,
+#     and inode layouts bit-for-bit identical).
+
+# ---------------------------------------------------------------------------
+# 1. Device-Target Pure-GKI Toolchain / kCFI / BTF / Module Contract
+# ---------------------------------------------------------------------------
+CONFIG_CFI_CLANG=y
+# CONFIG_CFI_PERMISSIVE is not set
+CONFIG_DEBUG_INFO_BTF=y
+CONFIG_DEBUG_INFO_BTF_MODULES=y
+CONFIG_MODULE_ALLOW_BTF_MISMATCH=y
+CONFIG_DEBUG_INFO_DWARF4=y
+CONFIG_LTO_NONE=y
+# CONFIG_LTO_CLANG_THIN is not set
+# CONFIG_LTO_CLANG_FULL is not set
+CONFIG_SHADOW_CALL_STACK=y
+CONFIG_MODVERSIONS=y
+CONFIG_MODULE_SIG=y
+# CONFIG_MODULE_SIG_FORCE is not set
+# Match physical OnePlus 12 `/proc/config.gz`: disable MODULE_SIG_PROTECT so
+# prebuilt stock system_dlkm/vendor_dlkm modules signed by OEM keys can load
+# without rejecting protected exports against an ephemeral lab signing key.
+# CONFIG_MODULE_SIG_PROTECT is not set
+# Match physical OnePlus 12 `/proc/config.gz`: disable OnePlus sched_ext/slim
+# extensions that are disabled on device and keep task_struct KABI slots clean.
+# CONFIG_SCHED_CLASS_EXT is not set
+# CONFIG_SLIM_SCHED is not set
+# Keep full untrimmed vmlinux export surface.
+# CONFIG_TRIM_UNUSED_KSYMS is not set
+# Disable optional kheaders.ko archive (0 KMI exports; not loaded on device;
+# OnePlus standalone tree has 16 out-of-tree vendor/oplus header symlinks).
+# CONFIG_IKHEADERS is not set
+
+# ---------------------------------------------------------------------------
+# 2. Namespaces, Container & Runtime Primitives (matching device + OHOS)
+# ---------------------------------------------------------------------------
+CONFIG_IPC_NS=y
+CONFIG_PID_NS=y
+CONFIG_USER_NS=y
+CONFIG_POSIX_MQUEUE=y
+CONFIG_UDMABUF=y
+CONFIG_DEVTMPFS=y
+CONFIG_TMPFS_XATTR=y
+CONFIG_TMPFS_POSIX_ACL=y
+
+# ---------------------------------------------------------------------------
+# 3. Remote-Debug & Early Bring-Up Essentials
+# ---------------------------------------------------------------------------
+CONFIG_IKCONFIG=y
+CONFIG_IKCONFIG_PROC=y
+CONFIG_PSTORE=y
+CONFIG_PSTORE_RAM=y
+CONFIG_PSTORE_CONSOLE=y
+CONFIG_PSTORE_PMSG=y
+CONFIG_USB_CONFIGFS=y
+CONFIG_USB_CONFIGFS_ACM=y
+CONFIG_USB_CONFIGFS_ECM=y
+CONFIG_USB_CONFIGFS_NCM=y
+CONFIG_USB_CONFIGFS_F_FS=y
+CONFIG_MAGIC_SYSRQ=y
+
+# ---------------------------------------------------------------------------
+# 4. Stage-1 KMI-Safe OpenHarmony Core Drivers (ohos-adaptation.patch)
+# ---------------------------------------------------------------------------
+CONFIG_ACCESS_TOKENID=y
+CONFIG_BINDER_SENDER_INFO=y
+CONFIG_HILOG=y
+CONFIG_HILOG_BUFFER_SIZE=4096
+CONFIG_HIEVENT=y
+CONFIG_BBOX_BUFFER_SIZE=2048
+
+# ---------------------------------------------------------------------------
+# 5. Stage-2 OpenHarmony Filesystems & DEC MAC LSM (hmdfs + ohos-fs-staged)
+# ---------------------------------------------------------------------------
+CONFIG_HMDFS_FS=y
+CONFIG_HMDFS_FS_PERMISSION=y
+# CONFIG_HMDFS_FS_ENCRYPTION is not set
+CONFIG_SHARE_FS=y
+CONFIG_EPFS=y
+CONFIG_SECURITY_PATH=y
+CONFIG_SECURITY_DEC=y
+CONFIG_SECURITY_DEC_DEVELOP=y
+
+# ---------------------------------------------------------------------------
+# 6. Stage-2 OpenHarmony DFX & USB FunctionFS Adapter
+# ---------------------------------------------------------------------------
+CONFIG_HISYSEVENT=y
+CONFIG_DFX_ZEROHUNG=y
+CONFIG_DFX_HUNGTASK=y
+CONFIG_DFX_HUNGTASK_USER=y
+CONFIG_BLACKBOX=y
+CONFIG_BLACKBOX_LOG_ROOT_PATH="/data/log/bbox"
+CONFIG_BLACKBOX_LOG_PART_REPRESENTATIVE="/data"
+CONFIG_UNIFIED_COLLECTION=y
+CONFIG_DRIVERS_HDF_USB_F_GENERIC=y
+
+# ---------------------------------------------------------------------------
+# 7. EROFS / Crypto Readiness (HarmonyOS 6 / OpenHarmony images)
+# ---------------------------------------------------------------------------
+CONFIG_EROFS_FS_XATTR=y
+CONFIG_EROFS_FS_POSIX_ACL=y
+CONFIG_EROFS_FS_SECURITY=y
+CONFIG_EROFS_FS_ZIP=y
+CONFIG_EROFS_FS_ZIP_LZMA=y
+CONFIG_CRYPTO_ECDSA=y
+
+# ---------------------------------------------------------------------------
+# 8. Hard KMI Safety Exclusions
+# ---------------------------------------------------------------------------
+# CONFIG_CGROUP_PIDS is not set
+# CONFIG_DMABUF_PROCESS_INFO is not set
+# CONFIG_DRIVERS_HDF is not set

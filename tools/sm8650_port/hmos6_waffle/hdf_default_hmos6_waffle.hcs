@@ -1,0 +1,429 @@
+/* ADR-002 Phase 3 — Commercial HarmonyOS 6 (ALN-AL00) UHDF device_info for OnePlus 12 (SM8650 / waffle).
+ *
+ * Layered cleanly on ADR-001-V7c (tools/vm_lab/hal_v7c/hdf_default_v7c.hcs) and adds:
+ *   - wifi_host (wlan_interface_service + chip_interface_service + wpa_interface_service +
+ *     hostapd_interface_service via ALN-AL00 native nl80211/libwifi_hal_hw/libwpa HDIs
+ *     for OnePlus 12 Qualcomm WCN7850 Wi-Fi 7 wlan0)
+ *   - Hardware-backed composer_host (QTI Composer3 1440x3168@120Hz via libhybris) &
+ *     allocator_host (QTI Gralloc 4 zero-copy Adreno 750 DMA-BUF via libhybris)
+ *   - Audio, Power/Battery/Thermal, Vibrator, Light, and open-source OpenSSL HUKS/UserAuth/PinAuth
+ *     (LAB_ONLY_SOFTWARE_USERIAM_NON_TEE; zero Kirin iTrustee dependency).
+ */
+root {
+    module = "default";
+    device_info {
+        match_attr = "hdf_manager";
+        template host {
+            hostName = "";
+            priority = 100;
+            uid = "";
+            gid = [""];
+            caps = [""];
+            critical = [];
+            template device {
+                template deviceNode {
+                    policy = 0;
+                    priority = 100;
+                    preload = 0;
+                    permission = 0664;
+                    moduleName = "";
+                    serviceName = "";
+                    deviceMatchAttr = "";
+                }
+            }
+        }
+        display_composer :: host {
+            hostName = "composer_host";
+            priority = 40;
+            processPriority = -8;
+            threadPriority = 1;
+            caps = ["SYS_NICE"];
+            uid = ["composer_host"];
+            gid = ["composer_host", "graphics", "dev_dma_heap"];
+            composer_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 160;
+                    moduleName = "libdisplay_composer_driver_1.0.z.so";
+                    serviceName = "display_composer_service";
+                }
+            }
+        }
+        allocator :: host {
+            hostName = "allocator_host";
+            priority = 40;
+            uid = ["allocator_host"];
+            gid = ["allocator_host", "graphics", "dev_dma_heap"];
+            allocator_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 160;
+                    moduleName = "liballocator_driver_1.0.z.so";
+                    serviceName = "allocator_service";
+                }
+            }
+        }
+        audio :: host {
+            hostName = "audio_host";
+            priority = 50;
+            caps = ["SYS_NICE"];
+            uid = ["audio_host"];
+            gid = ["audio_host", "uhdf_driver", "audio"];
+            audio_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libaudio_primary_driver.z.so";
+                    serviceName = "audio_manager_service";
+                }
+            }
+        }
+        wifi :: host {
+            hostName = "wifi_host";
+            priority = 50;
+            caps = ["DAC_OVERRIDE", "DAC_READ_SEARCH", "NET_ADMIN", "NET_RAW"];
+            uid = ["wifi_host"];
+            gid = ["wifi_host", "wifi_group", "netsys_socket", "uhdf_driver"];
+            wifi_c_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libwifi_hdi_c_device.z.so";
+                    serviceName = "wlan_interface_service";
+                }
+            }
+            wifi_chip_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libchip_hdi_driver.z.so";
+                    serviceName = "chip_interface_service";
+                }
+            }
+        }
+        user_auth :: host {
+            hostName = "user_auth_host";
+            priority = 50;
+            uid = ["user_auth_host"];
+            gid = ["user_auth_host", "uhdf_driver"];
+            user_auth_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libuser_auth_driver.z.so";
+                    serviceName = "user_auth_interface_service";
+                }
+            }
+        }
+        pin_auth :: host {
+            hostName = "pin_auth_host";
+            priority = 50;
+            uid = ["pin_auth_host"];
+            gid = ["pin_auth_host", "uhdf_driver", "deviceprivate"];
+            pin_auth_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libpin_auth_driver.z.so";
+                    serviceName = "pin_auth_interface_service";
+                }
+            }
+        }
+        power :: host {
+            hostName = "power_host";
+            priority = 50;
+            caps = ["BLOCK_SUSPEND"];
+            uid = ["power_host"];
+            gid = ["power_host", "system", "log", "uhdf_driver"];
+            power_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libpower_driver.z.so";
+                    serviceName = "power_interface_service";
+                }
+            }
+            battery_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libbattery_driver.z.so";
+                    serviceName = "battery_interface_service";
+                }
+            }
+            thermal_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libthermal_driver.z.so";
+                    serviceName = "thermal_interface_service";
+                }
+            }
+        }
+        vibrator :: host {
+            hostName = "vibrator_host";
+            priority = 50;
+            uid = ["vibrator_host"];
+            gid = ["vibrator_host", "uhdf_driver"];
+            vibrator_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libvibrator_driver.z.so";
+                    serviceName = "vibrator_interface_service";
+                }
+            }
+        }
+        light :: host {
+            hostName = "light_host";
+            priority = 50;
+            uid = ["light_host"];
+            gid = ["light_host", "uhdf_driver"];
+            light_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "liblight_driver.z.so";
+                    serviceName = "light_interface_service";
+                }
+            }
+        }
+        wpa :: host {
+            hostName = "wpa_host";
+            priority = 50;
+            caps = ["DAC_OVERRIDE", "DAC_READ_SEARCH", "NET_ADMIN", "NET_RAW"];
+            uid = ["wifi"];
+            gid = ["wifi", "wifi_group", "wifi_host", "netsys_socket", "uhdf_driver"];
+            wpa_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 2;
+                    moduleName = "libwpa_hdi_c_device.z.so";
+                    serviceName = "wpa_interface_service";
+                }
+            }
+        }
+        hostapd :: host {
+            hostName = "hostapd_host";
+            priority = 50;
+            caps = ["DAC_OVERRIDE", "DAC_READ_SEARCH", "NET_ADMIN", "NET_RAW"];
+            uid = ["wifi"];
+            gid = ["wifi", "wifi_group", "wifi_host", "netsys_socket", "uhdf_driver"];
+            hostapd_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 2;
+                    moduleName = "libhostapd_hdi_c_device.z.so";
+                    serviceName = "hostapd_interface_service";
+                }
+            }
+        }
+        codec :: host {
+            hostName = "codec_host";
+            priority = 50;
+            uid = ["codec_host"];
+            gid = ["codec_host", "uhdf_driver", "graphics", "dev_dma_heap"];
+            codec_omx_idl_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libcodec_driver.z.so";
+                    serviceName = "codec_component_manager_service";
+                    deviceMatchAttr = "media_codec_capabilities";
+                }
+            }
+        }
+        sensor :: host {
+            hostName = "sensor_host";
+            priority = 50;
+            uid = ["sensor_host"];
+            gid = ["sensor_host", "uhdf_driver"];
+            sensor_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libsensor_driver.z.so";
+                    serviceName = "sensor_interface_service";
+                }
+            }
+        }
+        bluetooth :: host {
+            hostName = "blue_host";
+            priority = 50;
+            caps = ["NET_ADMIN", "SYS_NICE", "BLOCK_SUSPEND"];
+            uid = ["blue_host"];
+            gid = ["blue_host", "uhdf_driver", "radio"];
+            bluetooth_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libbluetooth_hci_hdi_driver.z.so";
+                    serviceName = "hci_interface_service";
+                }
+            }
+        }
+        audio_bluetooth :: host {
+            hostName = "a2dp_host";
+            priority = 50;
+            uid = ["a2dp_host"];
+            gid = ["a2dp_host", "uhdf_driver", "audio", "bluetooth"];
+            bluetooth_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libaudio_bluetooth_hdi_adapter_server.z.so";
+                    serviceName = "audio_bluetooth_hdi_service";
+                }
+                device1 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    preload = 0;
+                    moduleName = "libbluetooth_a2dp_hdi_driver.z.so";
+                    serviceName = "bluetooth_audio_session_service";
+                }
+            }
+        }
+    }
+    codec_config {
+        match_attr = "media_codec_capabilities";
+        use_openmax = true;
+        VideoHwEncoders {
+            HDF_video_hw_enc_avc_qcom {
+                role = 1;
+                type = 1;
+                name = "OMX.qcom.video.encoder.avc";
+                supportProfiles = [1, 32768, 2, 32768, 8, 32768];
+                maxInst = 4;
+                isSoftwareCodec = false;
+                processModeMask = [];
+                capsMask = [0x01];
+                minBitRate = 1;
+                maxBitRate = 100000000;
+                minWidth = 96;
+                minHeight = 96;
+                maxWidth = 4096;
+                maxHeight = 2176;
+                widthAlignment = 16;
+                heightAlignment = 16;
+                minBlockCount = 0xFFFFFFFF;
+                maxBlockCount = 0xFFFFFFFF;
+                minBlocksPerSecond = 1;
+                maxBlocksPerSecond = 1958400;
+                blockSizeWidth = 16;
+                blockSizeHeight = 16;
+                supportPixelFmts = [24];
+                measuredFrameRate = [320, 240, 240, 240, 1280, 720, 120, 120, 1920, 1080, 120, 120, 3840, 2160, 60, 60];
+                bitRateMode = [1, 2];
+                minFrameRate = 1;
+                maxFrameRate = 120;
+                canSwapWidthHeight = true;
+            }
+            HDF_video_hw_enc_hevc_qcom {
+                role = 2;
+                type = 1;
+                name = "OMX.qcom.video.encoder.hevc";
+                supportProfiles = [1, 32768];
+                maxInst = 4;
+                isSoftwareCodec = false;
+                processModeMask = [];
+                capsMask = [0x01];
+                minBitRate = 1;
+                maxBitRate = 100000000;
+                minWidth = 96;
+                minHeight = 96;
+                maxWidth = 4096;
+                maxHeight = 2176;
+                widthAlignment = 16;
+                heightAlignment = 16;
+                minBlockCount = 0xFFFFFFFF;
+                maxBlockCount = 0xFFFFFFFF;
+                minBlocksPerSecond = 1;
+                maxBlocksPerSecond = 1958400;
+                blockSizeWidth = 16;
+                blockSizeHeight = 16;
+                supportPixelFmts = [24];
+                measuredFrameRate = [320, 240, 240, 240, 1280, 720, 120, 120, 1920, 1080, 120, 120, 3840, 2160, 60, 60];
+                bitRateMode = [1, 2];
+                minFrameRate = 1;
+                maxFrameRate = 120;
+                canSwapWidthHeight = true;
+            }
+        }
+        VideoHwDecoders {
+            HDF_video_hw_dec_avc_qcom {
+                role = 1;
+                type = 0;
+                name = "OMX.qcom.video.decoder.avc";
+                supportProfiles = [1, 32768, 2, 32768, 8, 32768];
+                maxInst = 6;
+                isSoftwareCodec = false;
+                processModeMask = [];
+                capsMask = [0x01];
+                minBitRate = 1;
+                maxBitRate = 100000000;
+                minWidth = 96;
+                minHeight = 96;
+                maxWidth = 4096;
+                maxHeight = 2176;
+                widthAlignment = 16;
+                heightAlignment = 16;
+                minBlockCount = 0xFFFFFFFF;
+                maxBlockCount = 0xFFFFFFFF;
+                minBlocksPerSecond = 1;
+                maxBlocksPerSecond = 1958400;
+                blockSizeWidth = 16;
+                blockSizeHeight = 16;
+                supportPixelFmts = [24];
+                measuredFrameRate = [320, 240, 240, 240, 1280, 720, 120, 120, 1920, 1080, 120, 120, 3840, 2160, 60, 60];
+                bitRateMode = [];
+                minFrameRate = 1;
+                maxFrameRate = 120;
+            }
+            HDF_video_hw_dec_hevc_qcom {
+                role = 2;
+                type = 0;
+                name = "OMX.qcom.video.decoder.hevc";
+                supportProfiles = [1, 32768, 2, 32768];
+                maxInst = 6;
+                isSoftwareCodec = false;
+                processModeMask = [];
+                capsMask = [0x01];
+                minBitRate = 1;
+                maxBitRate = 100000000;
+                minWidth = 96;
+                minHeight = 96;
+                maxWidth = 4096;
+                maxHeight = 2176;
+                widthAlignment = 16;
+                heightAlignment = 16;
+                minBlockCount = 0xFFFFFFFF;
+                maxBlockCount = 0xFFFFFFFF;
+                minBlocksPerSecond = 1;
+                maxBlocksPerSecond = 1958400;
+                blockSizeWidth = 16;
+                blockSizeHeight = 16;
+                supportPixelFmts = [24];
+                measuredFrameRate = [320, 240, 240, 240, 1280, 720, 120, 120, 1920, 1080, 120, 120, 3840, 2160, 60, 60];
+                bitRateMode = [];
+                minFrameRate = 1;
+                maxFrameRate = 120;
+            }
+        }
+    }
+}

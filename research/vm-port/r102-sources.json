@@ -1,0 +1,563 @@
+{
+  "fetched_utc": "2026-12-15T22:08:10Z",
+  "key_findings": [
+    "OH6 init_config.c:57 Cfg error not found comes from ReadFileToBuf returning NULL (init_utils.c:139-174: stat failure, size<=0/>max, fopen failure, calloc failure, fread failure all collapse), not proof file does not exist. Log tag reports init_config.c:56 via macro.",
+    "OH6 init.c:337 ReadConfig then line339 logs cfg count from g_serviceSpace.serviceCount; line344-348 triggers pre-init/init/post-init jobs and services; cfg count >0 does not mean services available and job trigger does not guarantee config.",
+    "OH6 init_utils.c:549-589 ReadFileInDir is non-recursive top-level readdir matching extension suffix, skipping DT_DIR; customization_config_policy config_policy_utils.c:479-518 only checks access(F_OK) candidate paths; directory discovery and top-level /etc/init.cfg parse are separate steps.",
+    "OH6 le_epoll.c:113-124 timeout=-1 when no minimum timeout; log silence at deadline is not deadlock/alive proof.",
+    "OH6 init_common_service.c:691-702 logs ServiceStart started info in parent after fork; init_service.c:120 logs ServiceExec before execv at line132; neither is proof of successful service execution or availability.",
+    "R70 kernel loop.c:1078-1088 sets loop logical block size from config->block_size; bdev.c:138-146 rejects filesystem block size below device logical block size; ext4.h:331 min block 1024; super.c:5060,5110-5136 loads 1KiB ext4 only if loop logical block size <=1024. R101 old loops keep block_size=4096; third 1KiB ext4 loop must use block_size=1024 and guest BLKSSZGET check.",
+    "e2fsprogs 1.47.2 mke2fs.conf.in defaults include has_journal/metadata_csum_seed/orphan_file for ext4; explicit -b 1024 -I 256 -N 320 -O exclusions produce clean no-journal 800KiB image; ext_attr.c:760-825,1640-1675 show 256B inode EA ibody capacity and external block fallback; all 255 file labels (30B/42B) verified inline via debugfs/e2fsck.",
+    "R97/R101 comparison: community sources do not provide commercial macOS VZ single-archive PID1 proof; R101 label/kernel/e2fsprogs semantics reused only as public implementation evidence; OH6/upstream sources are not commercial HarmonyOS ABI proof.",
+    "Build archive: baseline R101 173e2a5a.../66820800B/849 kept two old images byte-exact; removed 255 init files 535102B/573024 raw bytes, added third 819200B image (ba2c31fb...), new archive f61124e8.../67077252B/595 entries margin 31612B; init 239a3efb.../36360B; reverse from ext4 readback reconstructs R101 digest exactly; no commercial bytes/names/raw labels in repo.",
+    "R70 stat.h:99-108,134-143 and fs/stat.c:629,636 confirm STATX_TYPE=0x1 is a flag in stx_mask (request/result mask), while stx_mode is the file mode whose bit0 is S_IXOTH=00001. R101/R102 ordinal1 shim check (stx_mode & STATX_TYPE) therefore tested other-exec, rejecting all 0100644 files and accidentally passing old 0755 dir; ordinal2 fix changes both checks to stx_mask & STATX_TYPE without changing permissions."
+  ],
+  "l53_static_audit": {
+    "artifact": "artifacts/r102/static-audit.json",
+    "r101_same_convention": {
+      "cfg_count": 0,
+      "dir_failure_count": 9,
+      "dir_failures_by_errno": "2",
+      "job_pairs": 3,
+      "last_job_finish_line": 565,
+      "last_log_ts": 0.202905,
+      "lf_lines": 565,
+      "meaning": "log ends after last job; 12s VM deadline cannot prove PID1 alive",
+      "raw_bytes": 49386,
+      "raw_sha256": "d5dd17e10e301ee946d8c05b56d1bd6017958737928bf01f84675a49c5948f5f",
+      "service_exec_lines": 0,
+      "service_start_lines": 0,
+      "silence_after_last_job_finish_ms": 0.0,
+      "top_cfg_error_signature": "init_config.c:56 not_found /etc/init.cfg"
+    },
+    "r93_same_convention": {
+      "all_observed_names_in_system_top_247": true,
+      "cfg_count": 247,
+      "distinct_meaning": "counts are log observations, not available-service proof",
+      "lf_lines": 134024,
+      "observed_in_vendor_top_29": 0,
+      "paired_name_pid": 3987,
+      "raw_bytes": 17540360,
+      "raw_sha256": "62fef24e73f2f43f8f7f9e08c18078e1c89a9ba4d8b0abc85b1055cca3db2429",
+      "service_exec_lines": 3987,
+      "service_start_lines": 4033,
+      "start_unique_names": 61
+    },
+    "raw_logs_and_config_names_not_written_to_repo": true,
+    "sha256": "2635c93a4836022d0b9ad76ff8cc8fa86c324e038ab3cf6164bfc4333d5f69d1",
+    "system_top_cfg": 252,
+    "system_top_duplicate_definitions": 0,
+    "system_top_files": 255,
+    "system_top_import_cfg_files": 5,
+    "system_top_job_names": 129,
+    "system_top_rc": 3,
+    "system_top_unique_service_names": 247,
+    "system_top_vendor_top_intersection": 0,
+    "vendor_nested_files": 4,
+    "vendor_top_cfg_files": 46,
+    "vendor_top_unique_service_names": 29,
+    "vendor_union_including_nested": 32
+  },
+  "limitations": [
+    "Public/upstream source line numbers and semantics are static; no commercial ELF or VM was run in phase 1.",
+    "Third ext4 mounts /system/etc/init ro,nosuid,nodev,noexec; mount changes layout/enumeration/read-only view and file labels together, so future effects cannot be attributed uniquely to labels.",
+    "Original EROFS security.selinux xattrs were not read/verified; labels are generated by pinned L53 source rules.",
+    "No claim of commercial boot, M1, IPC, device evidence, service availability, directory-discovery causality or SIGSEGV causality."
+  ],
+  "method": "targeted public HTTPS GET only for exact commits into gitignored artifacts/r102/cache/sources; local e2fsprogs 1.47.2 sources from artifacts/r100/cache read-only; no uploads; no upstream scripts executed",
+  "ordinal2_prescribed_fixes": {
+    "analyze102.py_changes": [
+      "NEGCTRL_CFG_INODE check cfg_etc_ino==cfg_sys_ino and >0 before identity check"
+    ],
+    "analyze102.py_new": "6fbb9e079a8e708c08e18f43dd00d2f2ff5bdd410f4cc22d2bc611d53c7cdcb8",
+    "analyze102.py_old": "a699a61fd679fd951a2d80d12d2bd3bf9c1dfa4b2371b760b6be46988f25217c",
+    "build.py_changes": [
+      "aggregate docstring u32be(type|mode), u32be(uid),",
+      "generate_header obj_count uses cb.get(object_count, len(files))",
+      "products system_init ctx_builds includes object_count=len(new_objects)"
+    ],
+    "build.py_new": "9a0624e7cddd8597a843f237bf3ae5bc8ed2e2d8edb2861f1c31723058d9c223",
+    "build.py_old": "17d8957d05179b5811f62789d5883652a79607583ff98dda9fc831f44bf5bb3c",
+    "history_ordinal1": "artifacts/r102/history-ordinal1/ + history-ordinal1.sha256",
+    "old_elf_rejected_by_new_test": true,
+    "shim.c_changes": [
+      "verify_entry: (st.stx_mode & STATX_TYPE) -> (st.stx_mask & STATX_TYPE)",
+      "verify_new_aggregate: (st.stx_mode & STATX_TYPE) -> (st.stx_mask & STATX_TYPE)"
+    ],
+    "shim.c_new": "2eb844f5cff87584c0b67c240dc94cafe04b75f2970f0e47083195843786eb6a",
+    "shim.c_old": "a9a1923822fe5866ead51b0c541856192008b99f35cc3ce336969a3fd07eaa2c"
+  },
+  "r101_cache_verification": {
+    "comparison": "R101 metadata/kernel public implementation (OH6 label semantics, R70 getxattr pre-policy storage, e2fsprogs/AOSP NUL encoding) reused unchanged; old R101/R100 index/docs left untouched",
+    "files": 35,
+    "hash_matches": 35,
+    "ledger": "research/vm-port/r101-sources.json",
+    "mismatches": 0
+  },
+  "r97_cache_verification": {
+    "comparison": "R97 core community projects are full-disk/image/SELinux/QEMU/switch_root designs, none is a macOS lightweight VZ single-archive + real PID1; R102 reuses project-local RAM mounts approach only and makes no commercial ABI claim",
+    "files": 35,
+    "hash_matches": 35,
+    "ledger": "research/vm-port/sources.json",
+    "mismatches": 0,
+    "repos": 5,
+    "total_bytes": 492527
+  },
+  "schema": "r102_public_sources_v1",
+  "sources": [
+    {
+      "bytes": 10349,
+      "cache_path": "artifacts/r102/cache/sources/github/startup_init/LICENSE",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "license": "Apache-2.0",
+      "limitation": "License only; does not grant commercial firmware rights",
+      "line_numbers": {},
+      "path": "LICENSE",
+      "purpose": "upstream license record",
+      "repo": "openharmony/startup_init",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "9264a6b3c134511ccfcae48ed3808320688ae6933ec4fc547476a005095fc1ef",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/LICENSE"
+    },
+    {
+      "bytes": 4912,
+      "cache_path": "artifacts/r102/cache/sources/github/startup_init/services/init/init_config.c",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "license": "Apache-2.0",
+      "limitation": "OH6 public source, not commercial HarmonyOS ABI proof; line numbers as fetched; log macro reported init_config.c:56 due macro line expansion differences",
+      "line_numbers": {
+        "ParseInitCfg": "52-66",
+        "ReadConfig": "103-129",
+        "ReadFileInDir_normal_else": "128",
+        "ReadFileToBuf_error_macro": "56-57"
+      },
+      "path": "services/init/init_config.c",
+      "purpose": "ParseInitCfg (ReadFileToBuf generic not-found error), ParseAllImports, ReadConfig directory discovery branches",
+      "repo": "openharmony/startup_init",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "d5ebb51ec615cf2171e8d653f6c6b45a7023851efccb5b8363e09f5e5f15de30",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/init/init_config.c"
+    },
+    {
+      "bytes": 26421,
+      "cache_path": "artifacts/r102/cache/sources/github/startup_init/services/utils/init_utils.c",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "license": "Apache-2.0",
+      "limitation": "ReadFileInDir skips DT_DIR and matches includeExt suffix; count logged at INIT_LOGV; not commercial binary proof",
+      "line_numbers": {
+        "ReadFileInDir": "549-589",
+        "ReadFileToBuf": "139-174"
+      },
+      "path": "services/utils/init_utils.c",
+      "purpose": "ReadFileToBuf failures are generic (not found may be stat/size/fopen/calloc/fread); ReadFileInDir non-recursive directory scan of .cfg",
+      "repo": "openharmony/startup_init",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "73ef6cecf3a632960ba7bd319ae2228e44922a663d7a22e97e9b6130535cd6ea",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/utils/init_utils.c"
+    },
+    {
+      "bytes": 11859,
+      "cache_path": "artifacts/r102/cache/sources/github/startup_init/services/init/standard/init.c",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "license": "Apache-2.0",
+      "limitation": "cfg count is serviceSpace.serviceCount not services available; triggered job does not guarantee config or service success",
+      "line_numbers": {
+        "ParseCfgByPriority": "262-282",
+        "SystemConfig": "327-350",
+        "SystemRun": "352-354"
+      },
+      "path": "services/init/standard/init.c",
+      "purpose": "ParseCfgByPriority uses GetCfgFiles + ReadFileInDir; SystemConfig logs cfg count from g_serviceSpace.serviceCount; triggers pre-init/init/post-init jobs/services",
+      "repo": "openharmony/startup_init",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "11b94e9b72fc188a3a5c423d86efd7df34f35e711cfdee0069e916e366d8f38a",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/init/standard/init.c"
+    },
+    {
+      "bytes": 5938,
+      "cache_path": "artifacts/r102/cache/sources/github/startup_init/services/loopevent/loop/le_epoll.c",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "license": "Apache-2.0",
+      "limitation": "timeout=-1 is not deadlock proof; log silence at VM deadline does not prove PID1 dead or alive",
+      "line_numbers": {
+        "timeout_logic": "106-124"
+      },
+      "path": "services/loopevent/loop/le_epoll.c",
+      "purpose": "event loop timeout=-1 when no min timeout period, warning log, epoll_wait",
+      "repo": "openharmony/startup_init",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "ad153a8e3c1a16ae2e69e10615219d3558d670c34baa6d51b9426b7ee949ecef",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/loopevent/loop/le_epoll.c"
+    },
+    {
+      "bytes": 40629,
+      "cache_path": "artifacts/r102/cache/sources/github/startup_init/services/init/init_common_service.c",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "license": "Apache-2.0",
+      "limitation": "parent post-fork log is not proof child exec succeeded or service available",
+      "line_numbers": {
+        "ServiceStart": "685-710",
+        "started_info_log": "691-702"
+      },
+      "path": "services/init/init_common_service.c",
+      "purpose": "ServiceStart parent logs started info after fork",
+      "repo": "openharmony/startup_init",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "b57fc88e6bec73186dda84c560144daa9f6fbc14ffe1473c0b9ea341421d8d93",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/init/init_common_service.c"
+    },
+    {
+      "bytes": 7753,
+      "cache_path": "artifacts/r102/cache/sources/github/startup_init/services/init/standard/init_service.c",
+      "commit": "d6b79e48ac513d1737dd878b53311aa629bc81dc",
+      "license": "Apache-2.0",
+      "limitation": "ServiceExec log emitted before execv so not proof of successful execution",
+      "line_numbers": {
+        "ServiceExec": "117-135",
+        "log_before_execv": "120,121-134"
+      },
+      "path": "services/init/standard/init_service.c",
+      "purpose": "ServiceExec logs before execv",
+      "repo": "openharmony/startup_init",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "39f5f8576b27a908d090064c18c3eb39ba180367e58e5f410b322c50ea90e916",
+      "url": "https://raw.githubusercontent.com/openharmony/startup_init/d6b79e48ac513d1737dd878b53311aa629bc81dc/services/init/standard/init_service.c"
+    },
+    {
+      "bytes": 10173,
+      "cache_path": "artifacts/r102/cache/sources/github/customization_config_policy/LICENSE",
+      "commit": "0632ddbec85ca8538660117ca6daab9f7db80d42",
+      "license": "Apache-2.0",
+      "limitation": "License only; does not grant commercial firmware rights",
+      "line_numbers": {},
+      "path": "LICENSE",
+      "purpose": "upstream license record",
+      "repo": "openharmony/customization_config_policy",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9",
+      "url": "https://raw.githubusercontent.com/openharmony/customization_config_policy/0632ddbec85ca8538660117ca6daab9f7db80d42/LICENSE"
+    },
+    {
+      "bytes": 16082,
+      "cache_path": "artifacts/r102/cache/sources/github/customization_config_policy/frameworks/config_policy/src/config_policy_utils.c",
+      "commit": "0632ddbec85ca8538660117ca6daab9f7db80d42",
+      "license": "Apache-2.0",
+      "limitation": "OH6 public source not commercial ABI proof; existence check is access(F_OK), directory listing in startup_init ReadFileInDir",
+      "line_numbers": {
+        "GetCfgDirList": "525-547",
+        "GetCfgDirRealPolicyValue": "385-406",
+        "GetCfgFiles": "520-523",
+        "GetCfgFilesEx": "479-518"
+      },
+      "path": "frameworks/config_policy/src/config_policy_utils.c",
+      "purpose": "configuration policy dir list and access(F_OK) existence check; not recursive directory enumeration itself",
+      "repo": "openharmony/customization_config_policy",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "1de9849116fd7f597bee9c0c41f7fb67ea52f0e83cb71f7e3c3648f5956b433c",
+      "url": "https://raw.githubusercontent.com/openharmony/customization_config_policy/0632ddbec85ca8538660117ca6daab9f7db80d42/frameworks/config_policy/src/config_policy_utils.c"
+    },
+    {
+      "bytes": 33866,
+      "cache_path": "artifacts/r102/cache/sources/github/third_party_selinux/libselinux/src/label_file.c",
+      "commit": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Reused semantics from R101; labels computed at build time only; raw EROFS xattr unverified; not commercial ABI proof",
+      "line_numbers": {
+        "lookup_reverse_last_match": "1090-1115",
+        "options_reverse": "810-837"
+      },
+      "path": "libselinux/src/label_file.c",
+      "purpose": "libselinux file_contexts backend semantics reused from R101",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "b074e20614ecd3a53c59682aca56cdcbca45a185ac161bccfbf0b128313d5db2",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_file.c"
+    },
+    {
+      "bytes": 12857,
+      "cache_path": "artifacts/r102/cache/sources/github/third_party_selinux/libselinux/src/label_file.h",
+      "commit": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Reused semantics from R101; labels computed at build time only; raw EROFS xattr unverified; not commercial ABI proof",
+      "line_numbers": {
+        "compile_regex": "380-399",
+        "hasMetaChars_sort": "149-230"
+      },
+      "path": "libselinux/src/label_file.h",
+      "purpose": "spec meta/exact ordering and anchored regex",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "9baa8b136e120c82cfbf0b7f2a3e9e3368951de766917eb228b16e41064c8e57",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_file.h"
+    },
+    {
+      "bytes": 14809,
+      "cache_path": "artifacts/r102/cache/sources/github/third_party_selinux/libselinux/src/regex.c",
+      "commit": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Reused semantics from R101; labels computed at build time only; raw EROFS xattr unverified; not commercial ABI proof",
+      "line_numbers": {
+        "compile_dotall": "79-80",
+        "match": "220-270"
+      },
+      "path": "libselinux/src/regex.c",
+      "purpose": "PCRE2_DOTALL anchored matching",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "c59fe5712fef1a296b754c301493df540ccd42a46b1a647ab6d33d7f93eee0d9",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/regex.c"
+    },
+    {
+      "bytes": 4914,
+      "cache_path": "artifacts/r102/cache/sources/github/third_party_selinux/libselinux/src/label_support.c",
+      "commit": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Reused semantics from R101; labels computed at build time only; raw EROFS xattr unverified; not commercial ABI proof",
+      "line_numbers": {
+        "read_spec_entries": "65-112",
+        "tokenizer": "27-55"
+      },
+      "path": "libselinux/src/label_support.c",
+      "purpose": "strict ASCII tokenizer and comment handling",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "5d1b5ba58a910b47344aa2d0b19fb1075f8c46f1bfbca301ee50f9a90c8aa8bf",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/label_support.c"
+    },
+    {
+      "bytes": 802,
+      "cache_path": "artifacts/r102/cache/sources/github/third_party_selinux/libselinux/src/lsetfilecon.c",
+      "commit": "c937d70b9a56e3612aa76bd23b0ceb632416a1bd",
+      "license": "libselinux public domain (libselinux/LICENSE)",
+      "limitation": "Reused semantics from R101; labels computed at build time only; raw EROFS xattr unverified; not commercial ABI proof",
+      "line_numbers": {
+        "lsetxattr": "12"
+      },
+      "path": "libselinux/src/lsetfilecon.c",
+      "purpose": "strlen(context)+1 includes NUL",
+      "repo": "openharmony/third_party_selinux",
+      "retrieval": "github_raw_exact_commit",
+      "sha256": "9195f4ba102d5f6c97928a75475f69b058077205f8703caf7ddadea06936d7fe",
+      "url": "https://raw.githubusercontent.com/openharmony/third_party_selinux/c937d70b9a56e3612aa76bd23b0ceb632416a1bd/libselinux/src/lsetfilecon.c"
+    },
+    {
+      "bytes": 59445,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/drivers/block/loop.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0-only (SPDX; kernel COPYING)",
+      "limitation": "Static R70 source semantics; does not prove commercial kernel/device behavior",
+      "line_numbers": {
+        "block_size": "1078-1088"
+      },
+      "path": "drivers/block/loop.c",
+      "purpose": "LOOP_CONFIGURE uses config->block_size to set logical/physical block size; default 512",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "c0f4329979a36a19b237f5065b535e89700812907dc2253eaa6ed78a99a34869",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/drivers/block/loop.c"
+    },
+    {
+      "bytes": 28499,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/block/bdev.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0-only (SPDX; kernel COPYING)",
+      "limitation": "Static R70 source semantics; 1KiB ext4 requires loop logical block size 1024",
+      "line_numbers": {
+        "sb_min_blocksize": "172-178",
+        "sb_set_blocksize": "159-170",
+        "set_blocksize": "138-155",
+        "set_init_blocksize": "125-136"
+      },
+      "path": "block/bdev.c",
+      "purpose": "set_init_blocksize/set_blocksize reject size smaller than device logical block size; PAGE_SIZE upper bound",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "40d3968dc953eca43cb6075dd2f6cce029563f8326c7430d78fea3c86e9c34a8",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/block/bdev.c"
+    },
+    {
+      "bytes": 136561,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/fs/ext4/ext4.h",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0-only (SPDX; kernel COPYING)",
+      "limitation": "Static source only",
+      "line_numbers": {
+        "EXT4_MIN_BLOCK_SIZE": "328-339"
+      },
+      "path": "fs/ext4/ext4.h",
+      "purpose": "ext4 block size bounds min 1024 max 65536",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "e5d0da1843f5501e963bab1f21aa64d6944c31128e50d4e178c4228c60901548",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/ext4/ext4.h"
+    },
+    {
+      "bytes": 213884,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/fs/ext4/super.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0-only (SPDX; kernel COPYING)",
+      "limitation": "Static R70 source only; 1KiB block with 4KiB page works only if loop logical block size <=1024",
+      "line_numbers": {
+        "ext4_load_super": "5049-5145"
+      },
+      "path": "fs/ext4/super.c",
+      "purpose": "ext4_load_super calls sb_min_blocksize(1024), reads superblock, validates filesystem blocksize and calls set_blocksize",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "73aba161d25bcc0e016352333b9c4724568391ec0ccf6378b50216403f811de4",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/ext4/super.c"
+    },
+    {
+      "bytes": 12410,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/include/uapi/linux/fs.h",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0 WITH Linux-syscall-note (kernel UAPI)",
+      "limitation": "Header constant only; guest ioctl measured only in future phase2 run",
+      "line_numbers": {
+        "BLKGETSIZE64": "173",
+        "BLKSSZGET": "159"
+      },
+      "path": "include/uapi/linux/fs.h",
+      "purpose": "BLKSSZGET (0x12,104) returns block device sector/logical block size; BLKGETSIZE64",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "ebeb4fb4685a1b202a0581c32748df216f5b90a173d8324a0b25910fbeef47c2",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/include/uapi/linux/fs.h"
+    },
+    {
+      "bytes": 37518,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/fs/xattr.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0-only (SPDX; kernel COPYING)",
+      "limitation": "R101 reused; pre-policy getxattr is storage-only not authorization",
+      "line_numbers": {
+        "vfs_getxattr": "443-457"
+      },
+      "path": "fs/xattr.c",
+      "purpose": "vfs_getxattr security.* pre-policy fallback to on-disk xattr",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "ad15505608809fa8d2118193bd9edc1728cacaa1ca58b7dc243b502716ada422",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/xattr.c"
+    },
+    {
+      "bytes": 194366,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/security/selinux/hooks.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0-only (SPDX; kernel COPYING)",
+      "limitation": "R101 reused; no SELinux policy or permission changes made; mount not uniquely attributable to labels",
+      "line_numbers": {
+        "inode_doinit": "1429-1502",
+        "selinux_inode_getsecurity": "3415-3421"
+      },
+      "path": "security/selinux/hooks.c",
+      "purpose": "selinux_inode_getsecurity returns -EOPNOTSUPP before initialization; policy-time inode_doinit paths",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "d44694becafdfb92b7cb35324236db03278eb25c248d1b75264a8eaf529760f4",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/security/selinux/hooks.c"
+    },
+    {
+      "bytes": 3411,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/include/uapi/linux/loop.h",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0 WITH Linux-syscall-note",
+      "limitation": "Static header; actual guest loop verified only in phase2",
+      "line_numbers": {
+        "flags": "17-31"
+      },
+      "path": "include/uapi/linux/loop.h",
+      "purpose": "LO_FLAGS_READ_ONLY=1, LO_FLAGS_AUTOCLEAR=4, LOOP_CONFIGURE/GET_STATUS64 structures",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "171a2fbdeaee75052279bddfed149cee599a8e9cb94f753b4ba5c5da19ba8324",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/include/uapi/linux/loop.h"
+    },
+    {
+      "bytes": 813,
+      "cache_path": "artifacts/r100/cache/e2fsprogs/src/misc/mke2fs.conf.in",
+      "commit": null,
+      "license": "GPL-2.0 (e2fsprogs COPYING/NOTICE cached in R100)",
+      "limitation": "Local read-only source evidence only; no upstream script executed",
+      "line_numbers": {
+        "defaults": "1-19"
+      },
+      "path": "misc/mke2fs.conf.in",
+      "purpose": "local audited upstream source pin",
+      "repo": "local/e2fsprogs-1.47.2",
+      "retrieval": "local_r100_cache",
+      "sha256": "c998d64f9b58c2235186f8ee75ba602d1fdb2991d94695fd687ab0e8096b6727",
+      "url": "local-cache:artifacts/r100/cache/e2fsprogs/src/misc/mke2fs.conf.in"
+    },
+    {
+      "bytes": 44637,
+      "cache_path": "artifacts/r100/cache/e2fsprogs/src/lib/ext2fs/ext_attr.c",
+      "commit": null,
+      "license": "GPL-2.0 (e2fsprogs COPYING/NOTICE cached in R100)",
+      "limitation": "Local read-only source evidence only; no upstream script executed",
+      "line_numbers": {
+        "inode_ea_write": "760-825",
+        "xattr_capacity": "1640-1675"
+      },
+      "path": "lib/ext2fs/ext_attr.c",
+      "purpose": "local audited upstream source pin",
+      "repo": "local/e2fsprogs-1.47.2",
+      "retrieval": "local_r100_cache",
+      "sha256": "f44eded21923ccc7c08609c19f6a9f1d07fdafefddb9079e7120ead9a015d0fa",
+      "url": "local-cache:artifacts/r100/cache/e2fsprogs/src/lib/ext2fs/ext_attr.c"
+    },
+    {
+      "bytes": 10746,
+      "cache_path": "artifacts/r100/cache/e2fsprogs/src/debugfs/xattrs.c",
+      "commit": null,
+      "license": "GPL-2.0 (e2fsprogs COPYING/NOTICE cached in R100)",
+      "limitation": "Local read-only source evidence only; no upstream script executed",
+      "line_numbers": {
+        "ea_set_raw": "301-313"
+      },
+      "path": "debugfs/xattrs.c",
+      "purpose": "local audited upstream source pin",
+      "repo": "local/e2fsprogs-1.47.2",
+      "retrieval": "local_r100_cache",
+      "sha256": "b61533ad8b2a43502e3b3c2ed99ae168f02ab00f036b5b019840a2344b861133",
+      "url": "local-cache:artifacts/r100/cache/e2fsprogs/src/debugfs/xattrs.c"
+    },
+    {
+      "bytes": 6970,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/include/uapi/linux/stat.h",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0 WITH Linux-syscall-note (kernel UAPI)",
+      "limitation": "Static R70 source semantics; confirms old shim stx_mode & STATX_TYPE tested other-exec bit; fixed check uses stx_mask & STATX_TYPE; not commercial ABI proof",
+      "line_numbers": {
+        "STATX_TYPE_FLAGS": "134-143",
+        "S_IXOTH": "42",
+        "stx_mask": "99-101",
+        "stx_mode": "108"
+      },
+      "path": "include/uapi/linux/stat.h",
+      "purpose": "struct statx layout: stx_mask flags at offset 0x00, stx_mode file mode at offset 0x1a; S_IXOTH=00001; STATX_TYPE=0x1 is a stx_mask request/result bit, not a stx_mode bit",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "f5fb51f9b407340279a70441583d16c1bed43a36d036ef0bc3812c556c629965",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/include/uapi/linux/stat.h"
+    },
+    {
+      "bytes": 23566,
+      "cache_path": "artifacts/r102/cache/sources/gitcode/kernel_linux_6.6/fs/stat.c",
+      "commit": "14c77f1541a53e814d89ad6dea5f7f211f9895a6",
+      "license": "GPL-2.0-only (SPDX; kernel COPYING)",
+      "limitation": "Static R70 source semantics; state mode and mask are distinct fields; not commercial ABI proof",
+      "line_numbers": {
+        "stx_mask_assign": "629",
+        "stx_mode_assign": "636"
+      },
+      "path": "fs/stat.c",
+      "purpose": "cp_statx sets tmp.stx_mask from stat->result_mask and tmp.stx_mode from stat->mode separately",
+      "repo": "openharmony/kernel_linux_6.6",
+      "retrieval": "gitcode_raw_exact_commit",
+      "sha256": "8d7b7ccf72577ece574a607ec02979dbb4893742bc567e71d9d224cbb9e70055",
+      "url": "https://raw.gitcode.com/openharmony/kernel_linux_6.6/raw/14c77f1541a53e814d89ad6dea5f7f211f9895a6/fs/stat.c"
+    }
+  ],
+  "sources_count": 27
+}

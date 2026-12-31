@@ -1,0 +1,61 @@
+/* ADR-001-V5b minimal open-source UHDF device_info configuration.
+ * Registers ONLY allocator_host (display_buffer / allocator_service) and
+ * composer_host (display_composer / display_composer_service) backed by our
+ * portable VirtIO-GPU VDI shared objects on the read-only vendor overlay.
+ */
+root {
+    module = "default";
+    device_info {
+        match_attr = "hdf_manager";
+        template host {
+            hostName = "";
+            priority = 100;
+            uid = "";
+            gid = [""];
+            caps = [""];
+            critical = [];
+            template device {
+                template deviceNode {
+                    policy = 0;
+                    priority = 100;
+                    preload = 0;
+                    permission = 0664;
+                    moduleName = "";
+                    serviceName = "";
+                    deviceMatchAttr = "";
+                }
+            }
+        }
+        display_composer :: host {
+            hostName = "composer_host";
+            priority = 40;
+            processPriority = -8;
+            threadPriority = 1;
+            caps = ["SYS_NICE"];
+            uid = ["composer_host"];
+            gid = ["composer_host", "graphics", "dev_dma_heap"];
+            composer_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 160;
+                    moduleName = "libdisplay_composer_driver_1.0.z.so";
+                    serviceName = "display_composer_service";
+                }
+            }
+        }
+        allocator :: host {
+            hostName = "allocator_host";
+            priority = 40;
+            uid = ["allocator_host"];
+            gid = ["allocator_host", "graphics", "dev_dma_heap"];
+            allocator_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 160;
+                    moduleName = "liballocator_driver_1.0.z.so";
+                    serviceName = "allocator_service";
+                }
+            }
+        }
+    }
+}

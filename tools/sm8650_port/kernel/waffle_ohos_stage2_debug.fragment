@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# OnePlus 12 (waffle / SM8650 / pineapple) Stage-2 Oniro GKI 6.1 + Remote Debug
+# fragment. Layered AFTER:
+#   1. arch/arm64/configs/gki_defconfig
+#   2. arch/arm64/configs/vendor/pineapple_GKI.config
+#   3. tools/sm8650_port/configs/waffle_ohos_gki.fragment
+#
+# Enables all Stage-2 Eclipse Oniro GKI 6.1 drivers (hilog, hievent, hmdfs,
+# sharefs, epfs, DEC LSM, hisysevent, zerohung, hungtask, blackbox, ucollection,
+# f_generic) and explicitly asserts remote-debug bring-up essentials (pstore/
+# ramoops, USB gadget ACM/ECM/NCM/FunctionFS, Magic SysRq, IKCONFIG) while
+# preserving strict GKI KMI safety (CONFIG_CGROUP_PIDS=n,
+# CONFIG_DMABUF_PROCESS_INFO=n).
+
+# ---------------------------------------------------------------------------
+# 1. Stage-1b logging/event drivers from ohos-adaptation.patch (KMI-safe)
+# ---------------------------------------------------------------------------
+CONFIG_HILOG=y
+CONFIG_HILOG_BUFFER_SIZE=4096
+CONFIG_HIEVENT=y
+CONFIG_BBOX_BUFFER_SIZE=2048
+
+# ---------------------------------------------------------------------------
+# 2. HMDFS (hmdfs.patch — single-device local account mount; no TLS crypto)
+# ---------------------------------------------------------------------------
+CONFIG_HMDFS_FS=y
+CONFIG_HMDFS_FS_PERMISSION=y
+# CONFIG_HMDFS_FS_ENCRYPTION is not set
+
+# ---------------------------------------------------------------------------
+# 3. Stage-2 filesystems & DEC MAC LSM (ohos-fs-staged.patch)
+# ---------------------------------------------------------------------------
+CONFIG_SHARE_FS=y
+CONFIG_EPFS=y
+CONFIG_SECURITY_PATH=y
+CONFIG_SECURITY_DEC=y
+CONFIG_SECURITY_DEC_DEVELOP=y
+
+# ---------------------------------------------------------------------------
+# 4. Stage-2 DFX drivers (ohos-dfx-staged.patch; inert blackbox, no pstore ABI change)
+# ---------------------------------------------------------------------------
+CONFIG_HISYSEVENT=y
+CONFIG_DFX_ZEROHUNG=y
+CONFIG_DFX_HUNGTASK=y
+CONFIG_DFX_HUNGTASK_USER=y
+CONFIG_BLACKBOX=y
+CONFIG_BLACKBOX_LOG_ROOT_PATH="/data/log/bbox"
+CONFIG_BLACKBOX_LOG_PART_REPRESENTATIVE="/data"
+CONFIG_UNIFIED_COLLECTION=y
+
+# ---------------------------------------------------------------------------
+# 5. OpenHarmony FunctionFS USB gadget adapter (ohos-usb-f-generic.patch)
+# ---------------------------------------------------------------------------
+CONFIG_DRIVERS_HDF_USB_F_GENERIC=y
+
+# ---------------------------------------------------------------------------
+# 6. Remote-debug & early bring-up essentials (asserted =y)
+# ---------------------------------------------------------------------------
+CONFIG_IKCONFIG=y
+CONFIG_IKCONFIG_PROC=y
+CONFIG_PSTORE=y
+CONFIG_PSTORE_RAM=y
+CONFIG_PSTORE_CONSOLE=y
+CONFIG_PSTORE_PMSG=y
+CONFIG_USB_CONFIGFS=y
+CONFIG_USB_CONFIGFS_ACM=y
+CONFIG_USB_CONFIGFS_ECM=y
+CONFIG_USB_CONFIGFS_NCM=y
+CONFIG_USB_CONFIGFS_F_FS=y
+CONFIG_MAGIC_SYSRQ=y
+
+# ---------------------------------------------------------------------------
+# 7. Hard KMI safety exclusions (re-asserted)
+# ---------------------------------------------------------------------------
+# CONFIG_CGROUP_PIDS is not set
+# CONFIG_DMABUF_PROCESS_INFO is not set
+# CONFIG_DRIVERS_HDF is not set

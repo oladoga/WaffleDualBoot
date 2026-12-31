@@ -1,0 +1,7 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "HarmonySwitch Dual-OS Companion" },
+    { "name": "ability_desc", "value": "One-tap dual-OS switch for HarmonyBoot v43r12" },
+    { "name": "ability_label", "value": "HarmonySwitch" }
+  ]
+}

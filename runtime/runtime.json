@@ -1,0 +1,85 @@
+{
+  "profile": "device",
+  "stage_order": [
+    "gate",
+    "limits",
+    "watchdog",
+    "namespaces",
+    "propagation",
+    "rootfs",
+    "dev",
+    "payload",
+    "switch_root",
+    "drop",
+    "seccomp",
+    "exec"
+  ],
+  "first_byte_order": [
+    "gate",
+    "limits",
+    "watchdog",
+    "namespaces",
+    "propagation",
+    "rootfs",
+    "payload",
+    "exec"
+  ],
+  "namespaces": {
+    "pid": true,
+    "mount": true,
+    "ipc": true,
+    "net": true,
+    "uts": true
+  },
+  "limits": {
+    "scheme": "v1_memory_memsw",
+    "memory_bytes": 134217728,
+    "memsw_bytes": 134217728,
+    "subtree": true,
+    "covers_all_processes": true,
+    "readback_verified": true
+  },
+  "rootfs": {
+    "bytes": 33554432
+  },
+  "watchdog": {
+    "independent_process": true,
+    "outside_guest_pid_namespace": true,
+    "armed_before_clone": true,
+    "inside_budget": true,
+    "timeout_seconds": 30
+  },
+  "single_process": {
+    "default_deny": true,
+    "no_new_privs": true,
+    "forbids_process_creation": true,
+    "forbids_mount_reboot_module_swap": true,
+    "allowlist": [
+      "read",
+      "write",
+      "close",
+      "exit",
+      "exit_group",
+      "getpid",
+      "getppid",
+      "brk",
+      "mmap",
+      "munmap",
+      "mprotect",
+      "rt_sigreturn",
+      "execve"
+    ]
+  },
+  "payload": {
+    "max_bytes": 25165824,
+    "require_elf64_aarch64": true,
+    "sha256_verified": true,
+    "binding": "T06",
+    "bytes": 2168,
+    "sha256": "2d3288ee995cc7258be9bbdbd886bbf664100e58f6b67f68354539b3601d81d2"
+  },
+  "budget": {
+    "hard_limit_bytes": 2147483648,
+    "smoke_limit_bytes": 134217728
+  }
+}

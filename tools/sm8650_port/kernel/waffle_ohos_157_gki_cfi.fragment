@@ -1,0 +1,139 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# OnePlus 12 (CPH2581 / waffle / SM8650 / OOS 16.0.10.601) Device-Target
+# Pure-GKI 6.1.157 (7a7ae28e849b0f9b42b8b6fc26feebe1864bf7ac) Anti-900E +
+# kCFI + BTF + OpenHarmony/Oniro + Remote Debug Kconfig fragment.
+#
+# Layered STRICTLY over PURE `arch/arm64/configs/gki_defconfig` ONLY
+# (NO `vendor/pineapple_GKI.config` — matching physical OnePlus 12
+# `/proc/config.gz` so every vendor driver loads cleanly as stock
+# vendor_boot / vendor_dlkm / system_dlkm `.ko` modules).
+#
+# Anti-900E 5-Point Proven OnePlus 12 6.1.157 Recipe:
+#   1. Exact 6.1.157 commit 7a7ae28e849b0f9b42b8b6fc26feebe1864bf7ac
+#      (`OnePlusOSS/android_kernel_common_oneplus_sm8650`,
+#      branch `oneplus/sm8650_b_16.0.0_oneplus_13r`).
+#   2. `EXPORT_SYMBOL_GPL(test_task_ux);` removed in `block/blk-mq.c` to
+#      prevent duplicate symbol collision with `vendor_boot`'s
+#      `oplus_bsp_sched_assist.ko`.
+#   3. `CONFIG_SLIM_SCHED=n` and `CONFIG_SCHED_CLASS_EXT=n` to prevent 13R's
+#      `scx`/`hmbird` scheduler exports from colliding with OnePlus 12
+#      `vendor_boot` scheduler modules.
+#   4. `CONFIG_MODULE_SIG_PROTECT=n` and `CONFIG_MODULE_SIG_FORCE=n` to
+#      prevent `-EACCES` rejecting signed stock `system_dlkm` modules.
+#   5. Exact real-phone `/proc/config.gz` GKI flags preserved (`CFI_CLANG=y`,
+#      `CFI_PERMISSIVE=n`, `DEBUG_INFO_BTF=y`, `DEBUG_INFO_BTF_MODULES=y`,
+#      `MODULE_ALLOW_BTF_MISMATCH=y`, `LTO_NONE=y`, `SHADOW_CALL_STACK=y`,
+#      `DYNAMIC_SCS=y`, `MODVERSIONS=y`, `MODULE_SIG=y`,
+#      `GKI_DYNAMIC_TASK_STRUCT_SIZE=y`, `BLK_MQ_USE_LOCAL_THREAD=y`,
+#      `IPC_NS=y`, `PID_NS=y`, `USER_NS=y`, `POSIX_MQUEUE=y`, `UDMABUF=y`,
+#      `TRIM_UNUSED_KSYMS=n`, `IKHEADERS=n`).
+
+# ---------------------------------------------------------------------------
+# 1. Anti-900E Pure-GKI 6.1.157 Toolchain / kCFI / BTF / Module / Sched Contract
+# ---------------------------------------------------------------------------
+CONFIG_CFI_CLANG=y
+# CONFIG_CFI_PERMISSIVE is not set
+CONFIG_DEBUG_INFO_BTF=y
+CONFIG_DEBUG_INFO_BTF_MODULES=y
+CONFIG_MODULE_ALLOW_BTF_MISMATCH=y
+CONFIG_DEBUG_INFO_DWARF4=y
+CONFIG_LTO_NONE=y
+# CONFIG_LTO_CLANG_THIN is not set
+# CONFIG_LTO_CLANG_FULL is not set
+CONFIG_SHADOW_CALL_STACK=y
+CONFIG_DYNAMIC_SCS=y
+CONFIG_MODVERSIONS=y
+CONFIG_MODULE_SIG=y
+# CONFIG_MODULE_SIG_FORCE is not set
+# CONFIG_MODULE_SIG_PROTECT is not set
+# Disable 13R scx/hmbird scheduler extensions to avoid OnePlus 12 vendor_boot collisions.
+# CONFIG_SLIM_SCHED is not set
+# CONFIG_SCHED_CLASS_EXT is not set
+# Match physical OnePlus 12 `/proc/config.gz` dynamic task_struct & blk-mq flags.
+CONFIG_GKI_DYNAMIC_TASK_STRUCT_SIZE=y
+CONFIG_BLK_MQ_USE_LOCAL_THREAD=y
+# Keep full untrimmed GKI vmlinux export surface.
+# CONFIG_TRIM_UNUSED_KSYMS is not set
+# Disable optional kheaders.ko archive (standalone tree has 6 out-of-tree vendor/oplus symlinks).
+# CONFIG_IKHEADERS is not set
+
+# ---------------------------------------------------------------------------
+# 2. Namespaces, Container & Runtime Primitives (matching device + OHOS)
+# ---------------------------------------------------------------------------
+CONFIG_IPC_NS=y
+CONFIG_PID_NS=y
+CONFIG_USER_NS=y
+CONFIG_POSIX_MQUEUE=y
+CONFIG_UDMABUF=y
+CONFIG_DEVTMPFS=y
+CONFIG_TMPFS_XATTR=y
+CONFIG_TMPFS_POSIX_ACL=y
+
+# ---------------------------------------------------------------------------
+# 3. Remote-Debug & Early Bring-Up Essentials
+# ---------------------------------------------------------------------------
+CONFIG_IKCONFIG=y
+CONFIG_IKCONFIG_PROC=y
+CONFIG_PSTORE=y
+CONFIG_PSTORE_RAM=y
+CONFIG_PSTORE_CONSOLE=y
+CONFIG_PSTORE_PMSG=y
+CONFIG_USB_CONFIGFS=y
+CONFIG_USB_CONFIGFS_ACM=y
+CONFIG_USB_CONFIGFS_ECM=y
+CONFIG_USB_CONFIGFS_NCM=y
+CONFIG_USB_CONFIGFS_F_FS=y
+CONFIG_MAGIC_SYSRQ=y
+
+# ---------------------------------------------------------------------------
+# 4. Stage-1 KMI-Safe OpenHarmony Core Drivers (ohos-adaptation.patch)
+# ---------------------------------------------------------------------------
+CONFIG_ACCESS_TOKENID=y
+CONFIG_BINDER_SENDER_INFO=y
+CONFIG_HILOG=y
+CONFIG_HILOG_BUFFER_SIZE=4096
+CONFIG_HIEVENT=y
+CONFIG_BBOX_BUFFER_SIZE=2048
+
+# ---------------------------------------------------------------------------
+# 5. Stage-2 OpenHarmony Filesystems & DEC MAC LSM (hmdfs + ohos-fs-staged)
+# ---------------------------------------------------------------------------
+CONFIG_HMDFS_FS=y
+CONFIG_HMDFS_FS_PERMISSION=y
+# CONFIG_HMDFS_FS_ENCRYPTION is not set
+CONFIG_SHARE_FS=y
+CONFIG_EPFS=y
+CONFIG_SECURITY_PATH=y
+CONFIG_SECURITY_DEC=y
+CONFIG_SECURITY_DEC_DEVELOP=y
+
+# ---------------------------------------------------------------------------
+# 6. Stage-2 OpenHarmony DFX & USB FunctionFS Adapter
+# ---------------------------------------------------------------------------
+CONFIG_HISYSEVENT=y
+CONFIG_DFX_ZEROHUNG=y
+CONFIG_DFX_HUNGTASK=y
+CONFIG_DFX_HUNGTASK_USER=y
+CONFIG_BLACKBOX=y
+CONFIG_BLACKBOX_LOG_ROOT_PATH="/data/log/bbox"
+CONFIG_BLACKBOX_LOG_PART_REPRESENTATIVE="/data"
+CONFIG_UNIFIED_COLLECTION=y
+CONFIG_DRIVERS_HDF_USB_F_GENERIC=y
+
+# ---------------------------------------------------------------------------
+# 7. EROFS / Crypto Readiness (HarmonyOS 6 / OpenHarmony images)
+# ---------------------------------------------------------------------------
+CONFIG_EROFS_FS_XATTR=y
+CONFIG_EROFS_FS_POSIX_ACL=y
+CONFIG_EROFS_FS_SECURITY=y
+CONFIG_EROFS_FS_ZIP=y
+CONFIG_EROFS_FS_ZIP_LZMA=y
+CONFIG_CRYPTO_ECDSA=y
+
+# ---------------------------------------------------------------------------
+# 8. Hard KMI Safety Exclusions
+# ---------------------------------------------------------------------------
+# CONFIG_CGROUP_PIDS is not set
+# CONFIG_DMABUF_PROCESS_INFO is not set
+# CONFIG_DRIVERS_HDF is not set

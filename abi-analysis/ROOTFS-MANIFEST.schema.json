@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://hn2andorid.invalid/abi-analysis/ROOTFS-MANIFEST.schema.json",
+  "title": "HarmonyOnAndroid commercial RootFS manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source_kind", "input_root_hash", "limits", "files"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "source_kind": {"enum": ["PUBLIC_FIXTURE", "COMMERCIAL_SAMPLE"]},
+    "sample_id": {"type": "string", "maxLength": 64},
+    "input_root_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_file_bytes", "max_total_bytes", "scanned_files", "scanned_bytes", "skipped"],
+      "properties": {
+        "max_file_bytes": {"type": "integer", "minimum": 1},
+        "max_total_bytes": {"type": "integer", "minimum": 1},
+        "scanned_files": {"type": "integer", "minimum": 0},
+        "scanned_bytes": {"type": "integer", "minimum": 0},
+        "skipped": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "reason"],
+            "properties": {
+              "path": {"type": "string"},
+              "reason": {
+                "enum": ["TOO_LARGE", "NOT_REGULAR", "SYMLINK_ESCAPE", "DOT_DOT", "UNREADABLE", "CHANGED_DURING_SCAN"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "bytes", "mode", "sha256", "kind"],
+        "properties": {
+          "path": {"type": "string", "pattern": "^/"},
+          "bytes": {"type": "integer", "minimum": 0},
+          "mode": {"type": "string", "pattern": "^[0-7]{4}$"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "kind": {"enum": ["elf", "text", "data", "other"]},
+          "elf": {"$ref": "#/definitions/elf"}
+        }
+      }
+    }
+  },
+  "definitions": {
+    "elf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "elf_class", "endianness", "machine", "elf_type", "entry",
+        "pt_interp", "load_segments", "dt_needed", "soname",
+        "runpath_rpath", "tls_segment", "reloc_summary", "gnu_properties",
+        "features"
+      ],
+      "properties": {
+        "elf_class": {"enum": ["ELF64", "ELF32"]},
+        "endianness": {"enum": ["little", "big"]},
+        "machine": {"type": "string"},
+        "elf_type": {"enum": ["EXEC", "DYN", "REL", "CORE", "OTHER"]},
+        "entry": {"type": "string"},
+        "pt_interp": {"type": ["string", "null"]},
+        "load_segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["offset", "vaddr", "filesz", "flags", "align", "rwx"],
+            "properties": {
+              "offset": {"type": "integer", "minimum": 0},
+              "vaddr": {"type": "integer", "minimum": 0},
+              "filesz": {"type": "integer", "minimum": 0},
+              "flags": {"type": "string", "pattern": "^[RWE-]{3}$"},
+              "align": {"type": "integer", "minimum": 0},
+              "rwx": {"type": "boolean"}
+            }
+          }
+        },
+        "dt_needed": {"type": "array", "items": {"type": "string"}},
+        "soname": {"type": ["string", "null"]},
+        "runpath_rpath": {"type": "array", "items": {"type": "string"}},
+        "symbol_versions": {"type": "array", "items": {"type": "string"}},
+        "tls_segment": {"type": "boolean"},
+        "reloc_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["total", "types"],
+          "properties": {
+            "total": {"type": "integer", "minimum": 0},
+            "types": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "count"],
+                "properties": {
+                  "type": {"type": "string"},
+                  "count": {"type": "integer", "minimum": 1}
+                }
+              }
+            }
+          }
+        },
+        "gnu_properties": {"type": "array", "items": {"type": "string"}},
+        "features": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "binder", "access_token", "hdf", "mount", "reboot",
+            "init_module", "ptrace", "seccomp", "proc_sys"
+          ],
+          "properties": {
+            "binder": {"type": "boolean"},
+            "access_token": {"type": "boolean"},
+            "hdf": {"type": "boolean"},
+            "mount": {"type": "boolean"},
+            "reboot": {"type": "boolean"},
+            "init_module": {"type": "boolean"},
+            "ptrace": {"type": "boolean"},
+            "seccomp": {"type": "boolean"},
+            "proc_sys": {"type": "boolean"}
+          }
+        }
+      }
+    }
+  }
+}

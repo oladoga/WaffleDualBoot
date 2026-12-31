@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "dev.harmonyonandroid.harmonyswitch",
+    "vendor": "HarmonyOnAndroid",
+    "versionCode": 4312,
+    "versionName": "43.12",
+    "icon": "$media:app_icon",
+    "label": "$string:app_name"
+  }
+}

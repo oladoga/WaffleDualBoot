@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HarmonySwitch</string>
+    <string name="subtitle">HarmonyBoot v43r12 · 双系统单次切换器</string>
+    <string name="qs_tile_label">HarmonyOS 7</string>
+    <string name="label_status">当前系统与分区状态</string>
+    <string name="label_pending">下一次启动目标</string>
+    <string name="label_helper">hb_switch 工具路径</string>
+    <string name="status_loading">检测中…</string>
+    <string name="btn_to_harmony">重启进入 HarmonyOS 7</string>
+    <string name="btn_to_menu">重启进入 HarmonyBoot 菜单</string>
+    <string name="btn_clear_pending">取消已预约切换</string>
+    <string name="btn_refresh">刷新状态</string>
+    <string name="action_reboot_now">立即重启</string>
+    <string name="confirm_harmony_title">切换至 HarmonyOS 7</string>
+    <string name="confirm_harmony_body">将在 hmos_data 分区写入一次性切换令牌并重启。启动器在交接前会自动清除令牌，任何异常均回退至默认 Android 16，不会修改 boot_b、misc 或 Android userdata。</string>
+    <string name="confirm_menu_title">进入 HarmonyBoot 菜单</string>
+    <string name="confirm_menu_body">将重启并进入 HarmonyBoot 5 秒选择菜单（支持音量键选择、电源键确认）。</string>
+    <string name="safety_note">安全边界：仅写入独立 hmos_data/vendor/harmonyboot/next_boot（带 CRC32 校验，启动前即消费清除），绝不刷写 boot_b、misc、GPT 或 Android 用户数据。</string>
+</resources>
